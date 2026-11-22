@@ -479,6 +479,23 @@
 			'<option value="horizontal-rtl">' + (i18n.horizontalRtl || 'Horizontal (Right to Left)') + '</option>' +
 			'<option value="vertical">' + (i18n.vertical || 'Vertical (Top to Bottom)') + '</option>' +
 			'<option value="vertical-btt">' + (i18n.verticalBtt || 'Vertical (Bottom to Top)') + '</option>' +
+			'<option value="circle">' + (i18n.circle || 'Circle (around click point)') + '</option>' +
+			'<option value="semicircle">' + (i18n.semicircle || 'Semicircle') + '</option>' +
+			'</select>' +
+			'</div>' +
+
+			// Arc options (circle / semicircle) — click point becomes the center
+			'<div class="saso-bulk-row saso-arc-options" style="display:none;">' +
+			'<label>' + (i18n.arcRadius || 'Radius (px)') + '</label>' +
+			'<input type="number" id="saso-bulk-radius" value="120" min="30" max="800">' +
+			'</div>' +
+			'<div class="saso-bulk-row saso-arc-orient" style="display:none;">' +
+			'<label>' + (i18n.semicircleOrientation || 'Semicircle Orientation') + '</label>' +
+			'<select id="saso-bulk-semi-orient">' +
+			'<option value="top">' + (i18n.arcTop || 'Top') + '</option>' +
+			'<option value="bottom">' + (i18n.arcBottom || 'Bottom') + '</option>' +
+			'<option value="left">' + (i18n.arcLeft || 'Left') + '</option>' +
+			'<option value="right">' + (i18n.arcRight || 'Right') + '</option>' +
 			'</select>' +
 			'</div>' +
 
@@ -544,6 +561,14 @@
 			updatePreview();
 		});
 
+		// Toggle arc options (circle / semicircle)
+		$modal.on('change', '#saso-bulk-direction', function() {
+			var dir = $(this).val();
+			var isArc = (dir === 'circle' || dir === 'semicircle');
+			$modal.find('.saso-arc-options').toggle(isArc);
+			$modal.find('.saso-arc-orient').toggle(dir === 'semicircle');
+		});
+
 		// Update preview on input changes
 		$modal.on('input change', '#saso-bulk-count, #saso-bulk-rows', updatePreview);
 
@@ -572,6 +597,8 @@
 				isGrid: $modal.find('#saso-bulk-grid-mode').is(':checked'),
 				rows: parseInt($modal.find('#saso-bulk-rows').val()) || 1,
 				rowSpacing: parseInt($modal.find('#saso-bulk-row-spacing').val()) || 40,
+				radius: parseInt($modal.find('#saso-bulk-radius').val()) || 120,
+				semiOrient: $modal.find('#saso-bulk-semi-orient').val() || 'top',
 				autoLabel: $modal.find('#saso-bulk-auto-label').is(':checked')
 			};
 
@@ -674,6 +701,23 @@
 		var totalRows = settings.isGrid ? settings.rows : 1;
 		var createdSeats = [];
 
+		// Arc layouts (circle / semicircle): the click point is the CENTER.
+		// Grid rows become concentric rings (radial step = rowSpacing).
+		// Canvas coords (y grows downward): increasing theta runs clockwise.
+		var isArc = (settings.direction === 'circle' || settings.direction === 'semicircle');
+		var arcStart = 0;
+		var arcStep = 0;
+		if (isArc) {
+			if (settings.direction === 'circle') {
+				arcStart = -Math.PI / 2; // first seat at the top
+				arcStep = (2 * Math.PI) / settings.count;
+			} else {
+				var orientStart = { top: Math.PI, bottom: 0, left: Math.PI / 2, right: -Math.PI / 2 };
+				arcStart = orientStart[settings.semiOrient] !== undefined ? orientStart[settings.semiOrient] : Math.PI;
+				arcStep = Math.PI / settings.count;
+			}
+		}
+
 		for (var row = 0; row < totalRows; row++) {
 			for (var i = 0; i < settings.count; i++) {
 				var seatNum = settings.startNumber + i;
@@ -700,6 +744,14 @@
 						x = startX + (row * settings.rowSpacing);
 						y = startY - (i * settings.spacing);
 						break;
+					case 'circle':
+					case 'semicircle': {
+						var ringRadius = settings.radius + (row * settings.rowSpacing);
+						var theta = arcStart + (i * arcStep);
+						x = startX + ringRadius * Math.cos(theta);
+						y = startY + ringRadius * Math.sin(theta);
+						break;
+					}
 				}
 
 				// Create seat element

@@ -1408,11 +1408,21 @@ qrScanner.toggleFlash(); // toggle the flash if supported; async.
         }
         return false;
     }
+    // Excluded dates (Premium DayChooser exclusion list): undated period
+    // tickets are otherwise valid on every day of the window — the server
+    // refuses the redeem (checkExcludedDate), this is the early display.
+    function isRedeemOnExcludedDate(data) {
+        if (data && data._ret && data._ret._options && data._ret._options.isRedeemOperationOnExcludedDate) {
+            return true;
+        }
+        return false;
+    }
 
     function canTicketBeRedeemedNow(data) {
         if (isRedeemTooEarly(data)) return false;
         if (isRedeemTooLateEndEvent(data)) return false;
         if (isRedeemTooLate(data)) return false;
+        if (isRedeemOnExcludedDate(data)) return false;
         if (isTicketExpired(data._ret)) return false;
         return true;
     }
@@ -1478,10 +1488,12 @@ qrScanner.toggleFlash(); // toggle the flash if supported; async.
                 let _isRedeemTooLateEndEvent = isRedeemTooLateEndEvent(data);
                 if (!canTicketBeRedeemedNow(data)) {
                     let error_msg = data._ret.msg_ticket_not_valid_yet;
-                    if(_isRedeemTooLateEndEvent) {
+                    if (_isRedeemTooLateEndEvent) {
                         error_msg = data._ret.msg_ticket_event_ended;
-                    } else if(_isRedeemTooLate) {
+                    } else if (_isRedeemTooLate) {
                         error_msg = data._ret.msg_ticket_not_valid_anymore;
+                    } else if (isRedeemOnExcludedDate(data)) {
+                        error_msg = data._ret.msg_ticket_not_valid_excluded_date;
                     }
                     div.append('<div style="color:red;">'+error_msg+'</div>');
                 }

@@ -1,3 +1,7 @@
+= 3.4.1 — 2026-11-22 =
+* Seating: circle and semicircle bulk layouts in the seat planner — the click point sets the center, radius is configurable, and grid mode creates concentric rings (auto row labels A→B→C keep working)
+* Scanner: excluded dates (Premium day-picker exclusion list) are now enforced at check-in — tickets valid for a whole period are rejected on blocked days like Christmas, with a clear red message at the scanner
+
 = 3.4.0 — 2026-11-16 =
 * New shortcode [vollstart_tickets]: ticket buy button with availability and scarcity hint on any post — links the event shop page (premium), else the linked WooCommerce product, else the ticket detail
 * Design: polished shop catalog & event cards — human-readable localized event dates, event meta line, and a price + "Tickets" call-to-action in the event list (replaces the "Info" ghost button)

@@ -95,14 +95,34 @@ const js = fs.readFileSync(path.join(__dirname, '..', 'backend.js'), 'utf8');
 const php = fs.readFileSync(path.join(__dirname, '..', 'sasoEventtickets_Options.php'), 'utf8');
 
 function poEntries(file) {
+  // PO-correct block parser: msgctxt / msgid / msgstr may wrap across
+  // continuation lines ('msgid ""' + '"more…"'). Join them and unescape
+  // PO string escapes before hashing the triple.
+  const unesc = (s) => s
+    .replace(/\\n/g, '\n')
+    .replace(/\\t/g, '\t')
+    .replace(/\\"/g, '"')
+    .replace(/\\\\/g, '\\');
   const out = new Set();
   const txt = fs.readFileSync(path.join(LANG, file), 'utf8');
   const blocks = txt.split(/\n\n+/);
   for (const blk of blocks) {
-    const ctx = (blk.match(/msgctxt "((?:[^"\\]|\\.)*)"/) || [])[1] || null;
-    const mid = (blk.match(/(^|\n)msgid "((?:[^"\\]|\\.)*)"/) || [])[2];
-    const str = (blk.match(/(^|\n)msgstr "((?:[^"\\]|\\.)*)"/) || [])[2];
-    if (mid !== undefined && str !== undefined) out.add([ctx, mid, str].join('\u0000'));
+    const fields = {};
+    let cur = null;
+    for (const ln of blk.split('\n')) {
+      const head = ln.match(/^(msgctxt|msgid|msgstr) "((?:[^"\\]|\\.)*)"/);
+      if (head) {
+        cur = head[1];
+        fields[cur] = head[2];
+      } else {
+        const cont = ln.match(/^"((?:[^"\\]|\\.)*)"/);
+        if (cont && cur) fields[cur] += cont[1];
+      }
+    }
+    const ctx = fields.msgctxt !== undefined ? unesc(fields.msgctxt) : null;
+    if (fields.msgid !== undefined && fields.msgstr !== undefined) {
+      out.add([ctx, unesc(fields.msgid), unesc(fields.msgstr)].join('\u0000'));
+    }
   }
   return out;
 }

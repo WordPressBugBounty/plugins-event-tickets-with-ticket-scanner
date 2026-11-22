@@ -182,11 +182,13 @@ describe('ticket_scanner.js', () => {
                 'isRedeemTooLate',
                 'isRedeemTooLateEndEvent',
                 'isTicketExpired',
+                'isRedeemOnExcludedDate',
                 `function canTicketBeRedeemedNow(data) ${canTicketBeRedeemedNowBody}\n`
                 + `function canTicketBeRedeemed(data) ${canTicketBeRedeemedBody}\n`
                 + `return canTicketBeRedeemed;`
             );
             return factory(
+                (_data) => false,
                 (_data) => false,
                 (_data) => false,
                 (_data) => false,

@@ -3,7 +3,7 @@ Contributors: sasonikolov
 Tags: event tickets, ticket scanner, box office, pos, seating plan, woocommerce tickets, congress, membership
 Requires at least: 6.0
 Requires PHP: 8.1
-Stable tag: 3.4.0
+Stable tag: 3.4.1
 Tested up to: 7.1
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -28,8 +28,8 @@ https://youtu.be/uWSdKdOyn70
 * **Concert & festival organizers** — sell general admission or assigned seats with interactive seat selection
 * **Theaters & venues** — design your seating layout with drag & drop, let customers pick their seats
 * **Sports events & arenas** — handle high scan volumes with rapid-scan queueing and team scanner access
-* **Conferences & congresses** — give attendees a private companion portal with programme, speakers, downloads and time-controlled access, opened straight from the ticket (see "Congress & Attendee Portal" below)
-* **Single events with an info app** — any event, not just big congresses: build a mobile info page (schedule, speaker info, downloads, support pages) your visitors open with their ticket — no separate app to install
+* **Conferences & congresses** — give attendees a private companion portal with programme, speakers, downloads and time-controlled access, opened straight from the ticket (see "Event App" below)
+* **Single events with an info app** — any event, not just big congresses: build a mobile info page (schedule, speaker info, downloads, support pages) your visitors open with their ticket — no separate app to install (see "Event App" below)
 * **Clubs, spas, gyms & theme parks** — sell multi-entry passes, family tickets, or memberships with expiration
 * **Community events & fundraisers** — get started in minutes with the free version (up to 50 tickets)
 
@@ -89,19 +89,31 @@ Your customers can collect tickets from multiple shops in one free app:
 
 Enable it in Settings → Digital Wallets. Free for all users.
 
-= 🎓 Congress & Attendee Portal =
+= 🏪 Kasse — Box Office & Direct Sales =
 
-Give ticket holders a private event portal — no extra login, no separate app. Assign a **congress** to any ticket product and buyers reach it straight from their ticket ID.
+Sell at the door — a complete point of sale built in, no event and no online shop required:
+
+* **Sell at the counter** — tickets, day passes, memberships, ride tickets and entries, with ticket types and automatic totals
+* **Cash change calculator** — see the change due instantly
+* **Products without an event** — drinks, merchandise and more, with categories and type-aware descriptions — in the shop and at the Kasse
+* **Auto-add fees** (e.g. deposit or cover charge) on every order of their list, or globally — add-ons only when chosen
+* **Numbered receipts (Kassenbelege)** — sequential, reprintable snapshots with per-rate tax breakdown, business name and VAT ID from the settings
+* **Order detail view** — lines, tax breakdown and payment trail on every order card
+* Online payments and "Pay by QR" at the box office with Premium
+
+= 📋 Event App — the Info App for Your Event =
+
+Give ticket holders a private event app — no extra login, no separate app to install. Assign an **event app** to any ticket product and buyers reach it straight from their ticket ID. Works for any event: a single concert or festival just as much as a multi-day congress.
 
 * **Organize content into pages** — a start page plus as many pages as you need (Speakers, Programme, Downloads, Sponsors …), with a sidebar on desktop and a hamburger menu on mobile
 * **Rich section types** — formatted text, a day-by-day programme schedule, downloadable files, link lists, image galleries, single images, and embedded videos (paste a YouTube/Vimeo link or upload your own)
 * **Password-protect** individual sections for VIP or speaker-only content
 * **Fast by design** — the start page loads instantly and other pages are fetched on demand, so even congresses with dozens of speakers stay snappy
-* **Installable & offline-friendly** — the portal ships as a mini Progressive Web App
-* **Time-controlled access** — open the portal a set number of hours before the event and keep it available for a chosen number of days afterwards
-* **Recurring events** — duplicate a congress as a "new edition" in one click
+* **Installable & offline-friendly** — the app ships as a mini Progressive Web App
+* **Time-controlled access** — open the app a set number of hours before the event and keep it available for a chosen number of days afterwards
+* **Recurring events** — duplicate an event app as a "new edition" in one click
 
-Build it under the Congresses menu, assign it in the product's Event Tickets tab, and optionally add a portal link to the order email. Included free.
+Build it under the Event Guides menu, assign it in the product's Event Tickets tab, and optionally add an app link to the order email. Included free.
 
 = Powerful Ticket Types =
 
@@ -119,7 +131,7 @@ Sell standalone with the built-in checkout and Kasse — or plug into your exist
 * Works with product variants (e.g., VIP vs. General Admission)
 * Tickets auto-generate on order completion
 * Refunded orders automatically recover and recycle ticket numbers
-* Compatible with WooCommerce Subscriptions
+* Compatible with WooCommerce Subscriptions — renewal orders can extend the existing ticket (same QR code, no new ticket)
 * Works with WooCommerce PDF Invoices & Packing Slips
 * WPML compatible for multilingual stores
 
@@ -134,8 +146,12 @@ The free version covers everything you need to start selling tickets — ideal f
 * ✅ Seat selection at checkout
 * ✅ Multi-entry and family tickets
 * ✅ Day chooser for date-based events
-* ✅ Congress / attendee portal (pages, programme, downloads, media, password-protected sections)
+* ✅ Kasse — box office / POS with receipts and cash change calculator
+* ✅ Event App (info app for your event: pages, programme, downloads, media, password-protected sections)
+* ✅ Vollstart Wallet app for your customers
+* ✅ [vollstart_tickets] shortcode to show tickets anywhere
 * ✅ Purchase allowance codes (presale/access codes, or require a ticket from an earlier event)
+* ✅ WooCommerce Subscriptions — renewal orders extend the existing ticket instead of issuing new ones
 * ✅ Webhooks for third-party integrations
 
 **Premium adds professional features for larger events and removes all ticket limits:**
@@ -146,6 +162,11 @@ The free version covers everything you need to start selling tickets — ideal f
 * 🔓 Custom flyers and multi-page PDFs
 * 🔓 CVV security check on tickets
 * 🔓 Brute-force IP blocking
+* 🔓 Ticket expiration with renewal on subscription renewals
+* 🔓 Online payments and "Pay by QR" (box office & shop)
+* 🔓 Designable shop templates (catalog, event page, order mails)
+* 🔓 Buy-button route for the [vollstart_tickets] shortcode
+* 🔓 Event App guide card listing the event's ticket products
 * 🔓 Unlimited tickets (removes the 50-ticket free limit)
 * 🔓 Advanced shortcodes for ticket display and validation
 
@@ -223,8 +244,11 @@ Yes. The built-in scanner page accepts input from hardware barcode scanners in a
 = How do I prevent ticket fraud? =
 Every ticket number is unique. The scanner detects duplicate redemption attempts. Premium adds CVV verification and brute-force IP blocking for additional security.
 
-= What is the congress / attendee portal? =
-It's a private event portal you can attach to a ticket product — organized into pages (start page, speakers, programme, downloads, sponsors, etc.) with text, schedules, files, image galleries and embedded videos. Ticket holders open it directly via their ticket, no separate account needed. You can password-protect individual sections, control when the portal opens and how long it stays available, and the page works offline as a mini PWA. It's included in the free version; build it under the Congresses menu and assign it in the product's Event Tickets tab.
+= What is the Event App (congress / attendee portal)? =
+It's a private event info app you can attach to a ticket product — organized into pages (start page, speakers, programme, downloads, sponsors, etc.) with text, schedules, files, image galleries and embedded videos. Ticket holders open it directly via their ticket, no separate account needed — on a phone it behaves like an installed app (works offline as a mini PWA), no app store required. You can password-protect individual sections, control when the app opens and how long it stays available, and duplicate it as a new edition for recurring events. It works for any event, not just congresses. It's included in the free version; build it under the Event Guides menu and assign it in the product's Event Tickets tab.
+
+= Does it work with WooCommerce Subscriptions? =
+Yes. Enable "Extend the ticket on orders from subscriptions" and renewal orders from WooCommerce Subscriptions extend your customer's existing ticket instead of issuing a new one — the ticket number and QR code stay the same, and the redemption state is reset. With Premium's ticket expiration feature, the ticket's expiry is also renewed on every renewal. The subscription order IDs are listed in the ticket detail view.
 
 == Screenshots ==
 
@@ -248,6 +272,10 @@ Major release: Old premium version will no longer work with this version. Intera
 Old premium version will no longer work with this version. You need to downgrade the basic plugin or get a new license for premium to update your premium plugin too.
 
 == Changelog ==
+
+= 3.4.1 — 2026-11-22 =
+* Seating: circle and semicircle bulk layouts in the seat planner — the click point sets the center, radius is configurable, and grid mode creates concentric rings (auto row labels A→B→C keep working)
+* Scanner: excluded dates (Premium day-picker exclusion list) are now enforced at check-in — tickets valid for a whole period are rejected on blocked days like Christmas, with a clear red message at the scanner
 
 = 3.4.0 — 2026-11-16 =
 * Scanner robustness: broken QR content (stored with an empty ticket id) self-heals on the next render; scanning such a code now shows a clear message to regenerate the ticket

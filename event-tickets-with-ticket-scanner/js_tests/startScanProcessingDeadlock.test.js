@@ -159,6 +159,7 @@ function buildSandbox(overrides = {}) {
     const isRedeemTooEarlyBody = extractFunction(source, 'isRedeemTooEarly');
     const isRedeemTooLateBody = extractFunction(source, 'isRedeemTooLate');
     const isRedeemTooLateEndEventBody = extractFunction(source, 'isRedeemTooLateEndEvent');
+    const isRedeemOnExcludedDateBody = extractFunction(source, 'isRedeemOnExcludedDate');
     const canNowBody = extractFunction(source, 'canTicketBeRedeemedNow');
     const canBody = extractFunction(source, 'canTicketBeRedeemed');
     const displayRedeemedInfoBody = extractFunction(source, 'displayRedeemedInfo');
@@ -179,6 +180,7 @@ function buildSandbox(overrides = {}) {
         + `function isRedeemTooEarly(data) ${isRedeemTooEarlyBody}\n`
         + `function isRedeemTooLate(data) ${isRedeemTooLateBody}\n`
         + `function isRedeemTooLateEndEvent(data) ${isRedeemTooLateEndEventBody}\n`
+        + `function isRedeemOnExcludedDate(data) ${isRedeemOnExcludedDateBody}\n`
         + `function canTicketBeRedeemedNow(data) ${canNowBody}\n`
         + `function canTicketBeRedeemedReal(data) ${canBody}\n`
         + `function displayRedeemedInfo(code, data) ${displayRedeemedInfoBody}\n`
@@ -243,12 +245,12 @@ function buildRealCanTicketBeRedeemed() {
     const canTicketBeRedeemedBody = extractFunction(source, 'canTicketBeRedeemed');
     const canTicketBeRedeemedNowBody = extractFunction(source, 'canTicketBeRedeemedNow');
     const factory = new Function(
-        'isRedeemTooEarly', 'isRedeemTooLate', 'isRedeemTooLateEndEvent', 'isTicketExpired',
+        'isRedeemTooEarly', 'isRedeemTooLate', 'isRedeemTooLateEndEvent', 'isTicketExpired', 'isRedeemOnExcludedDate',
         `function canTicketBeRedeemedNow(data) ${canTicketBeRedeemedNowBody}\n`
         + `function canTicketBeRedeemed(data) ${canTicketBeRedeemedBody}\n`
         + 'return canTicketBeRedeemed;'
     );
-    return factory(() => false, () => false, () => false, () => false);
+    return factory(() => false, () => false, () => false, () => false, () => false);
 }
 
 describe('ticket_scanner.js multi-redeem second scan', () => {

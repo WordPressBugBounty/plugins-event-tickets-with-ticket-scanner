@@ -1482,6 +1482,7 @@ final class sasoEventtickets_Ticket {
 		$ret['msg_ticket_not_valid_yet'] = wp_kses_post($this->MAIN->getAdmin()->getOptionValue("wcTicketTransTicketNotValidToEarly"));
 		$ret['msg_ticket_not_valid_anymore'] = wp_kses_post($this->MAIN->getAdmin()->getOptionValue("wcTicketTransTicketNotValidToLate"));
 		$ret['msg_ticket_event_ended'] = wp_kses_post($this->MAIN->getAdmin()->getOptionValue("wcTicketTransTicketNotValidToLateEndEvent"));
+		$ret['msg_ticket_not_valid_excluded_date'] = esc_html__("Ticket not valid on this date (excluded day).", 'event-tickets-with-ticket-scanner');
 
 		$ret['max_redeem_amount'] = intval(get_post_meta( $product_parent_original->get_id(), 'saso_eventtickets_ticket_max_redeem_amount', true ));
 		if ($ret['max_redeem_amount'] < 0) $ret['max_redeem_amount'] = 1;
@@ -1496,7 +1497,8 @@ final class sasoEventtickets_Ticket {
 			"wsticketDenyRedeemAfterstart"=>$this->MAIN->getOptions()->isOptionCheckboxActive('wsticketDenyRedeemAfterstart'),
 			"isRedeemOperationTooEarly"=>$this->isRedeemOperationTooEarly($codeObj, $metaObj, $order),
 			"isRedeemOperationTooLateEventEnded"=>$this->isRedeemOperationTooLateEventEnded($codeObj, $metaObj, $order),
-			"isRedeemOperationTooLate"=>$this->isRedeemOperationTooLate($codeObj, $metaObj, $order)
+			"isRedeemOperationTooLate"=>$this->isRedeemOperationTooLate($codeObj, $metaObj, $order),
+			"isRedeemOperationOnExcludedDate"=>$this->isRedeemOperationOnExcludedDate($codeObj, $metaObj, $order)
 		];
 
 		$ret['_server'] = $this->getTimes();
@@ -2037,6 +2039,14 @@ final class sasoEventtickets_Ticket {
 			$ret['daychooser_exclude_dates'] = $this->MAIN->getPremiumFunctions()->getDayChooserExclusionDates($product_id_orig);
 			if (!is_array($ret['daychooser_exclude_dates'])) $ret['daychooser_exclude_dates'] = [];
 		}
+		// Extension point for the excluded-dates list (tests, integrations) —
+		// the check-in enforcement reads it (isRedeemOperationOnExcludedDate).
+		$ret['daychooser_exclude_dates'] = apply_filters(
+			$this->MAIN->_add_filter_prefix.'ticket_daychooser_exclude_dates',
+			$ret['daychooser_exclude_dates'],
+			$product_id_orig,
+			$codeObj
+		);
 
 		if ($codeObj != null && $ret['is_daychooser']) {
 			// use date of the codeObj
@@ -4012,6 +4022,50 @@ final class sasoEventtickets_Ticket {
 		$ret = $this->getCalcDateStringAllowedRedeemFromCorrectProduct($product_id, $codeObj);
 		return $ret['is_date_set'] && $ret['ticket_start_date_timestamp'] < $ret['server_time_timestamp'];
 	}
+
+	/**
+	 * Guard data: is the check-in date (venue timezone) on the product's
+	 * excluded-dates list (Premium DayChooser exclusion dates)?
+	 *
+	 * A period ticket without a chosen visit day passes the start/end window
+	 * on EVERY day of the period — including days the admin explicitly
+	 * blocked. This closes that gap: the exclusion list is checked at
+	 * check-in, so an undated summer ticket is rejected on Christmas.
+	 * (#015678)
+	 *
+	 * @return bool True when today is an excluded date for this ticket's product
+	 */
+	private function isRedeemOperationOnExcludedDate($codeObj, $metaObj, $order) {
+		// Orderless tickets (Kasse/direct sale without a Woo product) carry
+		// their date config on the ticket LIST — calcDateStringAllowedRedeemFrom
+		// resolves that internally when no product exists. The order path goes
+		// through CorrectProduct (variation → parent resolution).
+		if ($order == null && $this->MAIN->getCore()->isOrderlessTicketAllowed($codeObj)) {
+			$ret = $this->calcDateStringAllowedRedeemFrom(0, $codeObj);
+		} else {
+			$order_item = $this->getOrderItem($order, $metaObj);
+			if ($order_item == null) return false; // the window guards throw for this; excluded-date stays no-op
+			$product = $order_item->get_product();
+			if ($product == null || $product->get_id() < 1) return false;
+			$ret = $this->getCalcDateStringAllowedRedeemFromCorrectProduct($product->get_id(), $codeObj);
+			if (!isset($ret['daychooser_exclude_dates'])) return false; // _json_error shape — no date data
+		}
+		$exclude = $ret['daychooser_exclude_dates'] ?? [];
+		if (!is_array($exclude) || empty($exclude)) return false;
+		$today = wp_date('Y-m-d'); // venue timezone
+		return in_array($today, array_map('strval', $exclude), true);
+	}
+
+	/**
+	 * Authority check (redeem path): refuse the redeem when today is an
+	 * excluded date for the ticket's product. Unconditional by design —
+	 * the admin listed these dates explicitly, blocking is the intent.
+	 */
+	private function checkExcludedDate($codeObj, $metaObj, $order) {
+		if ($this->isRedeemOperationOnExcludedDate($codeObj, $metaObj, $order)) {
+			throw new Exception("#8021 ".esc_html__("Ticket not valid on this date (excluded day).", 'event-tickets-with-ticket-scanner'));
+		}
+	}
 	/**
 	 * Is an order-less ticket scanned before its list's event starts?
 	 *
@@ -4136,6 +4190,7 @@ final class sasoEventtickets_Ticket {
 
 			$this->checkEventStart($codeObj, $metaObj, $order);
 			$this->checkEventEnd($codeObj, $metaObj, $order);
+			$this->checkExcludedDate($codeObj, $metaObj, $order);
 
 			$user_id = $order != null ? intval($order->get_user_id()) : get_current_user_id();
 			$user_id = intval($user_id);
@@ -4197,6 +4252,12 @@ final class sasoEventtickets_Ticket {
 						$this->checkEventEnd($codeObj, $metaObj, $order);
 					} catch (Exception $e) {
 						throw new Exception(esc_html__("Redeem operation not possible. Too late.", 'event-tickets-with-ticket-scanner'));
+					}
+
+					try {
+						$this->checkExcludedDate($codeObj, $metaObj, $order);
+					} catch (Exception $e) {
+						throw new Exception(esc_html__("Ticket not valid on this date (excluded day).", 'event-tickets-with-ticket-scanner'));
 					}
 
 					$this->MAIN->getAdmin()->executeJSON('redeemWoocommerceTicketForCode', $data, true);
