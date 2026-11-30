@@ -462,10 +462,14 @@ class sasoEventtickets_DB {
 
 	public function _db_datenholen_prepared($sql, $felder) {
 		global $wpdb;
-		for ($a=0;$a<count($felder);$a++) {
-			//$felder[$a] = $wpdb->esc_like( $felder[$a] );
-			$felder[$a] = $this->reinigen_in( $felder[$a] );
-		}
+		// Security (26.11.2026, Security-Sweep): the values were escaped with
+		// reinigen_in() (addslashes) BEFORE $wpdb->prepare() escaped them a
+		// second time. addslashes is not SQL escaping, so a value containing a
+		// quote or a backslash was stored/compared in a doubly escaped form:
+		// the offline_sync dedupe lookup (eid) never matched the plain
+		// inserted row and the event was processed twice, and an auth token
+		// code with a quote never matched either. prepare() does the escaping
+		// — the pre-escaping has to go.
 		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- generic executor — callers build $sql via prepare() with placeholders
 		$sql = $wpdb->prepare( $sql, $felder );
 		return $this->_db_datenholen($sql);
@@ -610,8 +614,11 @@ class sasoEventtickets_DB {
 			if (!empty($wpdb->last_error)) {
 				$this->installiereTabellen(true);
 				$this->MAIN->getAdmin()->logErrorToDB(new Exception("Database error"), null, $wpdb->last_error);
-				echo $wpdb->last_error;
-				wp_die($wpdb->last_error);
+				// Security (27.11.2026): the raw DB error can contain parts of the failed query and thus
+				// user input — it must never be echoed unescaped (info disclosure + reflected XSS).
+				// The unescaped text stays in the error log (logErrorToDB above).
+				echo esc_html($wpdb->last_error);
+				wp_die(esc_html($wpdb->last_error));
 			}
 		endif;
 		return $erg;

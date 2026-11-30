@@ -1,3 +1,12 @@
+= 3.4.2 — 2026-11-30 =
+* Security: the public frontend actions now require a valid nonce, so a third-party page can no longer trigger ticket and order actions in a visitor's browser
+* Security: the "register user to ticket" endpoint stays closed until the shop owner activates it in the settings, and it now asks for the CVV of the code — the CVV actually protects the ticket again
+* Security: ticket code checks and registrations are rate limited per IP, so customer-chosen ticket numbers can no longer be brute-forced
+* Security: the scanner auth token is reset between requests, so a token from an earlier request can no longer be used for the next one
+* Fix: the shop manager can print ticket PDFs and ticket badges at the counter again — those actions ask for the shop capability instead of the administrator role
+* Fix: the options migration flag is invalidated when it changes, so options saved during the migration request are no longer invisible
+* Fix: the support info block shows the real update date again — the date comes from the changelog heading in readme.txt and now recognises the typographic dash of the recent entries
+
 = 3.4.1 — 2026-11-22 =
 * Seating: circle and semicircle bulk layouts in the seat planner — the click point sets the center, radius is configurable, and grid mode creates concentric rings (auto row labels A→B→C keep working)
 * Scanner: excluded dates (Premium day-picker exclusion list) are now enforced at check-in — tickets valid for a whole period are rejected on blocked days like Christmas, with a clear red message at the scanner

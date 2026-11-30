@@ -23,12 +23,32 @@ class sasoEventtickets_Options {
 	/**
 	 * Check if options have been migrated from wp_options to custom table.
 	 * Result is cached for the duration of the request.
+	 *
+	 * The flag itself is re-read whenever it changes (see the
+	 * updated_option/deleted_option hooks below): whoever flips it has to be
+	 * able to switch the read source, and a stale cache would keep reading
+	 * from the table that is no longer the source of truth.
 	 */
 	private function _isMigrationComplete(): bool {
 		if ($this->_migrationComplete === null) {
 			$this->_migrationComplete = (get_option('saso_eventtickets_options_migrated', '0') === '1');
 		}
 		return $this->_migrationComplete;
+	}
+
+	/**
+	 * Keep the migration cache in sync with the option it is derived from.
+	 * Without this, a request that changes the flag keeps reading options
+	 * from the old source until the next request.
+	 */
+	public function registerMigrationCacheHooks(): void {
+		$invalidate = function ($option = '', $value = null) {
+			if ($option !== 'saso_eventtickets_options_migrated') return;
+			$this->resetMigrationCache();
+		};
+		add_action('updated_option', $invalidate, 10, 2);
+		add_action('added_option', $invalidate, 10, 2);
+		add_action('deleted_option', $invalidate, 10, 2);
 	}
 
 	/**

@@ -104,8 +104,19 @@ class sasoEventtickets_Base {
 			WP_Filesystem();
 		}
 		$content = $wp_filesystem->get_contents($readme);
+		if (($content === false || $content === null || $content === '') && is_readable($readme)) {
+			// Some environments have no local filesystem implementation (the WP
+			// test suite sets FS_METHOD=ftpext), there the filesystem read returns
+			// false and the trust date would stay empty. The file belongs to the
+			// plugin itself, so a direct read is safe here.
+			// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+			$content = file_get_contents($readme);
+		}
 		if ($content === false || $content === null) return $cached;
-		if (preg_match('/^= *[0-9.]+ +- +(\d{4}-\d{2}-\d{2}) *=/m', $content, $match)) {
+		// The dash in the changelog heading is accepted as hyphen, en dash and em
+		// dash - a heading written with a typographic dash must not make the trust
+		// date fall back to an older release (or disappear completely).
+		if (preg_match('/^= *[0-9.]+ +[\x{2013}\x{2014}-] +(\d{4}-\d{2}-\d{2}) *=/mu', $content, $match)) {
 			$cached = $match[1];
 		}
 

@@ -700,11 +700,17 @@ qrScanner.toggleFlash(); // toggle the flash if supported; async.
         return getCookie(name);
     }
     function setCookie(cname, cvalue, exdays) {
+      // Security (26.11.2026, Security-Sweep): the auth token (redeem rights +
+      // the offline pack with all valid ticket codes) was stored in a plain
+      // cookie without Secure/SameSite and was sent with every request of the
+      // whole site (path=/). Now: value encoded, Secure where possible,
+      // SameSite=Strict so it is not attached to cross-site requests.
       var d = new Date();
       if (!exdays) exdays = 30;
       d.setTime(d.getTime() + (exdays * 24 * 60 * 60 * 1000));
       var expires = "expires="+d.toUTCString();
-      document.cookie = cname + "=" + cvalue + ";" + expires + ";path=/";
+      var secure = (window.location && window.location.protocol === "https:") ? ";Secure" : "";
+      document.cookie = cname + "=" + encodeURIComponent(cvalue) + ";" + expires + ";path=/;SameSite=Strict" + secure;
     }
     function getCookie(cname) {
       var name = cname + "=";
@@ -715,7 +721,15 @@ qrScanner.toggleFlash(); // toggle the flash if supported; async.
           c = c.substring(1);
         }
         if (c.indexOf(name) === 0) {
-          return c.substring(name.length, c.length);
+          // Security (26.11.2026, Security-Sweep): setCookie() encodes the value
+          // now, so the counterpart has to decode it again — otherwise the
+          // stored auth token would be read back mangled and the scanner
+          // session would break.
+          try {
+            return decodeURIComponent(c.substring(name.length, c.length));
+          } catch (e) {
+            return c.substring(name.length, c.length);
+          }
         }
       }
       return "";
@@ -1690,7 +1704,7 @@ qrScanner.toggleFlash(); // toggle the flash if supported; async.
     function displayRedeemedOrderInfo(code, data) {
         vibrateOnResult(data.errors.length === 0);
         let content = $('<div>');
-        content.html('<center>'+code+'</center>');
+        content.html('<center>'+escapeHtml(code)+'</center>');
         if (data.errors.length > 0) {
             content.append('<h3 style="color:red !important;text-align:center;">'+__('ERRORS - see reason below', 'event-tickets-with-ticket-scanner')+'</h3>');
         } else if (data.not_redeemed.length) { // is not implemented yet
@@ -1777,7 +1791,7 @@ qrScanner.toggleFlash(); // toggle the flash if supported; async.
         let div = $('<div>').css('padding', '10px');
 
         div.html('<h3 style="text-align:center;color:black !important;">'+_x("Order Ticket", 'label', 'event-tickets-with-ticket-scanner')+'</h3>');
-        div.append($('<div style="text-align:center;">').html(data.order_infos.code));
+        div.append($('<div style="text-align:center;">').html(escapeHtml(data.order_infos.code)));
         div.append("<b>"+_x("Includes", 'label', 'event-tickets-with-ticket-scanner')+": </b>"+sprintf(__('%s Products, %s Tickets', 'event-tickets-with-ticket-scanner'), data.order_infos.products.length, data.ticket_infos.length)+'<br>');
         div.append('<b>'+_x("Order ID", 'label', 'event-tickets-with-ticket-scanner')+': </b>#'+data.order_infos.id+'<br>');
         div.append('<b>'+_x("Created", 'label', 'event-tickets-with-ticket-scanner')+': </b>'+data.order_infos.date_created+'<br>');
@@ -1983,7 +1997,7 @@ qrScanner.toggleFlash(); // toggle the flash if supported; async.
         if (ret.product_price != ret.paid_price) {
             p.append(' <b>('+ret.product_price_label+' '+ret.product_price_as_string+')</b>');
         }
-        $('<p style="text-align:center;">').html(system.code).appendTo(div);
+        $('<p style="text-align:center;">').html(escapeHtml(system.code)).appendTo(div);
 
         // Big display blocks (per-element scanner options): prepended so
         // they sit right under the validation status — readable at arm's
@@ -2206,8 +2220,11 @@ qrScanner.toggleFlash(); // toggle the flash if supported; async.
 
     // Helper: escape HTML
     function escapeHtml(text) {
-        if (!text) return '';
-        return String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        // Security (26.11.2026, Security-Sweep): the single quote was missing, so
+        // the helper was unsafe in attribute contexts. All five characters are
+        // escaped now (reference: scanner-offline.js).
+        if (text == null) return '';
+        return String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
     // Build SVG seating map (same approach as seating_frontend.js)
@@ -2561,8 +2578,12 @@ qrScanner.toggleFlash(); // toggle the flash if supported; async.
         return div;
     }
     function cleanPublicTicketNumber(code) {
+        // Security (26.11.2026, Security-Sweep): the old version only replaced
+        // "'" with "-" — "<", ">" and '"' survived and the value is rendered as
+        // HTML in several places. An allowlist is the safe base: a ticket number
+        // is alphanumeric plus the separators the plugin itself uses.
         if (code) {
-            return code.replace(/'/g, "-").trim();
+            return String(code).replace(/[^A-Za-z0-9_\-:]/g, "").trim();
         }
         return '';
     }

@@ -1398,8 +1398,22 @@ if (!class_exists('sasoEventtickets_WC_Product')) {
 		 * @return array {products: [...], dates: {date => [{product_id, product_name, count}]}}
 		 */
 		public function getAllDaychooserCalendarData(array $data): array {
-			$dateFrom = isset($data['date_from']) ? sanitize_text_field($data['date_from']) : wp_date('Y-m-d');
-			$dateTo = isset($data['date_to']) ? sanitize_text_field($data['date_to']) : wp_date('Y-m-d');
+			// Security (26.11.2026, Security-Sweep): the dates came from
+			// $_POST['data'] and were only run through sanitize_text_field(),
+			// which does not remove the slashes WordPress adds. They were
+			// then escaped with esc_sql() (= addslashes) and concatenated
+			// into the SQL string — a doubly escaped value breaks out of the
+			// quote and the rest of the statement is live SQL. The dates are
+			// now reduced to a strict Y-m-d whitelist and passed in as bound
+			// parameters.
+			$dateFrom = isset($data['date_from'])
+				? SASO_EVENTTICKETS::sanitize_date_from_datepicker($data['date_from'])
+				: wp_date('Y-m-d');
+			$dateTo = isset($data['date_to'])
+				? SASO_EVENTTICKETS::sanitize_date_from_datepicker($data['date_to'])
+				: wp_date('Y-m-d');
+			if ($dateFrom === '') $dateFrom = wp_date('Y-m-d');
+			if ($dateTo === '') $dateTo = wp_date('Y-m-d');
 			$excludeIds = [];
 			if (!empty($data['exclude_products'])) {
 				$excludeIds = array_map('intval', explode(',', sanitize_text_field($data['exclude_products'])));
@@ -1437,17 +1451,18 @@ if (!class_exists('sasoEventtickets_WC_Product')) {
 			$codes_table = $db->getTabelle('codes');
 			$idList = implode(',', array_map('intval', $activeIds));
 
-			$rows = $db->_db_datenholen(
+			$rows = $db->_db_datenholen_prepared(
 				"SELECT JSON_UNQUOTE(JSON_EXTRACT(meta, '$.wc_ticket.day_per_ticket')) AS ticket_date,
-				        JSON_UNQUOTE(JSON_EXTRACT(meta, '$.woocommerce.product_id')) AS product_id,
-				        COUNT(*) AS ticket_count
-				 FROM {$codes_table}
-				 WHERE aktiv = 1
-				   AND JSON_EXTRACT(meta, '$.wc_ticket.is_daychooser') = 1
-				   AND JSON_EXTRACT(meta, '$.woocommerce.product_id') IN ({$idList})
-				   AND JSON_UNQUOTE(JSON_EXTRACT(meta, '$.wc_ticket.day_per_ticket')) BETWEEN '" . esc_sql($dateFrom) . "' AND '" . esc_sql($dateTo) . "'
-				 GROUP BY ticket_date, product_id
-				 ORDER BY ticket_date"
+			        JSON_UNQUOTE(JSON_EXTRACT(meta, '$.woocommerce.product_id')) AS product_id,
+			        COUNT(*) AS ticket_count
+			 FROM {$codes_table}
+			 WHERE aktiv = 1
+			   AND JSON_EXTRACT(meta, '$.wc_ticket.is_daychooser') = 1
+			   AND JSON_EXTRACT(meta, '$.woocommerce.product_id') IN ({$idList})
+			   AND JSON_UNQUOTE(JSON_EXTRACT(meta, '$.wc_ticket.day_per_ticket')) BETWEEN %s AND %s
+			 GROUP BY ticket_date, product_id
+			 ORDER BY ticket_date",
+				[$dateFrom, $dateTo]
 			);
 
 			$dates = [];

@@ -2186,10 +2186,13 @@
 		 * @returns {string}
 		 */
 		escapeHtml: function(text) {
-			if (!text) return '';
-			var div = document.createElement('div');
-			div.textContent = text;
-			return div.innerHTML;
+			// Security (26.11.2026, Security-Sweep): textContent only escapes
+			// "&", "<" and ">" — quotes survive, so the helper was unsafe in
+			// attribute contexts (data-image="…"). All five characters now.
+			if (text == null) return '';
+			return String(text).replace(/[&<>"']/g, function(c) {
+				return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+			});
 		}
 	};
 

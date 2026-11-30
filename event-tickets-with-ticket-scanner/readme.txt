@@ -3,8 +3,8 @@ Contributors: sasonikolov
 Tags: event tickets, ticket scanner, box office, pos, seating plan, woocommerce tickets, congress, membership
 Requires at least: 6.0
 Requires PHP: 8.1
-Stable tag: 3.4.1
-Tested up to: 7.1
+Stable tag: 3.4.2
+Tested up to: 7.2
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -272,6 +272,15 @@ Major release: Old premium version will no longer work with this version. Intera
 Old premium version will no longer work with this version. You need to downgrade the basic plugin or get a new license for premium to update your premium plugin too.
 
 == Changelog ==
+
+= 3.4.2 — 2026-11-30 =
+* Security: the public frontend actions now require a valid nonce, so a third-party page can no longer trigger ticket and order actions in a visitor's browser
+* Security: the "register user to ticket" endpoint stays closed until the shop owner activates it in the settings, and it now asks for the CVV of the code — the CVV actually protects the ticket again
+* Security: ticket code checks and registrations are rate limited per IP, so customer-chosen ticket numbers can no longer be brute-forced
+* Security: the scanner auth token is reset between requests, so a token from an earlier request can no longer be used for the next one
+* Fix: the shop manager can print ticket PDFs and ticket badges at the counter again — those actions ask for the shop capability instead of the administrator role
+* Fix: the options migration flag is invalidated when it changes, so options saved during the migration request are no longer invisible
+* Fix: the support info block shows the real update date again — the date comes from the changelog heading in readme.txt and now recognises the typographic dash of the recent entries
 
 = 3.4.1 — 2026-11-22 =
 * Seating: circle and semicircle bulk layouts in the seat planner — the click point sets the center, radius is configurable, and grid mode creates concentric rings (auto row labels A→B→C keep working)

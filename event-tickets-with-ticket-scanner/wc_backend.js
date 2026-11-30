@@ -204,7 +204,10 @@ function SasoEventticketsValidator_WC_backend($, phpObject) {
 							}
 							elem.append("Order Id: "+metaObj.woocommerce.order_id+"<br>");
 							if (ticket_info._customer_name) {
-								elem.append(ticket_info._customer_name);
+								// Security (26.11.2026, Security-Sweep): the billing name is guest-
+								// controlled at checkout. .append(String) parses it as HTML ->
+								// stored XSS in the print view. A text node renders it as text.
+								elem.append(document.createTextNode(ticket_info._customer_name));
 							}
 							elem.append($('<div style="margin-top:10px;margin-bottom:15px;">').qrcode(ticket_info.code));
 							elem.append('<hr>');

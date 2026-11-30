@@ -21,6 +21,8 @@ function SasoEventticketsValidator(_myAjaxVar) {
 	var DATEN_URL = myAjax.url;
 	var PARAS = {};
 	var CODE_ELEMENT;
+	let CURRENT_CODE = '';
+	let CURRENT_CVV = '';
 	var BUTTON_ELEMENT;
 	var ELEM_OUTPUT;
 	var OPTIONS = {list:[], mapKeys:{}};
@@ -63,6 +65,13 @@ function SasoEventticketsValidator(_myAjaxVar) {
 			if (_spinnerElem) _spinnerElem.style.display = "none";
 		  }
 		};
+		// Security (26.11.2026, Security-Sweep): the server-side CSRF gate on the
+		// public frontend entry point verifies the nonce. It was declared in
+		// DATA but never sent — so the gate would have rejected every
+		// legitimate request. Attach it centrally here, so all calls are covered.
+		if (DATA && DATA.nonce && url.indexOf("nonce=") === -1) {
+			url += (url.indexOf("?") === -1 ? "?" : "&") + "nonce=" + encodeURIComponent(DATA.nonce);
+		}
 		xhttp.open("GET", url, true);
 		xhttp.send(url);
 		return xhttp;
@@ -127,7 +136,13 @@ function SasoEventticketsValidator(_myAjaxVar) {
 	}
 
 	function _registerToCode(code, value) {
-		let url = DATEN_URL+'?action='+myAjax._action+'&a_sngmbh=registerToCode&data[code]='+encodeURIComponent(code)+'&data[value]='+encodeURIComponent(value)+'&t='+new Date().getTime();
+	// Security (26.11.2026, Security-Sweep): the code field may contain
+	// "CODE:CVV". The CVV must not travel inside the code parameter.
+	let regCode = String(code === undefined || code === null ? '' : code).trim();
+	if (regCode.indexOf(':') > -1) regCode = regCode.split(':')[0].trim();
+	if (regCode === '') regCode = CURRENT_CODE;
+		let url = DATEN_URL+'?action='+myAjax._action+'&a_sngmbh=registerToCode&data[code]='+encodeURIComponent(regCode)+'&data[value]='+encodeURIComponent(value)+'&t='+new Date().getTime();
+		if (CURRENT_CVV) url += '&data[cvv]='+encodeURIComponent(CURRENT_CVV);
 		macheAjax(url, responseText=>{
 			//let obj = JSON.parse(responseText);
 			$(ELEM_OUTPUT).html($('<center/>').text(_getOptions_getValByKey('textRegisterSaved')));
@@ -167,7 +182,11 @@ function SasoEventticketsValidator(_myAjaxVar) {
 		return elem;
 	}
 	function __escHtml(v) {
-		return String(v === undefined || v === null ? '' : v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+		// Security (26.11.2026, Security-Sweep): the single quote was missing, so
+		// the helper was unsafe in attribute contexts. All five characters now.
+		return String(v === undefined || v === null ? '' : v).replace(/[&<>"']/g, function(c) {
+			return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+		});
 	}
 	function __displayMessage(text) {
 		ELEM_OUTPUT.innerHTML = text;
@@ -401,6 +420,7 @@ function SasoEventticketsValidator(_myAjaxVar) {
 					if (obj.data.valid === 6 && !cvv) { // cvv
 						let value = prompt(__("Please enter your CVV for this ticket", 'event-tickets-with-ticket-scanner'));
 						if (value) {
+							CURRENT_CVV = String(value).trim();
 							__callCheckService(value);
 							return;
 						}
@@ -415,6 +435,8 @@ function SasoEventticketsValidator(_myAjaxVar) {
 				code = parts[0].trim();
 				cvv = parts[1].trim();
 			}
+			CURRENT_CODE = code;
+			CURRENT_CVV = cvv || '';
 			__callCheckService(cvv);
 		}
 

@@ -159,9 +159,22 @@ function sasoEventtickets(_myAjaxVar, doNotInit) {
 		return dateStr + (isEstimate ? ' (estimate)' : '');
 	}
 
-	function destroy_tags(t) {
+		// Security (26.11.2026, Security-Sweep): central HTML escaper. DataTables 1.x
+	// renders a column without a render callback as raw HTML, and the billing
+	// name/company are guest-controlled at checkout -> stored XSS in the admin.
+	// Escapes all five characters (reference: scanner-offline.js).
+	function escapeHtml(s) {
+		return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+			return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+		});
+	}
+
+function destroy_tags(t) {
+		// Security (26.11.2026, Security-Sweep): the single .replace() only hit the
+		// FIRST "<" and ">" — "<<img src=x onerror=…>" still left a live tag behind.
+		// The global flag closes that hole.
 		if (t != null) {
-			t = t.replace("<", "").replace(">","");
+			t = String(t).replace(/</g, "").replace(/>/g, "");
 		}
 		return t;
 	}
@@ -2542,8 +2555,10 @@ function sasoEventtickets(_myAjaxVar, doNotInit) {
 					"columns":[
 						{"data":null,"className":'details-control',"orderable":false,"defaultContent":'', "width":10},
 						{"data":"time", "orderable":true, "width":80},
-						{"data":"exception_msg", "orderable":true},
-						{"data":"caller_name", "orderable":true},
+						{"data":"exception_msg", "orderable":true,
+								"render": function (data, type, row) { return escapeHtml(data); }},
+						{"data":"caller_name", "orderable":true,
+								"render": function (data, type, row) { return escapeHtml(data); }},
 					]
 				});
 				tabelle.css("width", "100%");
@@ -2557,7 +2572,7 @@ function sasoEventtickets(_myAjaxVar, doNotInit) {
 					} else {
 						// Open this row
 						let d = row.data();
-						row.child( "#"+d.id+'<br><pre>'+destroy_tags(d.msg)+'</pre>' ).show();
+						row.child( "#"+d.id+'<br><pre>'+escapeHtml(d.msg)+'</pre>' ).show();
 						tr.addClass('shown');
 					}
 
@@ -7261,13 +7276,15 @@ function sasoEventtickets(_myAjaxVar, doNotInit) {
 				if (_getOptions_isActivatedByKey('displayAdminAreaColumnBillingName')) {
 					addition_column_offset++;
 					table_columns.splice(3, 0, {
-						"data":"_customer_name","orderable":false
+						"data":"_customer_name","orderable":false,
+            "render": function (data, type, row) { return escapeHtml(data); }
 					});
 				}
 				if (_getOptions_isActivatedByKey('displayAdminAreaColumnBillingCompany')) {
 					addition_column_offset++;
 					table_columns.splice(3, 0, {
-						"data":"_customer_company","orderable":false
+						"data":"_customer_company","orderable":false,
+            "render": function (data, type, row) { return escapeHtml(data); }
 					});
 				}
 				if (_getOptions_isActivatedByKey('displayAdminAreaColumnConfirmedCount')) {

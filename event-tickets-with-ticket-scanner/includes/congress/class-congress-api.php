@@ -215,8 +215,25 @@ class sasoEventtickets_CongressApi {
         }
 
         if (!wp_check_password($password, $section['password_hash'])) {
+            // Security (26.11.2026, Security-Sweep): the section password was
+            // checked without any attempt limit, so a ticket holder could
+            // brute-force it online (wp_check_password is slow by design).
+            // After 5 wrong attempts the section stays locked for 15 minutes.
+            $attempt_key = 'congress_unlock_attempts_' . md5($ticket_id . '_' . $section_id);
+            $attempts = (int)get_transient($attempt_key);
+            $attempts++;
+            set_transient($attempt_key, $attempts, 15 * MINUTE_IN_SECONDS);
+            if ($attempts >= 5) {
+                return new WP_Error(
+                    'too_many_attempts',
+                    __('Too many wrong passwords. Please try again later.', 'event-tickets-with-ticket-scanner'),
+                    ['status' => 429]
+                );
+            }
             return new WP_Error('wrong_password', __('Wrong password.', 'event-tickets-with-ticket-scanner'), ['status' => 403]);
         }
+        // correct password — reset the attempt counter
+        delete_transient('congress_unlock_attempts_' . md5($ticket_id . '_' . $section_id));
 
         $unlock_key = 'congress_section_unlock_' . md5($ticket_id . '_' . $section_id);
         set_transient($unlock_key, true, HOUR_IN_SECONDS);

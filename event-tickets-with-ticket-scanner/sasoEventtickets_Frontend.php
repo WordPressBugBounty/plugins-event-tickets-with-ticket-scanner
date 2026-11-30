@@ -18,18 +18,49 @@ class sasoEventtickets_Frontend {
 					$ret = $this->getOptions();
 					break;
 				case "registerToCode":
+					// Security (26.11.2026, Security-Sweep): the feature is opt-in
+					// (option allowUserRegisterCode, default OFF). The endpoint was
+					// reachable regardless of the option — anyone could claim a
+					// ticket code for an arbitrary value on every installation.
+					if (!$this->MAIN->getOptions()->isOptionCheckboxActive('allowUserRegisterCode')) {
+						throw new Exception(__('#9200 code registration is not enabled', 'event-tickets-with-ticket-scanner'));
+					}
 					$ret = $this->registerToCode($data);
 					break;
 				case "premium":
 					$ret = $this->executeJSONPremium($data);
 					break;
 				default:
-					throw new Exception(sprintf(esc_html__('function "%s" not implemented', 'event-tickets-with-ticket-scanner'), $a));
+					/* translators: %s: the name of the requested frontend action. */
+					throw new Exception(sprintf(esc_html__('function "%s" not implemented', 'event-tickets-with-ticket-scanner'), esc_html($a)));
 			}
 		} catch(Exception $e) {
 			return wp_send_json_error(['msg'=>$e->getMessage()]);
 		}
 		return wp_send_json_success($ret);
+	}
+
+	/**
+	 * Security (26.11.2026, Security-Sweep): cheap per-IP rate limit for the
+	 * public (nopriv) frontend actions. Same pattern as the wallet REST API
+	 * (includes/wallet/class-wallet-rest.php): a transient counter per IP.
+	 * getRealIpAddr() only trusts proxy headers when the shop explicitly
+	 * opted in ('trustProxyIpHeaders'), so the limit cannot be spoofed by
+	 * default.
+	 *
+	 * @param string $bucket  Action bucket (e.g. 'check', 'register')
+	 * @param int    $limit   Requests allowed per window
+	 * @param int    $window  Window in seconds
+	 */
+	private function enforcePublicRateLimit(string $bucket, int $limit = 60, int $window = 300): void {
+		$ip = $this->MAIN->getCore()->getRealIpAddr();
+		if ($ip === '') return;
+		$key = 'saso_et_fe_rl_' . $bucket . '_' . md5($ip);
+		$count = intval(get_transient($key));
+		if ($count >= $limit) {
+			wp_send_json_error(['code' => 'rate_limited', 'msg' => __('Too many requests. Please try again later.', 'event-tickets-with-ticket-scanner')], 429);
+		}
+		set_transient($key, $count + 1, $window);
 	}
 
 	private function executeJSONPremium($data) {
@@ -43,6 +74,7 @@ class sasoEventtickets_Frontend {
 	private function checkIfOnlyLoggedInIsAffected($data) {
 		if ($this->MAIN->getOptions()->isOptionCheckboxActive('onlyForLoggedInWPuser') && !is_user_logged_in()) {
 			$v = trim($this->MAIN->getOptions()->getOptionValue('onlyForLoggedInWPuserMessage'));
+			// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- the message is written by the shop owner (admin-controlled) and delivered as JSON (wp_send_json_error), not into an HTML sink; escaping here would corrupt the merchant's own text
 			throw new Exception($v);
 		}
 		return $data;
@@ -292,6 +324,12 @@ class sasoEventtickets_Frontend {
 	}
 
 	public function checkCode($data) {
+		// Security (26.11.2026, Security-Sweep): checkCode is a public endpoint
+		// (nopriv) that answers "is this ticket code valid / registered / expired".
+		// Unthrottled, that is a brute-force oracle for customer-chosen codes
+		// (many are short, e.g. "MUSTERMANN") — and combined with the
+		// registerToCode path it is a ticket-takeover chain.
+		$this->enforcePublicRateLimit('check', 60, 5 * MINUTE_IN_SECONDS);
 		if (!isset($data['code']) || trim($data['code']) == "") throw new Exception("#1001 code parameter is missing");
 
 		$data = apply_filters($this->MAIN->_add_filter_prefix.'beforeCheckCodePre', $data);
@@ -372,12 +410,44 @@ class sasoEventtickets_Frontend {
 	}
 
 	private function registerToCode($data) {
+		// Security (26.11.2026, Security-Sweep): registration writes to the code
+		// (claims the ticket) — tighter budget than the read-only check.
+		$this->enforcePublicRateLimit('register', 20, 5 * MINUTE_IN_SECONDS);
+		// Security (26.11.2026, Security-Sweep): the operator option
+		// "onlyForLoggedInWPuser" is meant to restrict the ticket code to
+		// logged-in users — but the gate was only applied to checkCode, not to
+		// registerToCode. An anonymous visitor could therefore claim a code
+		// that the operator wanted to restrict to registered customers.
+		$data = $this->checkIfOnlyLoggedInIsAffected($data);
 		if(!isset($data['code'])) throw new Exception("#9201 code parameter missing");
 		if(!isset($data['value'])) throw new Exception("#9202 value parameter missing");
-		$codeObj = $this->MAIN->getCore()->retrieveCodeByCode($data['code']);
+		// Security (26.11.2026, Security-Sweep): the frontend sends code and CVV in
+		// ONE field ("CODE:CVV"). It is split here, so the lookup gets the code
+		// only (clearCode() strips the colon) and the CVV can be verified.
+		$codeInput = trim((string)$data['code']);
+		$cvvGiven = '';
+		if (strpos($codeInput, ':') !== false) {
+			$parts = explode(':', $codeInput, 2);
+			$codeInput = trim($parts[0]);
+			$cvvGiven = trim($parts[1]);
+		}
+		if (isset($data['cvv']) && trim((string)$data['cvv']) !== '') {
+			$cvvGiven = trim((string)$data['cvv']);
+		}
+		$data['code'] = $codeInput;
+		$codeObj = $this->MAIN->getCore()->retrieveCodeByCode($codeInput);
 		if ($codeObj['aktiv'] != 1) throw new Exception("#9205 ticket number not correct");
 		if ($this->MAIN->getCore()->checkCodeExpired($codeObj)) throw new Exception("#9206 ticket expired");
 		if ($this->MAIN->getCore()->isCodeIsRegistered($codeObj)) throw new Exception("#9207 ticket already taken - cannot register user to this ticket");
+		// Security (26.11.2026, Security-Sweep): a code that carries a CVV must
+		// prove knowledge of it. checkCode already asks for the CVV — the
+		// registration path skipped it, so the CVV was no protection at all
+		// against claiming someone else's ticket.
+		if (!empty($codeObj['cvv'])) {
+			if ($cvvGiven === '' || strtoupper($cvvGiven) != strtoupper($codeObj['cvv'])) {
+				throw new Exception("#9208 cvv required for this ticket");
+			}
+		}
 		// speicher registrierung
 		$metaObj = $this->MAIN->getCore()->encodeMetaValuesAndFillObject($codeObj['meta'], $codeObj);
 		$metaObj['user']['value'] = htmlentities($data['value']);
@@ -394,7 +464,14 @@ class sasoEventtickets_Frontend {
 		// send webhook if activated
 		$this->MAIN->getCore()->triggerWebhooks(7, $codeObj);
 		do_action( $this->MAIN->_do_action_prefix.'frontend_registerToCode', $data, $codeObj );
-		return $metaObj;
+		// Security (26.11.2026, Security-Sweep): the method returned the whole
+		// $metaObj, which the JSON response hands to the (unauthenticated)
+		// caller. It contains wc_ticket.idcode and order_id — together with the
+		// code that is public on the printed ticket, that is enough to build
+		// the ticket URL {idcode}-{order}-{code} and open someone else's
+		// ticket. The frontend (validator.js) ignores the response payload and
+		// only shows a confirmation, so the data is not needed here.
+		return ["status" => "ok"];
 	}
 }
 ?>

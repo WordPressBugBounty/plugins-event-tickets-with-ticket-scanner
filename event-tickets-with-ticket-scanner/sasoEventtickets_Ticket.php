@@ -2435,6 +2435,24 @@ final class sasoEventtickets_Ticket {
 		$this->codeObj = $codeObj;
 		$this->order = null;
 	}
+
+	/**
+	 * Forget the scanner auth token of this handler instance.
+	 *
+	 * The token is request state: it is set in rest_permission_callback() and
+	 * in offline_token() and belongs to the request that carried it. The
+	 * handler is a singleton, so without an explicit reset the token of the
+	 * previous request stays on the instance and is used for the next one —
+	 * and as soon as that token is not in the database anymore (deleted, or
+	 * rolled back) every list/product check fails with "#509 auth token not
+	 * found" instead of running unauthenticated.
+	 *
+	 * @return void
+	 */
+	public function resetAuthtoken(): void {
+		$this->authtoken = null;
+		$this->authtoken_id = 0;
+	}
 	private function getCodeObj($dontFailPaid=false, $code="") {
 		if ($this->codeObj != null) {
 			$this->codeObj = $this->MAIN->getCore()->setMetaObj($this->codeObj);
@@ -3804,7 +3822,16 @@ final class sasoEventtickets_Ticket {
 			if ($ticket_template != null) {
 				$template = $ticket_template['template'];
 			}
-			if (SASO_EVENTTICKETS::issetRPara('testDesigner') ) {
+			// Security (26.11.2026, Security-Sweep): the admin preview mode was
+			// reachable for every visitor who added ?testDesigner=1 to the
+			// ticket URL — the capability/nonce checks were commented out
+			// ("nonce test is not working, because this function is also
+			// called from the other methods"). The nonce cannot be verified
+			// here, but the capability can: the preview is an admin feature
+			// and must not be switchable from the outside.
+			$isDesignerTestMode = SASO_EVENTTICKETS::issetRPara('testDesigner')
+				&& current_user_can('manage_options');
+			if ($isDesignerTestMode ) {
 				if (empty($template)) {
 					$template = $this->MAIN->getAdmin()->getOptionValue("wcTicketDesignerTemplateTest");
 				}

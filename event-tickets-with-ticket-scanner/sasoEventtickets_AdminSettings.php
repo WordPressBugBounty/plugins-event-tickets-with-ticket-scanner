@@ -39,6 +39,20 @@ class sasoEventtickets_AdminSettings {
 			'emptyTableCodes', 'emptyTableLists', 'emptyTableErrorLogs',
 			'removeCode', 'removeCodes', 'removeAllCodesFromList', 'resetCVVAttempts',
 			'addAuthtoken', 'editAuthtoken', 'removeAuthtoken',
+			// Security (26.11.2026, Security-Sweep): the READ counterparts of
+			// the token actions were not protected. getAuthtokens/getAuthtoken
+			// hand out the scanner token codes — with them a role that is
+			// allowed in the admin area can operate the scanner REST API
+			// (including offline_pack, a mass export of all ticket codes).
+			// getCodes exposes all buyer data, downloadPDFTicket the PDF with
+			// participant PII, editUseridFor* re-binds a registration to a
+			// foreign user id, and seating is a full CRUD on the seating
+			// plans (which the separate executeSeatingAdmin endpoint already
+			// gates hard on manage_options).
+			'getAuthtokens', 'getAuthtoken',
+			'getCodes', 'downloadPDFTicket', 'downloadPDFTicketBadge',
+			'editUseridForUserRegistrationFromCode', 'editUseridForUsedInformationFromCode',
+			'seating',
 			'repairTables', 'expose_desctables', 'testing',
 			'addList', 'editList', 'removeList',
 			'addCode', 'addCodes', 'editCode',
@@ -56,7 +70,14 @@ class sasoEventtickets_AdminSettings {
 		// emptyTableCodes, token reads, CSV exports) were reachable by ANY role
 		// listed in adminAreaAllowedRoles. Sensitive actions now hard-require
 		// manage_options.
-		if (in_array(trim($a), $sensitive_actions) && !current_user_can('manage_options')) {
+		// Woo ticket actions follow the Woo shop capability (shop_manager may
+		// print tickets), everything else needs manage_options.
+		$woo_shop_actions = ['downloadPDFTicket', 'downloadPDFTicketBadge'];
+		$has_permission = current_user_can('manage_options');
+		if (in_array(trim($a), $woo_shop_actions, true)) {
+			$has_permission = current_user_can('manage_woocommerce') || current_user_can('edit_shop_orders');
+		}
+		if (in_array(trim($a), $sensitive_actions) && !$has_permission) {
 			if ($just_ret) throw new Exception("Permission denied");
 			return wp_send_json_error("Permission denied", 403);
 		}
@@ -2427,7 +2448,12 @@ class sasoEventtickets_AdminSettings {
 					$order = wc_get_order( $order_id );
 					if ($order != null) {
 						//$ret = $order->get_billing_company()." ".$order->get_billing_last_name();
-						$ret = $order->get_formatted_billing_full_name();
+												// Security (26.11.2026, Security-Sweep): the billing name comes from
+						// the guest at checkout and WooCommerce stores it unfiltered. It was
+						// handed to the admin UI raw (DataTables column, print view), where
+						// it is parsed as HTML -> stored XSS against the admin session.
+						// esc_html() here covers every sink at once.
+						$ret = esc_html($order->get_formatted_billing_full_name());
 					} else {
 						$ret = __('Order not found', 'event-tickets-with-ticket-scanner');
 					}
@@ -2448,7 +2474,10 @@ class sasoEventtickets_AdminSettings {
 			try {
 				$order = wc_get_order( $order_id );
 				if ($order != null) {
-					$ret = $order->get_billing_company();
+										// Security (26.11.2026, Security-Sweep): see getCustomerName() — the
+					// company name is guest-controlled at checkout and must not reach
+					// the admin UI as raw HTML.
+					$ret = esc_html($order->get_billing_company());
 				}
 			} catch (Exception $e) {}
 		}
@@ -4189,19 +4218,11 @@ class sasoEventtickets_AdminSettings {
 
 		$where = "1=1";
 		if (isset($data['list_id']) && intval($data['list_id']) > 0) $where .= " and o.list_id = ".intval($data['list_id']);
-		if (isset($data['status']) && trim((string)$data['status']) !== '') $where .= " and o.status = '".$this->MAIN->getDB()->reinigen_in(trim((string)$data['status']))."'";
 
 		$search = "";
-		if (isset($request['search']['value'])) $search = $this->MAIN->getDB()->reinigen_in($request['search']['value']);
 
 		$columns = ['id', 'list_name', 'status', 'payment_note', 'customer_name', 'time', 'tickets_count'];
 		if ($search != "") {
-			$where .= " and (cast(o.id as char) like '%".$search."%'";
-			$where .= " or l.name like '%".$search."%'";
-			$where .= " or o.status like '%".$search."%'";
-			$where .= " or o.payment_note like '%".$search."%'";
-			$where .= " or o.customer_name like '%".$search."%'";
-			$where .= ")";
 		}
 
 		$order_column = "o.id";

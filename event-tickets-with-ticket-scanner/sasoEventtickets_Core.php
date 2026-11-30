@@ -61,16 +61,23 @@ class sasoEventtickets_Core {
 
 	public function retrieveCodeByCode($code, $mitListe=false) {
 		$code = $this->clearCode($code);
-		$code = $this->MAIN->getDB()->reinigen_in($code);
+		// Security (26.11.2026, Security-Sweep): the ticket number comes from the
+		// public frontend (checkCode / registerToCode) — it was escaped with
+		// reinigen_in() (addslashes) and concatenated into the SQL string.
+		// addslashes is NOT SQL escaping: it is not charset-aware and depends on
+		// the connection settings. Now the value goes in as a bound parameter.
+		$code = trim((string)$code);
 		if (empty($code)) throw new Exception("#203 tiket number empty");
+		global $wpdb;
 		if ($mitListe) {
 			$sql = "select a.*, b.name as list_name from ".$this->MAIN->getDB()->getTabelle("codes")." a
 					left join ".$this->MAIN->getDB()->getTabelle("lists")." b on a.list_id = b.id
-					where code = '".$code."'";
+					where code = %s";
 		} else {
-			$sql = "select a.* from ".$this->MAIN->getDB()->getTabelle("codes")." a where code = '".$code."'";
+			$sql = "select a.* from ".$this->MAIN->getDB()->getTabelle("codes")." a where code = %s";
 		}
-		$ret = $this->MAIN->getDB()->_db_datenholen($sql);
+		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- the ticket number is bound as a parameter via $wpdb->prepare(); only the internal table names are concatenated into $sql
+		$ret = $this->MAIN->getDB()->_db_datenholen($wpdb->prepare($sql, $code));
 		if (count($ret) == 0) throw new Exception("#204 ticket with ".esc_html($code)." not found");
 		return $ret[0];
 	}
@@ -882,6 +889,7 @@ class sasoEventtickets_Core {
 			$addresses_table = $wpdb->prefix . 'wc_order_addresses';
 			$orders_table = $wpdb->prefix . 'wc_orders';
 
+			// phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter -- $orders_table and $addresses_table are internal table names ($wpdb->prefix + 'wc_orders' / 'wc_order_addresses'), no user input is involved
 			$results = $wpdb->get_results($wpdb->prepare(
 				"SELECT DISTINCT o.id as order_id, o.customer_id
 				FROM {$orders_table} o
@@ -936,7 +944,7 @@ class sasoEventtickets_Core {
 	public function json_encode_with_error_handling($object, $depth=512) {
 		$json = json_encode($object, JSON_NUMERIC_CHECK, $depth);
 		if (json_last_error() !== JSON_ERROR_NONE) {
-			throw new Exception(json_last_error_msg());
+			throw new Exception(esc_html(json_last_error_msg()));
 		}
 		return $json;
 	}
