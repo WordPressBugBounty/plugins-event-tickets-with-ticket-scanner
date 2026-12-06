@@ -3,7 +3,7 @@
  * Plugin Name: Event Tickets with Ticket Scanner
  * Plugin URI: https://vollstart.com/event-tickets-with-ticket-scanner/docs/
  * Description: You can create and generate tickets and codes. You can redeem the tickets at entrance using the built-in ticket scanner. You customer can download a PDF with the ticket information. The Premium allows you also to activate user registration and more. This allows your user to register them self to a ticket.
- * Version: 3.4.2
+ * Version: 3.5.0
  * Author: Vollstart
  * Author URI: https://vollstart.com
  * Requires at least: 6.0
@@ -27,7 +27,7 @@ if (!defined('ABSPATH')) exit;
 include_once(plugin_dir_path(__FILE__)."init_file.php");
 
 if (!defined('SASO_EVENTTICKETS_PLUGIN_VERSION'))
-	define('SASO_EVENTTICKETS_PLUGIN_VERSION', '3.4.2');
+	define('SASO_EVENTTICKETS_PLUGIN_VERSION', '3.5.0');
 if (!defined('SASO_EVENTTICKETS_PLUGIN_DIR_PATH'))
 	define('SASO_EVENTTICKETS_PLUGIN_DIR_PATH', plugin_dir_path(__FILE__));
 
@@ -253,6 +253,17 @@ class sasoEventtickets {
 	public function getShopTemplatesHandler() {
 		$this->loadOnce('sasoEventtickets_ShopTemplates');
 		return sasoEventtickets_ShopTemplates::Instance($this);
+	}
+	/**
+	 * RSVP registration mode handler (3.5.0): event mode, registration
+	 * form (base rendering) and the payment-free submission. Since R2 it
+	 * also owns the completion (real tickets via the internal-order
+	 * engine, confirmation mail, one-time cancel token + public cancel
+	 * page) and the manual admin registration.
+	 */
+	public function getRsvpHandler() {
+		$this->loadOnce('sasoEventtickets_Rsvp');
+		return sasoEventtickets_Rsvp::Instance($this);
 	}
 	public function getTicketBadgeHandler() {
 		$this->loadOnce('sasoEventtickets_TicketBadge');
@@ -571,6 +582,13 @@ class sasoEventtickets {
 		});
 		// Congress page is served via the ticket route (…/ticket/{TICKETID}?congress) — see
 		// sasoEventtickets_Ticket::output(). No separate front route needed.
+
+		// RSVP (3.5.0 R2): landing page of the confirmation mail's cancel
+		// link (?et_rsvp_cancel=<token> on the home URL — works on every
+		// permalink config, no rewrite dependency like the /ticket/ route).
+		// The page itself never changes state on a GET — the cancel button
+		// posts to the gated rsvpCancel endpoint (nonce + one-time token).
+		add_action('template_redirect', [$this->getRsvpHandler(), 'maybeRenderCancelPage'], 90);
 
 		do_action( $this->_do_action_prefix.'main_init_frontend' );
 	}
@@ -1729,6 +1747,7 @@ class sasoEventtickets {
 			'ticketScannerDisplayTimes' => $this->getOptions()->isOptionCheckboxActive('ticketScannerDisplayTimes'),
 			'ticketScannerThemeColor' => $this->getOptions()->getOptionValue('ticketScannerThemeColor', '#2e74b5'),
 			'ticketScannerVibrate' => $this->getOptions()->isOptionCheckboxActive('ticketScannerVibrate'),
+			'ticketScannerFullscreenColorFeedback' => $this->getOptions()->isOptionCheckboxActive('ticketScannerFullscreenColorFeedback'),
 			'ticketScannerRescanWaitSeconds' => max(0, intval($this->getOptions()->getOptionValue('ticketScannerRescanWaitSeconds', 7))),
 			'ticketScannerRedeemButtonAtTop' => $this->getOptions()->isOptionCheckboxActive('ticketScannerRedeemButtonAtTop'),
 			'_cvvMaskInput' => (bool) $this->getOptions()->isOptionCheckboxActive('wcTicketScannerCVVMaskInput'),
@@ -2764,6 +2783,17 @@ class sasoEventtickets {
 
 		$event = $this->getAdmin()->getShopEvent(['list_id' => $listId]);
 		if (!isset($event['id'])) return '';
+
+		// RSVP mode (3.5.0 R1): a registration-mode list renders the RSVP
+		// registration form INSTEAD of the buyable product groups — the
+		// event data (head, capacity, types) rides the same list meta and
+		// products. This branch comes BEFORE the event-detail template
+		// override on purpose: the RSVP surface owns its own template
+		// (rsvp_form, premium) — a saved sales template must not swallow
+		// the registration form.
+		if ($this->getRsvpHandler()->isRsvpList($listId)) {
+			return $this->getRsvpHandler()->renderRsvpFormHtml($listId);
+		}
 
 		$divId = "sasoEventTicketsValidator_shop_event";
 		if (isset($attr['divid']) && trim((string)$attr['divid']) != "") {

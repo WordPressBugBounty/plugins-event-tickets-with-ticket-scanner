@@ -118,6 +118,58 @@ if (!class_exists('sasoEventtickets_Seating_Base')) {
 			return $this->getMetaPrefix() . 'seat_selection';
 		}
 
+		/**
+		 * Sanitize a seat selection payload coming from an untrusted request.
+		 *
+		 * The seat selection form field is posted by the browser and is fully
+		 * attacker-controlled: a guest can post any seat_label / seat_category /
+		 * seat_identifier string. The payload travels unmodified through cart item
+		 * meta -> order item meta -> the ticket's `wc_ticket` meta object and is
+		 * finally rendered by the public ticket page, whose Twig templates run
+		 * inside `{% autoescape false %}`. Without sanitizing at this boundary the
+		 * value is stored verbatim and executed as script on the public ticket page.
+		 *
+		 * CVE-2026-137139 (stored XSS via the seat selection parameter).
+		 *
+		 * Only the three free-text fields are attacker-controlled. The seat_id is
+		 * validated against the database (the seat must exist and belong to the
+		 * requested plan), and the block_id is likewise resolved server-side, so
+		 * both are cast to integers here and never carry markup.
+		 *
+		 * @param mixed $seatData Decoded seat selection (single seat or list of seats)
+		 * @return array Normalized list of sanitized seats
+		 */
+		public function sanitizeSeatSelection($seatData): array {
+			if (!is_array($seatData)) {
+				return [];
+			}
+
+			// Legacy single-seat payload: {seat_id: …} instead of [{seat_id: …}]
+			if (isset($seatData['seat_id'])) {
+				$seatData = [$seatData];
+			}
+
+			$clean = [];
+			foreach ($seatData as $seat) {
+				if (!is_array($seat) || !isset($seat['seat_id'])) {
+					continue;
+				}
+				$seatId = intval($seat['seat_id']);
+				if ($seatId <= 0) {
+					continue;
+				}
+				$clean[] = [
+					'seat_id'        => $seatId,
+					'seat_label'     => sanitize_text_field((string) ($seat['seat_label'] ?? '')),
+					'seat_category'  => sanitize_text_field((string) ($seat['seat_category'] ?? '')),
+					'seat_identifier' => sanitize_text_field((string) ($seat['seat_identifier'] ?? '')),
+					'block_id'       => intval($seat['block_id'] ?? 0),
+				];
+			}
+
+			return $clean;
+		}
+
 		// =====================================================================
 		// Seat Block Status Constants
 		// =====================================================================

@@ -9,16 +9,17 @@ final class sasoEventtickets_Ticket {
 	 *  (wp_die) which would kill the process outside an AJAX request. */
 	private $in_offline_sync_context = false;
 
-	/** JSON error that does not kill non-AJAX processes. wp_send_json[_error]()
-	 *  ends in a bare die; when not DOING_AJAX — correct for the production
-	 *  scanner endpoints (legacy answer shape), fatal everywhere else
-	 *  (REST unit tests, offline sync). So: keep the legacy answer in
-	 *  production, throw a catchable exception under tests / offline sync. */
+	/** JSON error for the scanner endpoints. Production (REST / legacy AJAX):
+	 *  the legacy answer shape — wp_send_json_error() echoes the JSON body and
+	 *  terminates the request (t_e518263b: this branch used to call itself,
+	 *  turning every online redeem error into a fatal 500). Everywhere the
+	 *  die would kill a still-running process — offline sync per-event
+	 *  handling, PHPUnit — a catchable exception is thrown instead. */
 	private function _json_error($message) {
 		if ($this->in_offline_sync_context || (defined('PHPUNIT_COMPOSER_INSTALL') && PHPUNIT_COMPOSER_INSTALL)) {
 			throw new Exception(is_string($message) ? esc_html($message) : '');
 		}
-		$this->_json_error($message);
+		wp_send_json_error($message);
 	}
 
 	private $request_uri;
@@ -1685,7 +1686,13 @@ final class sasoEventtickets_Ticket {
 					if ($this->redeem_successfully) {
 						$ret["redeemed"][] = $r;
 					} else {
-						$ret["not_redeemed"] = $r; // is not implemented yet - all not redeem operation are exceptions
+						// F2 (t_3382c1e7): list-append, never overwrite — the
+						// scanner JS iterates not_redeemed with .length/.forEach
+						// (ticket_scanner.js) and a second failed ticket must not
+						// clobber the first. Reachable soft-fail: redeemTicket()
+						// skips its redeem block when redeemed_date is set and
+						// max_redeem_amount <= 0.
+						$ret["not_redeemed"][] = $r;
 					}
 				} catch(Exception $e) {
 					$ret["errors"][] = ["error"=>$e->getMessage(), "code"=>$code, "ticket_id"=>$public_ticket_id];
@@ -1703,6 +1710,13 @@ final class sasoEventtickets_Ticket {
 		foreach ($ret["redeemed"] as $r) { $processed[] = (string) $r["code"]; }
 		foreach ($ret["errors"] as $r) { $processed[] = (string) $r["code"]; }
 		foreach ($ret["cvv_required"] as $r) { if (!empty($r["code"])) $processed[] = (string) $r["code"]; }
+		// F2 (t_3382c1e7): a soft-failed ticket was processed — count it, or
+		// the reconcile pass re-runs it and appends the SAME row to
+		// not_redeemed twice (duplicate list entry, wrong
+		// order_redeem_reconciled). Errors-row style, no !empty guard:
+		// $r["code"] is force-set above the redeemed/not_redeemed branch,
+		// unlike the constructed cvv stub rows.
+		foreach ($ret["not_redeemed"] as $r) { $processed[] = (string) $r["code"]; }
 		$missing = [];
 		try {
 			$rows = $this->MAIN->getDB()->_db_datenholen(
@@ -1735,7 +1749,9 @@ final class sasoEventtickets_Ticket {
 				if ($this->redeem_successfully) {
 					$ret["redeemed"][] = $r;
 				} else {
-					$ret["not_redeemed"] = $r;
+					// F2 (t_3382c1e7): list-append here too — see the main
+					// loop above for the JS array contract.
+					$ret["not_redeemed"][] = $r;
 				}
 			} catch (Exception $e) {
 				$ret["errors"][] = ["error"=>$e->getMessage(), "code"=>$code, "ticket_id"=>$public_ticket_id];

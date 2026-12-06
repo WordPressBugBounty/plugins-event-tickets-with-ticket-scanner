@@ -51,6 +51,7 @@ class sasoEventtickets_Options {
 		add_action('deleted_option', $invalidate, 10, 2);
 	}
 
+
 	/**
 	 * Reset migration cache — called after migration completes within the same request.
 	 */
@@ -343,6 +344,7 @@ class sasoEventtickets_Options {
 		$options[] = ['key'=>'ticketScannerHideTicketInformation', 'label'=>__('Preset: Hide ticket information', 'event-tickets-with-ticket-scanner'), 'desc'=>__('If active, the ticket information wil not be shown.', 'event-tickets-with-ticket-scanner'), 'type'=>'checkbox', '_doc_video'=>'https://youtu.be/StDkB_u0PZc'];
 		$options[] = ['key'=>'ticketScannerHideTicketInformationShowShortDesc', 'label'=>__('Preset: Display short description if ticket information is hidden', 'event-tickets-with-ticket-scanner'), 'desc'=>__('If active, the ticket short description will be shown at the top after the ticket is retrieved. It is only executed if the ticket information is hidden.', 'event-tickets-with-ticket-scanner'), 'type'=>'checkbox', '_doc_video'=>''];
 		$options[] = ['key'=>'ticketScannerVibrate', 'label'=>__('Preset: Haptic feedback (vibration) on scan result', 'event-tickets-with-ticket-scanner'), 'desc'=>__('If active, the device will vibrate when a ticket is redeemed. Short vibration for success, triple pulse for failure. Only works on devices that support vibration (most Android phones).', 'event-tickets-with-ticket-scanner'), 'type'=>'checkbox', 'def'=>true];
+		$options[] = ['key'=>'ticketScannerFullscreenColorFeedback', 'label'=>__('Scanner: full-screen color feedback on scan result', 'event-tickets-with-ticket-scanner'), 'desc'=>__('If active, the whole screen of the ticket scanner turns green when a ticket is redeemed or valid, and red when it is rejected (unknown code, already used, expired, not paid). The color stays until the next scan, so the staff can see the result at one glance — ticket information and messages stay readable on top of the color. Warnings like a ticket without a shop order are not colored.', 'event-tickets-with-ticket-scanner'), 'type'=>'checkbox', 'def'=>true];
 		$options[] = ['key'=>'ticketScannerRedeemButtonAtTop', 'label'=>__('Preset: Show redeem button at the top on ticket scanner', 'event-tickets-with-ticket-scanner'), 'desc'=>__('If active, the ticket scanner shows a redeem button at the top of the redeemed view, right below the ticket information. Without it, the operator has to scroll down past the ticket info to reach the redeem button at the bottom. The button only appears when the ticket still has redeem capacity left. Operators can change this per device with the checkbox in the scanner options.', 'event-tickets-with-ticket-scanner'), 'type'=>'checkbox', 'def'=>true];
 		$options[] = ['key'=>'ticketScannerRescanWaitSeconds', 'label'=>__('Ticket scanner: waiting time in seconds before the same ticket can be scanned again', 'event-tickets-with-ticket-scanner'), 'desc'=>__('How long the ticket scanner ignores a repeated scan of the same ticket code. This prevents the camera from picking up the same ticket twice while it is still in front of the lens. Enter the waiting time in seconds. Default is 7 seconds.', 'event-tickets-with-ticket-scanner'), 'type'=>'number', 'def'=>7, "additional"=>["min"=>0], '_doc_video'=>''];
 		$additional = [ "multiple"=>0, "values"=>[ ["label"=>__('Do not change the order status', 'event-tickets-with-ticket-scanner'), "value"=>"1"] ] ];
@@ -833,6 +835,12 @@ $options[] = ['key'=>'h_view_access', 'label'=>__("View access (security)", 'eve
 		$options[] = ['key'=>'wcTicketUserProfileDisplayTicketDetailURL', 'label'=>__("Display the ticket detail page URL", 'event-tickets-with-ticket-scanner'), 'desc'=>"", 'type'=>"checkbox", 'def'=>"", '_doc_video'=>'https://youtu.be/GSpNww6kQ5c'];
 		$options[] = ['key'=>'wcTicketUserProfileDisplayRedeemAmount', 'label'=>__("Display the redeem information for the ticket", 'event-tickets-with-ticket-scanner'), 'desc'=>"", 'type'=>"checkbox", 'def'=>""];
 
+		// ── RSVP registration mode (3.5.0 R1): the free twin of the shop's
+		// consent gate — the registration form asks for the terms/privacy
+		// consent before a submission is accepted (default ON).
+		$options[] = ['key'=>'h_rsvp', 'label'=>__("Registration (RSVP)", 'event-tickets-with-ticket-scanner'), 'desc'=>__("Events can run in registration mode instead of selling tickets (set per event in the list dialog). These options govern the public registration form.", 'event-tickets-with-ticket-scanner'), 'type'=>"heading"];
+		$options[] = ['key'=>'rsvpConsentRequired', 'label'=>__("RSVP: require terms & privacy consent before registering", 'event-tickets-with-ticket-scanner'), 'desc'=>__("If active, the registration form shows a consent checkbox (linked to the site's privacy policy page) and rejects registrations without it. Active by default; switch off only if you collect the consent elsewhere.", 'event-tickets-with-ticket-scanner'), 'type'=>"checkbox", 'def'=>1];
+
 		foreach($options as $o) {
 			$option = $this->getOptionsObject(
 				$o['key'], $o['label'], $o['desc'], $o['type'],
@@ -1233,6 +1241,7 @@ $options[] = ['key'=>'h_view_access', 'label'=>__("View access (security)", 'eve
 			}
 		}
 	}
+
 	/**
 	 * Resets only the named options to their default.
 	 *

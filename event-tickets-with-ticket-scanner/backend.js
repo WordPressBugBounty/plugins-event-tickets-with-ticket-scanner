@@ -7124,6 +7124,95 @@ function destroy_tags(t) {
 						//drop_codes_bulk.prop("disabled", true);
 					}
 				});
+				// ── (3.5.0 R2, plan Kernidee 5) manual RSVP registration ──
+				// The organizer adds a guest by hand: same completion engine
+				// as the public form (real tickets + order + rsvps row, no
+				// payment leg), optionally with the confirmation mail. When
+				// the mail is suppressed the result dialog hands out the
+				// one-time cancellation link for the guest.
+				function __rsvpAddDialog() {
+					let dlg = $('<div class="et-rsvp-admin"/>');
+					let rowL = $('<div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;"/>').appendTo(dlg);
+					rowL.append($('<label/>').text(_x('Event (registration mode)', 'label', 'event-tickets-with-ticket-scanner')));
+					let sel = $('<select class="et-rsvp-admin__list"/>').appendTo(rowL);
+					(DATA_LISTS || []).forEach(l=>{
+						sel.append($('<option/>').val(l.id).text(l.name));
+					});
+					let typeWrap = $('<div class="et-rsvp-admin__types" style="margin-bottom:8px;"/>').appendTo(dlg);
+					let rowN = $('<div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;"/>').appendTo(dlg);
+					$('<input type="text" class="et-rsvp-admin__name" placeholder="'+_x('Name of the registrant', 'label', 'event-tickets-with-ticket-scanner')+'" style="flex:1;">').appendTo(rowN);
+					let rowE = $('<div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;"/>').appendTo(dlg);
+					$('<input type="email" class="et-rsvp-admin__email" placeholder="'+_x('Email address of the registrant', 'label', 'event-tickets-with-ticket-scanner')+'" style="flex:1;">').appendTo(rowE);
+					let rowM = $('<div style="display:flex;gap:8px;align-items:center;margin-bottom:4px;"/>').appendTo(dlg);
+					$('<input type="checkbox" class="et-rsvp-admin__sendmail" checked>').appendTo(rowM);
+					rowM.append($('<label/>').text(_x('Send the confirmation mail with tickets and cancellation link', 'label', 'event-tickets-with-ticket-scanner')));
+					let __renderTypes = prods => {
+						typeWrap.empty();
+						if (!prods || prods.length == 0) {
+							typeWrap.append($('<div/>').text(_x('No registration types (ticket products) for this event.', 'label', 'event-tickets-with-ticket-scanner')));
+							return;
+						}
+						prods.forEach(p=>{
+							let row = $('<div class="et-rsvp-admin__type" style="display:flex;gap:8px;align-items:center;margin-bottom:4px;"/>').appendTo(typeWrap);
+							$('<span style="flex:1;"/>').text(p.name).appendTo(row);
+							// RSVP contract: max 10 places per type (the server re-validates)
+							$('<input type="number" class="et-rsvp-admin__qty" min="0" max="10" value="0" data-product-id="'+parseInt(p.id, 10)+'" style="width:64px;text-align:center;" aria-label="'+_x('Places', 'label', 'event-tickets-with-ticket-scanner')+'">').appendTo(row);
+						});
+					};
+					let __loadTypes = lid => {
+						if (!lid) { __renderTypes([]); return; }
+						typeWrap.empty().append(_getSpinnerHTML());
+						_makePost('getTicketProducts', {list_id: lid, aktiv: 1}, ret=>{
+							__renderTypes((ret && ret.products) || []);
+						}, ()=>{
+							__renderTypes([]);
+						});
+					};
+					sel.on('change', ()=>{ __loadTypes(parseInt(sel.val(), 10)); });
+					__loadTypes(parseInt(sel.val(), 10));
+					dlg.dialog({
+						modal: true,
+						width: 480,
+						title: _x('Add RSVP registration', 'label', 'event-tickets-with-ticket-scanner'),
+						buttons: [
+							{text: _x('Add registration', 'label', 'event-tickets-with-ticket-scanner'), click: function(){
+								let listId = parseInt(sel.val(), 10);
+								let name = $.trim(dlg.find('.et-rsvp-admin__name').val() || '');
+								let email = $.trim(dlg.find('.et-rsvp-admin__email').val() || '');
+								let qty = {};
+								dlg.find('.et-rsvp-admin__qty').each(function(){
+									let q = parseInt($(this).val(), 10) || 0;
+									if (q > 0) qty[$(this).data('product-id')] = q;
+								});
+								// client gate; the server re-validates the whole RSVP contract
+								if (!listId || name === '' || email === '' || Object.keys(qty).length == 0) return;
+								let payload = {
+									list_id: listId,
+									name: name,
+									email: email,
+									qty: qty,
+									send_mail: dlg.find('.et-rsvp-admin__sendmail').is(':checked') ? 1 : 0
+								};
+								_makePost('addRsvp', payload, (ret)=>{
+									let res = $('<div/>');
+									res.append($('<p/>').text(_x('Registration stored.', 'label', 'event-tickets-with-ticket-scanner')+' #'+ret.order_id+' — '+ret.tickets+' '+_n('ticket', 'tickets', ret.tickets, 'event-tickets-with-ticket-scanner')+' '+_x('issued', 'label', 'event-tickets-with-ticket-scanner')));
+									if (ret.msg) res.append($('<p/>').text(ret.msg));
+									if (ret.cancel_url) {
+										// mail suppressed: the one-time cancel link is the
+										// operator's handout for the guest (same token the
+										// mail would carry)
+										res.append($('<p/>').append($('<a/>').attr('href', ret.cancel_url).attr('target', '_blank').attr('rel', 'noopener').text(_x('Cancellation link for the guest (one-time)', 'label', 'event-tickets-with-ticket-scanner'))));
+									}
+									res.dialog({modal:true, width:520, title:_x('RSVP registration added', 'label', 'event-tickets-with-ticket-scanner'),
+										buttons:[{text:_x('Close', 'label', 'event-tickets-with-ticket-scanner'), click:function(){ closeDialog(this); }}]});
+									if (tabelle_codes_datatable) tabelle_codes_datatable.ajax.reload(null, false);
+								});
+								closeDialog(this);
+							}},
+							{text: _x('Close', 'label', 'event-tickets-with-ticket-scanner'), click: function(){ closeDialog(this); }}
+						]
+					});
+				}
 				let btn_codes_new = $('<button/>').addClass("button-primary").html(_x('Add', 'label', 'event-tickets-with-ticket-scanner')).on("click", ()=>{
 					if (tabelle_liste_datatable.page.info().recordsTotal === 0) {
 						alert(__("You need to create a ticket list first before you can add tickets.", 'event-tickets-with-ticket-scanner'));
@@ -7154,6 +7243,12 @@ function destroy_tags(t) {
 					//window.open(url, "_blank");
 					//console.log(tabelle_codes_datatable.page.info());
 					__showMaskExport(tabelle_codes_datatable.page.info().recordsTotal);
+				});
+				// (3.5.0 R2, plan Kernidee 5) manual RSVP registration entry —
+				// the same completion engine as the public form, minus the
+				// public guards (see __rsvpAddDialog above)
+				let btn_codes_add_rsvp = $('<button/>').addClass("button-secondary").html(_x('Add RSVP registration', 'label', 'event-tickets-with-ticket-scanner')).on("click", ()=>{
+					__rsvpAddDialog();
 				});
 				let drop_codes_bulk = $('<select data-id="bulk-code-action" />')
 					.html('<option value="">'+_x('Bulk Action', 'option value', 'event-tickets-with-ticket-scanner')+'</option>');
@@ -7195,6 +7290,10 @@ function destroy_tags(t) {
 				drop_search.append('<option value="PRODUCTID:">'+_x('Filter for product id', 'option value', 'event-tickets-with-ticket-scanner')+'</option>');
 			drop_search.append('<option value="AUTHTOKEN:">'+_x('Filter for scanner (authtoken id, see ticket scanners)', 'option value', 'event-tickets-with-ticket-scanner')+'</option>');
 				drop_search.append('<option value="DAYPERTICKET:">'+_x('Filter for chosen date (enter YYYY-MM-DD)', 'option value', 'event-tickets-with-ticket-scanner')+'</option>');
+				// (3.5.0 R2, plan Kernidee 5) RSVP registrations of the ticket
+				// overview: 1 registered (all live RSVP tickets), 2 came
+				// (redeemed), 3 not came (redeem still open)
+				drop_search.append('<option value="RSVP:">'+_x('Filter for RSVP registrations (1: registered, 2: came, 3: not came)', 'option value', 'event-tickets-with-ticket-scanner')+'</option>');
 				drop_search.on("change", e=>{
 					let old_search = tabelle_codes_datatable.search().trim();
 					let search = drop_search.val();
@@ -7203,7 +7302,7 @@ function destroy_tags(t) {
 					}
 					tabelle_codes_datatable.search(search);
 				});
-				let grp_codes_util = $('<div class="et-btn-group"/>').append(btn_codes_reload).append(btn_codes_export);
+				let grp_codes_util = $('<div class="et-btn-group"/>').append(btn_codes_reload).append(btn_codes_add_rsvp).append(btn_codes_export);
 				let grp_codes_danger = $('<div class="et-btn-group et-btn-group--danger"/>').append(btn_codes_empty);
 				this.div_codes
 					.html($('<div class="et-toolbar"/>').css('margin-bottom','10px')
@@ -7905,9 +8004,12 @@ function destroy_tags(t) {
 				}
 				// Seat information
 				if (typeof metaObj.wc_ticket != "undefined" && typeof metaObj.wc_ticket.seat_id != "undefined" && metaObj.wc_ticket.seat_id) {
-					let seatInfo = metaObj.wc_ticket.seat_label || metaObj.wc_ticket.seat_identifier || ('Seat #' + metaObj.wc_ticket.seat_id);
+					// The seat label / category are guest-controlled. Escape them
+					// before they are written into the dialog HTML.
+					// CVE-2026-137139.
+					let seatInfo = escapeHtml(metaObj.wc_ticket.seat_label || metaObj.wc_ticket.seat_identifier || (_x('Seat #', 'label', 'event-tickets-with-ticket-scanner') + metaObj.wc_ticket.seat_id));
 					if (metaObj.wc_ticket.seat_category) {
-						seatInfo += ' (' + metaObj.wc_ticket.seat_category + ')';
+						seatInfo += ' (' + escapeHtml(metaObj.wc_ticket.seat_category) + ')';
 					}
 					div.append($('<div>').html('<b>'+__('Seat', 'event-tickets-with-ticket-scanner')+':</b> ' + seatInfo));
 				}

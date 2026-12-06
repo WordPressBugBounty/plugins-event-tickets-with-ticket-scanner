@@ -53,6 +53,15 @@ class sasoEventtickets_AdminSettings {
 			'getCodes', 'downloadPDFTicket', 'downloadPDFTicketBadge',
 			'editUseridForUserRegistrationFromCode', 'editUseridForUsedInformationFromCode',
 			'seating',
+			// The Woo actions above (downloadPDFTicket / downloadPDFTicketBadge)
+			// are part of the documented shop_manager ticket flow: the shop
+			// manager prints the ticket PDF for a customer at the counter. They
+			// are gated on the Woo shop capability (same rule as the other
+			// Woo actions in woocommerce-hooks.php), not on manage_options —
+			// manage_options would take the counter flow away from a role that
+			// is allowed to sell tickets. The plain admin-area check is not
+			// enough (osTicket 014902): a role granted admin-area access only
+			// could otherwise read every customer's ticket data.
 			'repairTables', 'expose_desctables', 'testing',
 			'addList', 'editList', 'removeList',
 			'addCode', 'addCodes', 'editCode',
@@ -161,6 +170,12 @@ class sasoEventtickets_AdminSettings {
 					break;
 				case "addInternalOrder":
 					$ret = $this->addInternalOrder($data);
+					break;
+				case "addRsvp":
+					// manual RSVP registration (3.5.0 R2, plan Kernidee 5):
+					// the organizer adds a guest by hand — same completion
+					// engine as the public form, minus the public guards
+					$ret = $this->MAIN->getRsvpHandler()->adminAddRsvp($data);
 					break;
 				case "setInternalOrderStatus":
 					$ret = $this->setInternalOrderStatus($data);
@@ -1805,15 +1820,16 @@ class sasoEventtickets_AdminSettings {
 		switch ($key) {
 			case "wc_ticket.value_per_ticket":
 				$is_changed = true;
-				$metaObj['wc_ticket']['value_per_ticket'] = $value;
+				// Same treatment as the request paths: plain text, unslashed.
+				$metaObj['wc_ticket']['value_per_ticket'] = SASO_EVENTTICKETS::sanitizePerTicketValues($value);
 				break;
 			case "wc_ticket.name_per_ticket":
 				$is_changed = true;
-				$metaObj['wc_ticket']['name_per_ticket'] = $value;
+				$metaObj['wc_ticket']['name_per_ticket'] = SASO_EVENTTICKETS::sanitizePerTicketValues($value);
 				break;
 			case "wc_ticket.day_per_ticket":
 				$is_changed = true;
-				$metaObj['wc_ticket']['day_per_ticket'] = $value;
+				$metaObj['wc_ticket']['day_per_ticket'] = SASO_EVENTTICKETS::sanitizePerTicketValues($value);
 				break;
 			case "wc_ticket.is_daychooser":
 				$is_changed = true;
@@ -1870,6 +1886,15 @@ class sasoEventtickets_AdminSettings {
 				// 0 hides this list from the catalog only — its own event
 				// page (/tickets/<id>/) and WooCommerce keep working.
 				$metaObj['show_in_shop'] = intval($data['meta']['show_in_shop']) === 1 ? 1 : 0;
+			}
+			if (isset($data['meta']['event_mode'])) {
+				// Event mode (3.5.0 R1): 'rsvp' switches the event from
+				// ticket sales to free visitor registration — capacity
+				// (max_tickets) and registration types (the ticket
+				// products) stay the SAME knobs. Anything unknown
+				// normalizes to sales so a registration form never
+				// appears for a list that was not explicitly switched.
+				$metaObj['event_mode'] = (trim((string)$data['meta']['event_mode']) === 'rsvp') ? 'rsvp' : 'sales';
 			}
 			foreach (['event_start_date', 'event_end_date'] as $_dateKey) {
 				if (isset($data['meta'][$_dateKey])) {
@@ -2301,6 +2326,23 @@ class sasoEventtickets_AdminSettings {
 					$nomatch = false;
 				}
 
+				preg_match('/\s?RSVP:\s*([0-9]+)/', $search_element, $matches);
+				if ($matches && count($matches) > 1) {
+					// RSVP filter of the ticket overview (3.5.0 R2, plan
+					// Kernidee 5): 1 = registered (all live RSVP tickets),
+					// 2 = came (redeemed), 3 = not came (redeem still open).
+					// The marker lives on the ticket's internal-order meta
+					// snapshot (stamped at the R2 completion) — a cancelled
+					// registration's tickets are freed back to the pool by
+					// the storno and drop out of all three views.
+					$search_element = str_replace($matches[0], "", $search_element);
+					$rsvpFilter = intval($matches[1]);
+					$where .= " and json_extract(a.meta, '$.internal_order.rsvp') = 1 ";
+					if ($rsvpFilter == 2) $where .= " and a.redeemed = 1 ";
+					if ($rsvpFilter == 3) $where .= " and a.redeemed = 0 ";
+					$nomatch = false;
+				}
+
 				$where .= apply_filters( $this->MAIN->_add_filter_prefix.'admin_getCodes_searchword', "", $orig_search_element, $where);
 
 				if ($nomatch == false) {
@@ -2448,7 +2490,7 @@ class sasoEventtickets_AdminSettings {
 					$order = wc_get_order( $order_id );
 					if ($order != null) {
 						//$ret = $order->get_billing_company()." ".$order->get_billing_last_name();
-												// Security (26.11.2026, Security-Sweep): the billing name comes from
+						// Security (26.11.2026, Security-Sweep): the billing name comes from
 						// the guest at checkout and WooCommerce stores it unfiltered. It was
 						// handed to the admin UI raw (DataTables column, print view), where
 						// it is parsed as HTML -> stored XSS against the admin session.
@@ -2474,7 +2516,7 @@ class sasoEventtickets_AdminSettings {
 			try {
 				$order = wc_get_order( $order_id );
 				if ($order != null) {
-										// Security (26.11.2026, Security-Sweep): see getCustomerName() — the
+					// Security (26.11.2026, Security-Sweep): see getCustomerName() — the
 					// company name is guest-controlled at checkout and must not reach
 					// the admin UI as raw HTML.
 					$ret = esc_html($order->get_billing_company());
@@ -3302,11 +3344,18 @@ class sasoEventtickets_AdminSettings {
 	 */
 	private function applyWcTicketInfoToMetaObj($metaObj, $codeObj, $namePerTicket="", $valuePerTicket="", $dayPerTicket="", $seatData=null) {
 		$metaObj['wc_ticket']['is_ticket'] = 1;
-		$namePerTicket = trim($namePerTicket);
+		// Defence in depth: the name/value are guest-controlled and are
+		// rendered unescaped by the public ticket template
+		// ({% autoescape false %}). Sanitize again on the way into the ticket
+		// meta so that data stored before the request-boundary fix cannot
+		// reach the page as markup.
+		$namePerTicket = is_array($namePerTicket) ? '' : trim((string) $namePerTicket);
+		$namePerTicket = sanitize_text_field($namePerTicket);
 		if (!empty($namePerTicket)) {
 			$metaObj['wc_ticket']['name_per_ticket'] = substr($namePerTicket, 0, 140);
 		}
-		$valuePerTicket = trim($valuePerTicket);
+		$valuePerTicket = is_array($valuePerTicket) ? '' : trim((string) $valuePerTicket);
+		$valuePerTicket = sanitize_text_field($valuePerTicket);
 		if (!empty($valuePerTicket)) {
 			$metaObj['wc_ticket']['value_per_ticket'] = substr($valuePerTicket, 0, 140);
 		}
@@ -3318,9 +3367,15 @@ class sasoEventtickets_AdminSettings {
 		// Seat data for seating plan integration
 		if (!empty($seatData) && is_array($seatData) && !empty($seatData['seat_id'])) {
 			$metaObj['wc_ticket']['seat_id'] = (int) $seatData['seat_id'];
-			$metaObj['wc_ticket']['seat_identifier'] = substr($seatData['seat_identifier'] ?? '', 0, 50);
-			$metaObj['wc_ticket']['seat_label'] = substr($seatData['seat_label'] ?? '', 0, 140);
-			$metaObj['wc_ticket']['seat_category'] = substr($seatData['seat_category'] ?? '', 0, 50);
+			// Defense in depth: the seat label / category / identifier are
+			// guest-controlled and are rendered unescaped by the public ticket
+			// template ({% autoescape false %}). Sanitize again on the way into
+			// the ticket meta so that data stored before the request-boundary
+			// fix cannot reach the page as markup.
+			// CVE-2026-137139.
+			$metaObj['wc_ticket']['seat_identifier'] = substr(sanitize_text_field((string) ($seatData['seat_identifier'] ?? '')), 0, 50);
+			$metaObj['wc_ticket']['seat_label'] = substr(sanitize_text_field((string) ($seatData['seat_label'] ?? '')), 0, 140);
+			$metaObj['wc_ticket']['seat_category'] = substr(sanitize_text_field((string) ($seatData['seat_category'] ?? '')), 0, 50);
 		}
 		if (empty($metaObj['wc_ticket']['idcode']))	$metaObj['wc_ticket']['idcode'] = crc32($codeObj['id']."-".time());
 		$metaObj['wc_ticket']['_url'] = $this->MAIN->getCore()->getTicketURL($codeObj, $metaObj);
@@ -3552,6 +3607,11 @@ class sasoEventtickets_AdminSettings {
 		foreach($daten as &$row) {
 			$row = $this->transformMetaObjectToExportColumn($row, $fields, $field_options);
 		}
+		// RSVP registration facts (3.5.0 R2, plan Kernidee 5): join the
+		// registration row of each RSVP ticket's order onto the ticket rows
+		// (name/email/seats/status) — the export is the organizer's
+		// attendance sheet.
+		$daten = $this->addRsvpExportInfo($daten);
 		// sende csv datei
 		$filename = "export_codes_sasoEventtickets_".wp_date("YmdHis").$filesuffix;
 
@@ -3579,7 +3639,9 @@ class sasoEventtickets_AdminSettings {
 			'meta_wc_ticket', 'meta_wc_ticket_is_ticket', 'meta_wc_ticket_ip', 'meta_wc_ticket_userid', 'meta_wc_ticket_redeemed_date', 'meta_wc_ticket_redeemed_date_tz', 'meta_wc_ticket_redeemed_by_admin', 'meta_wc_ticket_redeemed_via_authtoken_id', 'meta_wc_ticket_redeemed_via_authtoken_name', 'meta_wc_ticket_set_by_admin', 'meta_wc_ticket_set_by_admin_date', 'meta_wc_ticket_set_by_admin_date_tz', 'meta_wc_ticket_idcode', 'meta_wc_ticket_stats_redeemed', 'meta_wc_ticket_public_ticket_id','meta_wc_ticket_customer_name', 'meta_wc_ticket_name_per_ticket', 'meta_wc_ticket_value_per_ticket', 'meta_wc_ticket_is_daychooser', 'meta_wc_ticket_day_per_ticket', 'meta_wc_ticket_subs', 'meta_wc_ticket_seat_id', 'meta_wc_ticket_seat_identifier', 'meta_wc_ticket_seat_label', 'meta_wc_ticket_seat_category',
 			'meta_cvv_attempts_count',
 			'meta_cvv_attempts_last_at',
-			'meta_cvv_attempts_locked'
+			'meta_cvv_attempts_locked',
+			'meta_internal_order', 'meta_internal_order_rsvp', 'meta_internal_order_status', 'meta_internal_order_product_name', 'meta_internal_order_customer_name',
+			'rsvp_name', 'rsvp_email', 'rsvp_seats', 'rsvp_registered_at', 'rsvp_status'
 			];
 		if ($options != null && is_array($options)) {
 			if (isset($options["displayAdminAreaColumnBillingName"])) {
@@ -3678,6 +3740,17 @@ class sasoEventtickets_AdminSettings {
 				if (!empty($metaObj['cvv_attempts']['last_at'])) $row['meta_cvv_attempts_last_at'] = $metaObj['cvv_attempts']['last_at'];
 				if (isset($metaObj['cvv_attempts']['locked']))   $row['meta_cvv_attempts_locked']  = $metaObj['cvv_attempts']['locked'] ? '1' : '0';
 
+				// Internal order snapshot (3.5.0 R2): direct-sale and RSVP
+				// tickets both carry this — the rsvp flag marks the
+				// payment-free registrations.
+				if (isset($metaObj['internal_order']) && is_array($metaObj['internal_order'])) {
+					$row['meta_internal_order'] = '1';
+					if (isset($metaObj['internal_order']['rsvp'])) $row['meta_internal_order_rsvp'] = $metaObj['internal_order']['rsvp'] ? '1' : '0';
+					if (!empty($metaObj['internal_order']['status'])) $row['meta_internal_order_status'] = $metaObj['internal_order']['status'];
+					if (!empty($metaObj['internal_order']['product_name'])) $row['meta_internal_order_product_name'] = $metaObj['internal_order']['product_name'];
+					if (!empty($metaObj['internal_order']['customer_name'])) $row['meta_internal_order_customer_name'] = $metaObj['internal_order']['customer_name'];
+				}
+
 				if ($options != null && is_array($options)) {
 					if (isset($options["displayAdminAreaColumnBillingName"]) && $options["displayAdminAreaColumnBillingName"]) {
 						if (!empty($metaObj['wc_ticket']['_username'])) $row['displayAdminAreaColumnBillingName'] = $metaObj['wc_ticket']['_username'];
@@ -3694,6 +3767,34 @@ class sasoEventtickets_AdminSettings {
 			$row = $this->MAIN->getPremiumFunctions()->transformMetaObjectToExportColumn($row);
 		}
 		return $row;
+	}
+
+	/**
+	 * RSVP registration facts onto exported ticket rows (3.5.0 R2): the
+	 * rsvps row of each RSVP ticket's internal order joins by
+	 * internal_order_id (name/email/seats/registered_at/status). Pure
+	 * array-in/array-out — kept public so the CSV contract is testable
+	 * without the download/exit path.
+	 */
+	public function addRsvpExportInfo(array $daten): array {
+		$orderIds = [];
+		foreach ($daten as $row) {
+			if (is_array($row) && !empty($row['internal_order_id'])) $orderIds[] = intval($row['internal_order_id']);
+		}
+		if (count($orderIds) == 0) return $daten;
+		$rsvpMap = $this->MAIN->getRsvpHandler()->getRsvpsByOrderIds($orderIds);
+		if (count($rsvpMap) == 0) return $daten;
+		foreach ($daten as &$row) {
+			if (!is_array($row) || empty($row['internal_order_id'])) continue;
+			$rsvp = $rsvpMap[intval($row['internal_order_id'])] ?? null;
+			if (!is_array($rsvp)) continue;
+			$row['rsvp_name'] = (string)$rsvp['name'];
+			$row['rsvp_email'] = (string)$rsvp['email'];
+			$row['rsvp_seats'] = intval($rsvp['seats']);
+			$row['rsvp_registered_at'] = (string)$rsvp['time'];
+			$row['rsvp_status'] = (string)$rsvp['status'];
+		}
+		return $daten;
 	}
 
 	public function performJobsAfterDBUpgraded($dbversion="", $dbversion_pre="") {
@@ -4218,11 +4319,19 @@ class sasoEventtickets_AdminSettings {
 
 		$where = "1=1";
 		if (isset($data['list_id']) && intval($data['list_id']) > 0) $where .= " and o.list_id = ".intval($data['list_id']);
+		if (isset($data['status']) && trim((string)$data['status']) !== '') $where .= " and o.status = '".$this->MAIN->getDB()->reinigen_in(trim((string)$data['status']))."'";
 
 		$search = "";
+		if (isset($request['search']['value'])) $search = $this->MAIN->getDB()->reinigen_in($request['search']['value']);
 
 		$columns = ['id', 'list_name', 'status', 'payment_note', 'customer_name', 'time', 'tickets_count'];
 		if ($search != "") {
+			$where .= " and (cast(o.id as char) like '%".$search."%'";
+			$where .= " or l.name like '%".$search."%'";
+			$where .= " or o.status like '%".$search."%'";
+			$where .= " or o.payment_note like '%".$search."%'";
+			$where .= " or o.customer_name like '%".$search."%'";
+			$where .= ")";
 		}
 
 		$order_column = "o.id";
@@ -4283,6 +4392,22 @@ class sasoEventtickets_AdminSettings {
 	 */
 	public function createInternalOrder($data) {
 		return $this->addInternalOrder($data);
+	}
+
+	/**
+	 * Public bridge for the RSVP cancellation (3.5.0 R2): runs the exact
+	 * direct-sales storno path the Kasse uses (status validation, code
+	 * release, action firing) — no new logic, purely an access bridge for
+	 * the one-time-cancel token flow in sasoEventtickets_Rsvp.
+	 */
+	public function cancelInternalOrder(int $order_id, bool $release_codes_to_pool = true) {
+		return $this->setInternalOrderStatus([
+			'id' => $order_id,
+			'status' => 'cancelled',
+			// RSVP: the tickets went to the visitor — void them instead of
+			// releasing them back into the pool (finding F-S1).
+			'release_codes_to_pool' => $release_codes_to_pool,
+		]);
 	}
 
 	/**
@@ -5323,6 +5448,11 @@ class sasoEventtickets_AdminSettings {
 		$felder = ["status"=>$status];
 		if ($status == "completed") $felder["delivery_state"] = ($order['delivery_state'] == "draft") ? "issued" : $order['delivery_state'];
 
+		// RSVP (3.5.0): the tickets were handed out (QR + PDF per mail) — a
+		// cancellation VOIDS them instead of releasing them back into the
+		// pool. Released tickets could be sold a second time while the
+		// visitor still holds them (finding F-S1, RSVP review).
+		$releaseToPool = !isset($data['release_codes_to_pool']) || (bool) $data['release_codes_to_pool'];
 		if ($status == "cancelled" || $status == "partially_refunded") {
 			$code_ids = json_decode($order['code_ids'], true) ?: [];
 			$only = (isset($data['codes']) && is_array($data['codes']) && count($data['codes']) > 0)
@@ -5336,24 +5466,34 @@ class sasoEventtickets_AdminSettings {
 					$codeObj = $this->MAIN->getCore()->retrieveCodeById(intval($cid), false);
 					$_code = $codeObj['code'];
 					// free the ticket: redeem info + registration + meta mirror
+					$this->removeUsedInformationFromCode(['code'=>$_code]);
 					$this->removeRedeemWoocommerceTicketForCode(['code'=>$_code], $codeObj);
 					$this->removeUserRegistrationFromCode(['code'=>$_code]);
-					$this->removeUsedInformationFromCode(['code'=>$_code]);
-					$metaObj = $this->MAIN->getCore()->encodeMetaValuesAndFillObject($codeObj['meta'], $codeObj);
-					unset($metaObj['internal_order']);
-					$this->MAIN->getDB()->update("codes",
-						["internal_order_id"=>0, "aktiv"=>1, "meta"=>$this->MAIN->getCore()->json_encode_with_error_handling($metaObj)],
-						["id"=>intval($cid)]
-					);
+					$this->removeUserRegistrationFromCode(['code'=>$_code]);
+					if ($releaseToPool) {
+						// free the ticket: redeem info + registration + meta mirror
+						$metaObj = $this->MAIN->getCore()->encodeMetaValuesAndFillObject($codeObj['meta'], $codeObj);
+						unset($metaObj['internal_order']);
+						$codeFields = ["internal_order_id"=>0, "aktiv"=>1, "meta"=>$this->MAIN->getCore()->json_encode_with_error_handling($metaObj)];
+					} else {
+						// void the ticket: it stays linked to the cancelled order
+						// (audit trail) and can no longer be redeemed — the
+						// visitor holds the QR code, so it must die.
+						$codeFields = ["aktiv"=>0];
+					}
+					$this->MAIN->getDB()->update("codes", $codeFields, ["id"=>intval($cid)]);
 				} catch (Exception $e) {
 					// a single broken ticket must not block the storno; log and continue
 					$this->logErrorToDB($e, null, "direct-sales storno ticket #".$cid);
 				}
 			}
-			if ($status == "cancelled") {
+			if ($status == "cancelled" && $releaseToPool) {
 				$felder["code_ids"] = $this->MAIN->getCore()->json_encode_with_error_handling([]);
-			} else {
+			} elseif ($releaseToPool) {
 				$felder["code_ids"] = $this->MAIN->getCore()->json_encode_with_error_handling($remaining);
+			} else {
+				// voided tickets stay documented on the cancelled order
+				$felder["code_ids"] = $this->MAIN->getCore()->json_encode_with_error_handling($code_ids);
 			}
 		}
 

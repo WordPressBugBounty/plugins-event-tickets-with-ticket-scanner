@@ -252,6 +252,51 @@ class sasoEventtickets_Seating {
 	}
 
 	/**
+	 * Sanitize a seat selection payload coming from an untrusted request.
+	 *
+	 * The seat selection form field is fully attacker-controlled: a guest can
+	 * post any seat_label / seat_category / seat_identifier string. The payload
+	 * travels unmodified through cart item meta -> order item meta -> the
+	 * ticket's `wc_ticket` meta object and is finally rendered by the public
+	 * ticket page, whose Twig templates run inside `{% autoescape false %}`.
+	 *
+	 * CVE-2026-137139 (stored XSS via the seat selection parameter).
+	 *
+	 * @param mixed $seatData Decoded seat selection (single seat or list of seats)
+	 * @return array Normalized list of sanitized seats
+	 */
+	public function sanitizeSeatSelection($seatData): array {
+		if (!is_array($seatData)) {
+			return [];
+		}
+
+		// Legacy single-seat payload: {seat_id: …} instead of [{seat_id: …}]
+		if (isset($seatData['seat_id'])) {
+			$seatData = [$seatData];
+		}
+
+		$clean = [];
+		foreach ($seatData as $seat) {
+			if (!is_array($seat) || !isset($seat['seat_id'])) {
+				continue;
+			}
+			$seatId = intval($seat['seat_id']);
+			if ($seatId <= 0) {
+				continue;
+			}
+			$clean[] = [
+				'seat_id'         => $seatId,
+				'seat_label'      => sanitize_text_field((string) ($seat['seat_label'] ?? '')),
+				'seat_category'   => sanitize_text_field((string) ($seat['seat_category'] ?? '')),
+				'seat_identifier' => sanitize_text_field((string) ($seat['seat_identifier'] ?? '')),
+				'block_id'        => intval($seat['block_id'] ?? 0),
+			];
+		}
+
+		return $clean;
+	}
+
+	/**
 	 * Check if seating is required for a product
 	 *
 	 * Note: Caller is responsible for WPML normalization via getWPMLProductId()

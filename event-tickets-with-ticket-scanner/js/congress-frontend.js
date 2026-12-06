@@ -21,6 +21,25 @@
     var portalExtras = []; // synthetic nav entries {key,order,label,render} (not REST pages)
     var extrasByKey = {};  // key -> entry, for the click handler
     var activeExtraKey = null; // key of the currently-shown extra (null when a page is shown)
+    /**
+     * Interpret a flag that may arrive as a boolean, a number or a STRING.
+     *
+     * wp_localize_script() casts every value to a string, so the server flag
+     * "expired = 0" reaches JavaScript as the string "0" — and in JavaScript
+     * the string "0" is TRUTHY. A plain `if (cfg.expired)` therefore fired the
+     * "This congress has expired." notice for a congress that is still valid
+     * (customer report, ticket 015783, 03.12.2026).
+     *
+     * Only an explicit non-zero / true-ish value counts as ON.
+     */
+    function isFlagOn(value) {
+        if (value === true) return true;
+        if (value === false || value === null || value === undefined) return false;
+        if (typeof value === 'number') return value !== 0;
+        var s = String(value).trim().toLowerCase();
+        return s !== '' && s !== '0' && s !== 'false' && s !== 'null' && s !== 'undefined';
+    }
+
 
     function el(tag, cls, text) {
         var e = document.createElement(tag);
@@ -454,7 +473,7 @@
         // No-op without a listener; carries no premium specifics.
         document.dispatchEvent(new CustomEvent('sasoEtCongressHeader', { detail: { topbar: top, cfg: cfg, bootData: bootData } }));
 
-        if (data.expired || cfg.expired) {
+        if (isFlagOn(data.expired) || isFlagOn(cfg.expired)) {
             app.appendChild(el('div', 'congress-notice expired', __('This congress has expired.', TD)));
         }
 
@@ -498,7 +517,7 @@
                     img.className = 'congress-ticket-qr';
                     container.appendChild(img);
                     if (cfg.ticketLabel) container.appendChild(el('p', 'congress-ticket-id', cfg.ticketLabel));
-                    if (cfg.showWalletLink && cfg.walletUrl) {
+                    if (isFlagOn(cfg.showWalletLink) && cfg.walletUrl) {
                         var wa = el('a', 'congress-ticket-wallet', __('Add to Vollstart Wallet', TD));
                         wa.href = cfg.walletUrl; wa.target = '_blank'; wa.rel = 'noopener';
                         container.appendChild(wa);

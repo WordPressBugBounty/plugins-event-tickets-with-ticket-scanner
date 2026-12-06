@@ -37,6 +37,30 @@ if (!class_exists('SASO_EVENTTICKETS', false)) {
 		public static function getRESTPrefixURL() {
 			return basename(dirname(__FILE__));
 		}
+		/**
+		 * Sanitize guest-supplied per-ticket name/value as plain text.
+		 *
+		 * The per-ticket fields are typed by the buyer and posted by the
+		 * browser, so they are untrusted: they end up in the ticket meta and are
+		 * rendered inside a {% autoescape false %} block on the public ticket
+		 * page. Every write path runs the value through this helper first.
+		 *
+		 * @param mixed $value Raw request value (string or list of strings)
+		 * @return mixed Plain-text value, same shape as the input
+		 */
+		public static function sanitizePerTicketValues($value) {
+			if (is_array($value)) {
+				$clean = [];
+				foreach ($value as $k => $v) {
+					$clean[$k] = self::sanitizePerTicketValues($v);
+				}
+				return $clean;
+			}
+			// wp_unslash first: WordPress slashes the request data and
+			// sanitize_text_field() does not remove those slashes.
+			return sanitize_text_field(wp_unslash((string) $value));
+		}
+
 		// use SASO_EVENTTICKETS::getRequestPara(
 		public static function getRequestPara($name, $def=null) {
 			$request = self::getRequest();
@@ -94,6 +118,39 @@ if (!class_exists('SASO_EVENTTICKETS', false)) {
 			endfor;
 			return $pw;
 		}
+		/**
+		 * Neutralise formula cells before they go into a CSV export (CWE-1236).
+		 *
+		 * A guest can put a value like "=HYPERLINK(...)" into a ticket name.
+		 * When the shop owner opens the export in Excel or LibreOffice, the
+		 * formula is executed. A leading apostrophe turns the cell into text.
+		 * Plain numbers (including negative ones) stay numbers.
+		 *
+		 * @param array $row Row values
+		 * @return array Row values with formula cells neutralised
+		 */
+		public static function _basics_csvSicherZellen($row) {
+			if (!is_array($row)) {
+				return $row;
+			}
+			foreach ($row as $k => $v) {
+				if (!is_string($v)) {
+					continue;
+				}
+				$trimmed = ltrim($v, " \t\r\n");
+				if ($trimmed === "") {
+					continue;
+				}
+				if (substr($trimmed, 0, 1) === "-" && is_numeric($trimmed)) {
+					continue; // negative numbers stay numbers
+				}
+				if (in_array(substr($trimmed, 0, 1), ['=', '+', '-', '@'], true)) {
+					$row[$k] = "'" . $v;
+				}
+			}
+			return $row;
+		}
+
 		public static function _basics_sendeDateiCSVvonDBdaten($daten, $filename, $delimiter=";") {
 			header('Cache-Control: must-revalidate, post-check=0, pre-check=0');
 			header('Content-Description: File Transfer');
@@ -109,7 +166,7 @@ if (!class_exists('SASO_EVENTTICKETS', false)) {
 			if (count($daten) > 0) {
 				fputcsv($out, array_keys($daten[0]), $delimiter);
 				foreach($daten as $value) {
-					fputcsv($out, array_values($value), $delimiter);
+					fputcsv($out, self::_basics_csvSicherZellen(array_values($value)), $delimiter);
 				}
 			} else {
 				fputcsv($out, array("no data"), $delimiter);
@@ -123,6 +180,7 @@ if (!class_exists('SASO_EVENTTICKETS', false)) {
 			header('Content-Disposition: inline; filename="'.$name.'"');
 			header('Expires: 0');
 			header('Pragma: public');
+			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- CSV file download, not HTML output
 			echo $daten;
 		}
 		public static function sendeDatei($datei, $bandbreitekontrolle=1, $bandbreite=256, $contenttype=false, $range_start=0, $range_stop=0) {
@@ -219,7 +277,7 @@ if (!class_exists('SASO_EVENTTICKETS', false)) {
 				}
 				//reset time limit for big files
 				@set_time_limit(0);
-				// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fread -- buffered range streaming; WP_Filesystem cannot stream partial content
+				// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fread, WordPress.Security.EscapeOutput.OutputNotEscaped -- buffered range streaming of a binary file, not HTML output
 				echo (fread($fp, $buffersize));
 				$gesendetbytes += $buffersize;
 				if ($range_stop > 0 && $gesendetbytes >= $size)
@@ -410,6 +468,7 @@ if (!class_exists('SASO_EVENTTICKETS', false)) {
 			header('Content-Type: application/javascript');
 			header('Service-Worker-Allowed: ' . $scope);
 			header('Cache-Control: no-cache');
+			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the scanner JavaScript file is served as-is, not HTML output
 			echo $js;
 			exit;
 		}

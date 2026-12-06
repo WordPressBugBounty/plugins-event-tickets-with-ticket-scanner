@@ -27,6 +27,21 @@ class sasoEventtickets_Frontend {
 					}
 					$ret = $this->registerToCode($data);
 					break;
+				case "rsvpSubmit":
+					// RSVP registration (3.5.0): public payment-free
+					// submission — validation + R2 completion (real
+					// tickets through the internal-order engine, no
+					// payment provider, confirmation mail + one-time
+					// cancel token)
+					$ret = $this->MAIN->getRsvpHandler()->submitRegistration($data);
+					break;
+				case "rsvpCancel":
+					// RSVP cancellation (3.5.0 R2): the one-time token of
+					// the confirmation mail — same gated endpoint as the
+					// submit (executeFrontend_a checks the nonce before
+					// this case runs); reuses the direct-sales storno.
+					$ret = $this->MAIN->getRsvpHandler()->cancelRegistration($data);
+					break;
 				case "premium":
 					$ret = $this->executeJSONPremium($data);
 					break;

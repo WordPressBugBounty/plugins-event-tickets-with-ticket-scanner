@@ -2074,6 +2074,10 @@ if (!class_exists('sasoEventtickets_WC_Order')) {
 				$valueArray = WC()->session->get($k);
 				if ($valueArray !== null && isset($valueArray[$cart_item_key])) {
 					$value = $valueArray[$cart_item_key];
+					// Defence in depth: a session written before the request-boundary
+					// fix (or by another plugin) must not carry raw markup into the
+					// order item meta.
+					$value = SASO_EVENTTICKETS::sanitizePerTicketValues($value);
 					$item->update_meta_data($k, $value);
 				}
 			}

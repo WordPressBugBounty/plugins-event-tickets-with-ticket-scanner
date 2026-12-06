@@ -2,11 +2,14 @@
 if (!defined('ABSPATH')) exit; // direct access protection
 include_once(plugin_dir_path(__FILE__)."init_file.php");
 class sasoEventticketsDB extends sasoEventtickets_DB {
-	public $dbversion = '1.27';
+	// 1.28 (3.5.0 R2): the RSVP registrations table — one row per form/manual
+	// registration, linking the visitor to the internal order that carries
+	// the real tickets (codes) and holding the one-time cancel token.
+	public $dbversion = '1.28';
 	public function __construct($MAIN) {
 		$this->MAIN = $MAIN;
 		parent::$dbprefix = "saso_eventtickets_";
-		$this->_tabellen = ['lists', 'codes', 'ips', 'authtokens', 'errorlogs', 'seatingplans', 'seats', 'seat_blocks', 'options', 'options_history', 'congresses', 'congress_pages', 'congress_sections', 'congress_products', 'orders', 'products', 'product_categories', 'tax_rates', 'offline_sync', 'tgen_claims'];
+		$this->_tabellen = ['lists', 'codes', 'ips', 'authtokens', 'errorlogs', 'seatingplans', 'seats', 'seat_blocks', 'options', 'options_history', 'congresses', 'congress_pages', 'congress_sections', 'congress_products', 'orders', 'products', 'product_categories', 'tax_rates', 'offline_sync', 'tgen_claims', 'rsvps'];
 		$this->init();
 	}
 
@@ -398,6 +401,35 @@ class sasoEventticketsDB extends sasoEventtickets_DB {
 				PRIMARY KEY (id)) ".$this->getCharsetCollate().";",
 			"additional"=>[
 				"CREATE UNIQUE INDEX idx1 ON ".$this->getTabelle('tgen_claims')." (order_id, item_id)"
+			]
+		];
+		// RSVP registrations (3.5.0 R2, plan 2026-11-13 Kernidee 3+4): one row
+		// per registration — the visitor (name/email), the seats, the internal
+		// order that issued the real tickets (QR/PDF/number — the codes table
+		// stays the ticket store) and the ONE-TIME cancel token for the mail
+		// link. status: registered|cancelled; the token is emptied when the
+		// registration is cancelled, so a second use of the mail link fails.
+		$tabellen[] = [
+			"sql"=>
+				"CREATE TABLE ".$this->getTabelle('rsvps')." (
+				id int(32) unsigned NOT NULL auto_increment,
+				time datetime DEFAULT '0000-00-00 00:00:00' NOT NULL,
+				timezone varchar(255) NOT NULL DEFAULT '',
+				list_id int(32) unsigned NOT NULL DEFAULT 0,
+				order_id int(32) unsigned NOT NULL DEFAULT 0,
+				name varchar(255) NOT NULL DEFAULT '',
+				email varchar(255) NOT NULL DEFAULT '',
+				seats int(11) NOT NULL DEFAULT 0,
+				status varchar(30) NOT NULL DEFAULT 'registered',
+				cancel_token varchar(64) NULL DEFAULT NULL,
+				cancelled_at datetime DEFAULT NULL,
+				meta longtext NOT NULL DEFAULT '',
+				PRIMARY KEY (id)) ".$this->getCharsetCollate().";",
+			"additional"=>[
+				"CREATE INDEX idx1 ON ".$this->getTabelle('rsvps')." (list_id)",
+				"CREATE INDEX idx2 ON ".$this->getTabelle('rsvps')." (order_id)",
+				"CREATE UNIQUE INDEX idx3 ON ".$this->getTabelle('rsvps')." (cancel_token)",
+				"CREATE INDEX idx4 ON ".$this->getTabelle('rsvps')." (status)"
 			]
 		];
 		$tabellen = apply_filters( $this->MAIN->_add_filter_prefix.'db_system_installiereTabellen', $tabellen );

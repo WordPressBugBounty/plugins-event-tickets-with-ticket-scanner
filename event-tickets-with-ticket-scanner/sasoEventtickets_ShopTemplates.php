@@ -104,6 +104,18 @@ class sasoEventtickets_ShopTemplates {
 	}
 
 	/**
+	 * RSVP registration form override (3.5.0 R1 pass-through): null = no
+	 * engine or no template set -> the free base form keeps rendering. A
+	 * render error also degrades to null inside the engine (a
+	 * registration face must never disappear).
+	 */
+	public function renderRsvpForm(array $payload): ?string {
+		$engine = $this->engine();
+		if ($engine === null) return null;
+		return $engine->renderRsvpForm($payload);
+	}
+
+	/**
 	 * Order-mail override (deprecated pass-through). null = no engine,
 	 * no template set or render error — the caller keeps the built-in
 	 * plain-text mail. A broken template must NEVER swallow an order

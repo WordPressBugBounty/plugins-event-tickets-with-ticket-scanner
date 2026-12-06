@@ -275,9 +275,14 @@ class sasoEventtickets_TicketDesigner {
 
 		// Seat information from ticket metadata
 		$ticket['seat_id'] = $metaObj['wc_ticket']['seat_id'] ?? null;
-		$ticket['seat_identifier'] = $metaObj['wc_ticket']['seat_identifier'] ?? '';
-		$ticket['seat_label'] = $metaObj['wc_ticket']['seat_label'] ?? '';
-		$ticket['seat_category'] = $metaObj['wc_ticket']['seat_category'] ?? '';
+		// The seat label / category / identifier are guest-controlled (the seat
+		// selection form field is posted by the browser) and this template runs
+		// inside {% autoescape false %}. Sanitize here as well, so that tickets
+		// stored before the request-boundary fix cannot render markup on the
+		// public ticket page. CVE-2026-137139.
+		$ticket['seat_identifier'] = sanitize_text_field((string) ($metaObj['wc_ticket']['seat_identifier'] ?? ''));
+		$ticket['seat_label'] = sanitize_text_field((string) ($metaObj['wc_ticket']['seat_label'] ?? ''));
+		$ticket['seat_category'] = sanitize_text_field((string) ($metaObj['wc_ticket']['seat_category'] ?? ''));
 		$ticket['seat_desc'] = '';
 		$ticket['has_seat'] = !empty($ticket['seat_id']);
 		// Load seat description from DB if option active
@@ -288,6 +293,17 @@ class sasoEventtickets_TicketDesigner {
 				$ticket['seat_desc'] = $seatMeta['seat_desc'] ?? '';
 			}
 		}
+
+        // The per-ticket name/value and the chosen day are guest-controlled
+        // (those fields are posted by the browser) and this template runs
+        // inside {% autoescape false %}. Sanitize here as well, so that
+        // tickets stored before the request-boundary fix cannot render
+        // markup on the public ticket page.
+        foreach (['name_per_ticket', 'value_per_ticket', 'day_per_ticket'] as $guestKey) {
+            if (isset($metaObj['wc_ticket'][$guestKey]) && is_string($metaObj['wc_ticket'][$guestKey])) {
+                $metaObj['wc_ticket'][$guestKey] = sanitize_text_field($metaObj['wc_ticket'][$guestKey]);
+            }
+        }
 
         $options = [];
         foreach($this->MAIN->getOptions()->getOptionsKeys() as $key) {
@@ -498,7 +514,7 @@ class sasoEventtickets_TicketDesigner {
                                 <br>{{ OPTIONS.wcTicketTransPaymentDetailPaidVia|escape(\'wp_kses_post\') }} <b>{{ ORDER.get_payment_method_title|escape }} (#{{ ORDER.get_transaction_id|escape }})</b>
                             {% endif %}
                             {%- if ORDER.get_coupon_codes -%}
-                                <br>{{ OPTIONS.wcTicketTransPaymentDetailCouponUsed|escape(\'wp_kses_post\') }} <b>{{ ORDER.get_coupon_codes|join(", ") }}</b><br>
+                                <br>{{ OPTIONS.wcTicketTransPaymentDetailCouponUsed|escape(\'wp_kses_post\') }} <b>{{ ORDER.get_coupon_codes|join(", ")|escape }}</b><br>
                             {% endif %}
                             </p>
                         {% endif %}
@@ -511,19 +527,19 @@ class sasoEventtickets_TicketDesigner {
             {%- endif -%}
 
             {%- if METAOBJ.wc_ticket.is_daychooser == 1 and METAOBJ.wc_ticket.day_per_ticket is not empty -%}
-                <p>{{ TICKET.day_per_ticket_label ~ " " ~ METAOBJ.wc_ticket.day_per_ticket }}</p>
+                <p>{{ TICKET.day_per_ticket_label ~ " " ~ (METAOBJ.wc_ticket.day_per_ticket|escape) }}</p>
             {%- endif -%}
 
             {%- if METAOBJ.wc_ticket.name_per_ticket is not empty -%}
-                <p>{{ TICKET.name_per_ticket_label ~ " " ~ METAOBJ.wc_ticket.name_per_ticket }}</p>
+                <p>{{ TICKET.name_per_ticket_label ~ " " ~ (METAOBJ.wc_ticket.name_per_ticket|escape) }}</p>
             {%- endif -%}
 
             {%- if METAOBJ.wc_ticket.value_per_ticket is not empty -%}
-                <p>{{ TICKET.value_per_ticket_label ~ " " ~ METAOBJ.wc_ticket.value_per_ticket }}</p>
+                <p>{{ TICKET.value_per_ticket_label ~ " " ~ (METAOBJ.wc_ticket.value_per_ticket|escape) }}</p>
             {%- endif -%}
 
             {%- if TICKET.has_seat and not OPTIONS.wcTicketHideSeatOnPDF -%}
-                <p>{{ OPTIONS.wcTicketTransSeat }} <b>{{ TICKET.seat_label }}{% if TICKET.seat_category %} ({{ TICKET.seat_category }}){% endif %}</b></p>
+                <p>{{ OPTIONS.wcTicketTransSeat }} <b>{{ TICKET.seat_label|escape }}{% if TICKET.seat_category %} ({{ TICKET.seat_category|escape }}){% endif %}</b></p>
             {%- endif -%}
 
             {%- if OPTIONS.wcTicketDisplayPurchasedItemFromOrderOnTicket and ORDER.get_items|length > 1 %}
@@ -747,7 +763,7 @@ class sasoEventtickets_TicketDesigner {
                                 <br>{{ OPTIONS.wcTicketTransPaymentDetailPaidVia|escape(\'wp_kses_post\') }} <b>{{ ORDER.get_payment_method_title|escape }} (#{{ ORDER.get_transaction_id|escape }})</b>
                             {% endif %}
                             {%- if ORDER.get_coupon_codes -%}
-                                <br>{{ OPTIONS.wcTicketTransPaymentDetailCouponUsed|escape(\'wp_kses_post\') }} <b>{{ ORDER.get_coupon_codes|join(", ") }}</b><br>
+                                <br>{{ OPTIONS.wcTicketTransPaymentDetailCouponUsed|escape(\'wp_kses_post\') }} <b>{{ ORDER.get_coupon_codes|join(", ")|escape }}</b><br>
                             {% endif %}
                             </p>
                         {% endif %}
@@ -760,15 +776,15 @@ class sasoEventtickets_TicketDesigner {
             {%- endif -%}
 
             {%- if METAOBJ.wc_ticket.name_per_ticket is not empty -%}
-                <p>{{ TICKET.name_per_ticket_label ~ " " ~ METAOBJ.wc_ticket.name_per_ticket }}</p>
+                <p>{{ TICKET.name_per_ticket_label ~ " " ~ (METAOBJ.wc_ticket.name_per_ticket|escape) }}</p>
             {%- endif -%}
 
             {%- if METAOBJ.wc_ticket.value_per_ticket is not empty -%}
-                <p>{{ TICKET.value_per_ticket_label ~ " " ~ METAOBJ.wc_ticket.value_per_ticket }}</p>
+                <p>{{ TICKET.value_per_ticket_label ~ " " ~ (METAOBJ.wc_ticket.value_per_ticket|escape) }}</p>
             {%- endif -%}
 
             {%- if TICKET.has_seat and not OPTIONS.wcTicketHideSeatOnPDF -%}
-                <p>{{ OPTIONS.wcTicketTransSeat }} <b>{{ TICKET.seat_label }}{% if TICKET.seat_category %} ({{ TICKET.seat_category }}){% endif %}</b></p>
+                <p>{{ OPTIONS.wcTicketTransSeat }} <b>{{ TICKET.seat_label|escape }}{% if TICKET.seat_category %} ({{ TICKET.seat_category|escape }}){% endif %}</b></p>
             {%- endif -%}
 
             {%- if OPTIONS.wcTicketDisplayPurchasedItemFromOrderOnTicket and ORDER.get_items|length > 1 %}

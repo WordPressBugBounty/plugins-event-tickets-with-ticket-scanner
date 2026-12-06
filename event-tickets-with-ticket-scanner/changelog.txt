@@ -1,3 +1,23 @@
+= 3.5.0 — 2026-12-02 =
+* Security: values in the ticket export can no longer be interpreted as formulas by Excel — a buyer-entered name starting with =, +, - or @ is exported as plain text
+* Security: the per-ticket name and value are now cleaned up as plain text on every request (cart update included), and they are escaped on the public ticket page — a manipulated entry can no longer be stored as script and executed when the ticket link is opened
+* Security: the seat selection is now cleaned up on every request, so a manipulated seat label can no longer be stored as script and executed on the public ticket page
+* New: RSVP registration mode per event — free visitor signup (name, email, places per registration type, consent) instead of ticket sales; capacity and registration types are the event's existing settings, the payment paths stay untouched
+* New: registration form with capacity banner, per-type contingents and a consent gate (DSGVO, default on) on the public event page
+* New: every RSVP registration now issues real tickets (QR code, PDF, ticket number) without any payment — the scanner, check-in and box office treat them like sold tickets; cancelling releases the places immediately
+* New: RSVP confirmation mail with the ticket links, the ticket PDFs attached and a one-time cancellation link; the registration is stored before the mail goes out, so a delivery failure never loses it
+* New: manual RSVP registration in the ticket overview plus RSVP filters (registered / came / not came) and the registration facts (name, email, places, status) in the CSV export
+* New: premium template surface for the RSVP form (registration type table, capacity banner, event head) — admin-authored TWIG overrides with the form scaffolding kept code-built
+* New: waiting-list mechanics for sold-out RSVP events — a premium listener can answer the capacity error with a queue enrollment; a queue promotion reuses the registration completion engine (double promotion refused #9603, stale requests stay queued)
+* New: seams for the premium RSVP features — capacity-exceeded listener, waiting-list form flag, custom fields on the submission payload, per-type availability filter, places-released action
+* Change: a fully booked RSVP event answers "fully booked" (#9513) before the per-type check (#9512) — the family order the order engine uses
+* Scanner: new option "full-screen color feedback on scan result" — the whole scanner screen turns green for a valid ticket or a successful check-in and red for a rejected one, staying until the next scan, so staff at the door sees the result at one glance (ticket information stays readable, warnings keep their message color)
+* Change: cancelling an RSVP registration now voids the issued tickets instead of putting them back into the pool — the visitor received the ticket by mail, a released ticket could be sold a second time while the visitor still walks in with it. The places are released immediately as before
+* Fix: the scanner's REST endpoint for redeeming a ticket answers with a proper JSON error instead of an HTTP 500 when the ticket is not valid — for example a cancelled RSVP ticket or an already redeemed code
+* Fix: the scanner no longer loses rejected tickets — when several tickets are rejected one after another, every one of them stays in the result list instead of only the last one being shown
+* New: the RSVP error messages and the ticket "Seat #" label are now translatable — all 25 shipped locales answer in the visitor's language instead of English
+* Fix: the Event Guide showed "This congress has expired." for a congress that was still valid — the settings arrive from WordPress as text, and the text "0" is true in JavaScript. The notice now appears only when access has really expired.
+
 = 3.4.2 — 2026-11-30 =
 * Security: the public frontend actions now require a valid nonce, so a third-party page can no longer trigger ticket and order actions in a visitor's browser
 * Security: the "register user to ticket" endpoint stays closed until the shop owner activates it in the settings, and it now asks for the CVV of the code — the CVV actually protects the ticket again

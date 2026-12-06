@@ -421,7 +421,9 @@ if (!class_exists('sasoEventtickets_WC_Frontend')) {
 					// daychooser branch above) — it flows from here into the order
 					// item meta and the ticket, and gets rendered in the scanner
 					// and admin ticket views.
-					$value = sanitize_text_field($value);
+					// Shared helper: also unslashes the request data, so the AJAX
+					// path and the cart update path behave identically.
+					$value = SASO_EVENTTICKETS::sanitizePerTicketValues($value);
 					$valueArray = WC()->session->get($type);
 					if ($valueArray === null) {
 						$valueArray = [];
@@ -557,8 +559,12 @@ if (!class_exists('sasoEventtickets_WC_Frontend')) {
 					}
 					foreach ($cart->get_cart() as $cart_item) {
 						if (isset($R[$k][$cart_item['key']])) {
-							$value = $R[$k][$cart_item['key']];
-							$values[$cart_item['key']] = $value;
+							// Guest-supplied per-ticket data is untrusted plain text: the
+							// cart update request is public and unauthenticated, so the
+							// payload has to be sanitised at this boundary (the AJAX
+							// path does the same). Without it the value reaches the
+							// ticket meta unescaped and runs on the public ticket page.
+							$values[$cart_item['key']] = SASO_EVENTTICKETS::sanitizePerTicketValues($R[$k][$cart_item['key']]);
 						}
 					}
 					if (count($values) > 0) {
@@ -1886,12 +1892,13 @@ if (!class_exists('sasoEventtickets_WC_Frontend')) {
 					$seatData = json_decode($seatSelection, true);
 
 					if (is_array($seatData)) {
-						// Normalize to array format
-						if (isset($seatData['seat_id'])) {
-							$seatData = [$seatData];
-						}
+						// Sanitize at the trust boundary: the posted seat label /
+						// category / identifier are guest-controlled and end up
+						// unescaped in the public ticket template.
+						// CVE-2026-137139.
+						$seatData = $seating->sanitizeSeatSelection($seatData);
 
-						if (!empty($seatData) && isset($seatData[0]['seat_id'])) {
+						if (!empty($seatData)) {
 							// Store seat data
 							$cart_item_data[$seating->getMetaCartItemSeat()] = $seatData;
 
@@ -1989,6 +1996,11 @@ if (!class_exists('sasoEventtickets_WC_Frontend')) {
 						} elseif (!empty($seatData) && isset($seatData[0]['seat_id'])) {
 							$seatsToValidate = $seatData;
 						}
+						// Sanitize at the trust boundary: the posted seat label /
+						// category / identifier are guest-controlled and are also
+						// used in the notice text below.
+						// CVE-2026-137139.
+						$seatsToValidate = $seating->sanitizeSeatSelection($seatsToValidate);
 					}
 				}
 
@@ -2204,12 +2216,13 @@ if (!class_exists('sasoEventtickets_WC_Frontend')) {
 					$seatData = json_decode($seatSelection, true);
 
 					if (is_array($seatData)) {
-						// Normalize to array format
-						if (isset($seatData['seat_id'])) {
-							$seatData = [$seatData];
-						}
+						// Sanitize at the trust boundary: the posted seat label /
+						// category / identifier are guest-controlled and end up
+						// unescaped in the public ticket template.
+						// CVE-2026-137139.
+						$seatData = $seating->sanitizeSeatSelection($seatData);
 
-						if (!empty($seatData) && isset($seatData[0]['seat_id'])) {
+						if (!empty($seatData)) {
 							$seatMetaKey = $seating->getMetaCartItemSeat();
 
 							// Initialize or get existing seats array

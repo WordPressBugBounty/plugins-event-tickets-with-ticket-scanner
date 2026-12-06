@@ -174,6 +174,9 @@ window.SasoScannerOffline = (function () {
     }
 
     function handleScan(code, cvv, showResult) {
+        // A new scan resets the full-viewport color feedback — same contract
+        // as the online scanner (the color stays until the NEXT scan).
+        if (typeof window.sasoScannerHideScanFeedback === 'function') window.sasoScannerHideScanFeedback();
         var t = ticketMap()[code];
         var ts = strings();
         if (!t) {
@@ -210,6 +213,12 @@ window.SasoScannerOffline = (function () {
             + '</div>';
         if (out) { out.innerHTML = html; out.style.display = 'block'; }
         if (window.navigator && navigator.vibrate) { try { navigator.vibrate(ok ? 80 : [60, 40, 60]); } catch (e) {} }
+        // Full-viewport feedback from the online scanner (same contract):
+        // hard failures (#c00) are red, the CVV warning (#b35900) stays
+        // neutral, valid is green.
+        if (typeof window.sasoScannerShowScanFeedback === 'function') {
+            window.sasoScannerShowScanFeedback(ok ? 'success' : (color === '#c00' ? 'error' : null));
+        }
         if (typeof window.sasoScannerShowScanNextButton === 'function') window.sasoScannerShowScanNextButton();
         else showScanNextFallback();
     }

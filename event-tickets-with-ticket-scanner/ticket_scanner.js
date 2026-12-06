@@ -57,6 +57,7 @@ jQuery(document).ready(()=>{
         speak: false,
         vibrate: false,
         ticketScannerRedeemButtonAtTop: (typeof myAjax !== "undefined" && typeof myAjax.ticketScannerRedeemButtonAtTop !== "undefined") ? toBool(myAjax.ticketScannerRedeemButtonAtTop) : true,
+        ticketScannerFullscreenColorFeedback: (typeof myAjax !== "undefined" && typeof myAjax.ticketScannerFullscreenColorFeedback !== "undefined") ? toBool(myAjax.ticketScannerFullscreenColorFeedback) : true,
         auth:"",
         ticketScannerDontRememberCamChoice:toBool(myAjax.ticketScannerDontRememberCamChoice),
         ticketScannerStartCamWithoutButtonClicked:false,
@@ -225,6 +226,7 @@ jQuery(document).ready(()=>{
         // The operator sees: scan registered, now the server answer is pending.
         clearScanSuccessFrame();
         showScanSuccessFrame();
+        hideScanFeedback();
         $("#reader_output").html('<div style="padding:6px;text-align:center;"><b style="color:#16a34a;">'+__('Code read', 'event-tickets-with-ticket-scanner')+'</b> — '+__('sending to server, please wait…', 'event-tickets-with-ticket-scanner')+'</div>');
 
         // Self-redeem echo (git history: see PRs about the echo path): this
@@ -271,6 +273,7 @@ jQuery(document).ready(()=>{
                 buildRedeemButton(_d.data, true).appendTo(_btns);
             }
             vibrateOnResult(true);
+            showScanFeedback('success');
             showScanNextTicketButton();
             finishScanLifecycle();
             return;
@@ -671,6 +674,45 @@ qrScanner.toggleFlash(); // toggle the flash if supported; async.
         }
     }
 
+    /**
+     * Full-viewport color feedback for the door staff (3.4.2): the WHOLE
+     * screen turns green after a successful redeem / a valid ticket and red
+     * on a hard failure (unknown code, already used, expired, unpaid). The
+     * layer sits visually BEHIND the scanner card (z-order), so the ticket
+     * information and the message stay readable on their own surface — the
+     * text contrast is unchanged (WCAG-AA safe). It deliberately STAYS until
+     * the next scan (no flashing): staff may look up only after the scan
+     * already happened; startScanProcessing() resets it.
+     */
+    function showScanFeedback(state) {
+        hideScanFeedback();
+        if (state !== 'success' && state !== 'error') return;
+        if (!ticket_scanner_operating_option.ticketScannerFullscreenColorFeedback) return;
+        var $card = $('#reader').parent();
+        if (!$card || $card.length === 0) return;
+        $('body').append($('<div id="saso_scan_feedback_layer" class="saso-scan-feedback saso-scan-feedback--'+state+'"></div>'));
+        $card.addClass('saso-scan-feedback-front');
+    }
+    function hideScanFeedback() {
+        $('#saso_scan_feedback_layer').remove();
+        $('.saso-scan-feedback-front').removeClass('saso-scan-feedback-front');
+    }
+    // Classification for the retrieve (validate) flow: hard failures are
+    // red, a redeemable ticket is green, warnings (e.g. a ticket handed out
+    // without a shop order) and hand-over screens (CVV / proof) stay
+    // neutral — exactly the states displayTicketRetrievedInfo() paints.
+    function getRetrievedScanFeedbackState(data) {
+        if (!data || !data._ret) return null;
+        if (!data._ret.is_paid && !data._ret.is_without_order) return 'error';
+        if (typeof canTicketBeRedeemed !== 'function' || !canTicketBeRedeemed(data)) return 'error';
+        return 'success';
+    }
+    // Exposed for scanner-offline.js (same pattern as the button helper the
+    // offline code probes): offline scans paint the same full-screen
+    // feedback.
+    window.sasoScannerShowScanFeedback = showScanFeedback;
+    window.sasoScannerHideScanFeedback = hideScanFeedback;
+
     function addMetaTag(name, content) {
         let head = document.getElementsByTagName("head")[0];
         let metaTags = head.getElementsByTagName("meta");
@@ -885,18 +927,21 @@ qrScanner.toggleFlash(); // toggle the flash if supported; async.
         }
         let seatText = '';
         if (obj.seat_label_text && obj.seat_label_text != '') {
-            seatText = obj.seat_label_text + ": ";
+            seatText = escapeHtml(obj.seat_label_text) + ": ";
         }
-        seatText += "<b>" + obj.seat_label;
+        // The seat label / category / description are guest-controlled (posted
+        // with the seat selection form field). Escape them before they are
+        // concatenated into HTML. CVE-2026-137139.
+        seatText += "<b>" + escapeHtml(obj.seat_label);
         if (obj.seat_category && obj.seat_category != "") {
-            seatText += " (" + obj.seat_category + ")";
+            seatText += " (" + escapeHtml(obj.seat_category) + ")";
         }
         seatText += "</b>";
         if (obj.seating_plan_name && obj.seating_plan_name != "") {
-            seatText += " - " + obj.seating_plan_name;
+            seatText += " - " + escapeHtml(obj.seating_plan_name);
         }
         if (obj.seat_desc && obj.seat_desc != "") {
-            seatText += "<br><small>" + obj.seat_desc + "</small>";
+            seatText += "<br><small>" + escapeHtml(obj.seat_desc) + "</small>";
         }
         return seatText;
     }
@@ -1156,7 +1201,8 @@ qrScanner.toggleFlash(); // toggle the flash if supported; async.
             clearAreas();
             $("#reader_output").html('');
             clearScanSuccessFrame();
-            updateTicketScannerInfoArea('<h1 style="color:red !important;">'+escapeHtml(response.data)+'</h3>');
+            updateTicketScannerInfoArea('<h1 class="saso-scan-msg-error">'+escapeHtml(response.data)+'</h3>');
+            showScanFeedback('error');
             showScanNextTicketButton();
             cbf && cbf();
             drainPendingScan();
@@ -1218,7 +1264,8 @@ qrScanner.toggleFlash(); // toggle the flash if supported; async.
             }, function(response) {
                 clearAreas();
                 $("#reader_output").html('');
-                updateTicketScannerInfoArea('<h1 style="color:red !important;">'+escapeHtml(response.data)+'</h3>');
+                updateTicketScannerInfoArea('<h1 class="saso-scan-msg-error">'+escapeHtml(response.data)+'</h3>');
+                showScanFeedback('error');
                 showScanNextTicketButton();
                 drainPendingScan();
             });
@@ -1226,6 +1273,7 @@ qrScanner.toggleFlash(); // toggle the flash if supported; async.
         $decline.on('click', function() {
             clearAreas();
             updateTicketScannerInfoArea('<h3 style="color:#b32d2e !important;">' + __('Ticket not redeemed. Please ask for a regular ticket.', 'event-tickets-with-ticket-scanner') + '</h3>');
+            showScanFeedback('error');
             showScanNextTicketButton();
             drainPendingScan();
         });
@@ -1310,7 +1358,8 @@ qrScanner.toggleFlash(); // toggle the flash if supported; async.
         }, function(errResp) {
             // Network or server error — show message and allow retry
             clearAreas();
-            updateTicketScannerInfoArea('<h1 style="color:red !important;">' + (errResp && errResp.data ? errResp.data : __('Error', 'event-tickets-with-ticket-scanner')) + '</h1>');
+            updateTicketScannerInfoArea('<h1 class="saso-scan-msg-error">' + (errResp && errResp.data ? errResp.data : __('Error', 'event-tickets-with-ticket-scanner')) + '</h1>');
+            showScanFeedback('error');
             showScanNextTicketButton();
         });
     }
@@ -1450,7 +1499,7 @@ qrScanner.toggleFlash(); // toggle the flash if supported; async.
             if (data._ret.is_without_order) {
                 $('<h4 style="color:#8a5700 !important;">').text(__('Ticket without a shop order - handed out directly.', 'event-tickets-with-ticket-scanner')).appendTo(div);
             } else {
-                $('<h4 style="color:red !important;">').html(sprintf(/* translators: %s: order status */__('Ticket is NOT paid (%s).', 'label', 'event-tickets-with-ticket-scanner'),data._ret.order_status)).appendTo(div);
+                $('<h4 class="saso-scan-msg-error">').html(sprintf(/* translators: %s: order status */__('Ticket is NOT paid (%s).', 'label', 'event-tickets-with-ticket-scanner'),data._ret.order_status)).appendTo(div);
             }
         } else {
             if (is_expired == false && metaObj['wc_ticket']['redeemed_date'] != "") {
@@ -1470,7 +1519,7 @@ qrScanner.toggleFlash(); // toggle the flash if supported; async.
                 }
             } else {
                 if (is_expired) {
-                    div.append('<div style="color:red;">'+data._ret.msg_ticket_expired+'</div>');
+                    div.append('<div class="saso-scan-msg-error">'+data._ret.msg_ticket_expired+'</div>');
                     div.append(data._ret.ticket_date_as_string);
                 } else {
                     if (data._ret.ticket_end_date == "" || data._ret.ticket_end_date_timestamp > time()) {
@@ -1509,7 +1558,7 @@ qrScanner.toggleFlash(); // toggle the flash if supported; async.
                     } else if (isRedeemOnExcludedDate(data)) {
                         error_msg = data._ret.msg_ticket_not_valid_excluded_date;
                     }
-                    div.append('<div style="color:red;">'+error_msg+'</div>');
+                    div.append('<div class="saso-scan-msg-error">'+error_msg+'</div>');
                 }
                 if (_isRedeemTooLate == false && _isRedeemTooLateEndEvent == false && data._ret._options.wcTicketDontAllowRedeemTicketBeforeStart) {
                     if (typeof data._ret.redeem_allowed_from != "undefined" && typeof data._ret.is_date_set != "undefined" && data._ret.is_date_set) {
@@ -1520,13 +1569,18 @@ qrScanner.toggleFlash(); // toggle the flash if supported; async.
             }
         }
         $('#ticket_info_retrieved').html(div);
+        // Paint the full-viewport feedback for the retrieve verdict. When the
+        // scan carries an auto-redeem, displayTicketRedeemedInfo() runs right
+        // after and overwrites this with the redeem result — that order is
+        // the intended final state.
+        showScanFeedback(getRetrievedScanFeedbackState(data));
     }
     function displayTicketAdditionalInfos(data) {
         let div = $('<div style="width:50%;display:inline-block;">');
         if (data._ret.is_paid) {
             $('<div>').html('<b>'+__('Ticket paid', 'event-tickets-with-ticket-scanner')+'</b>').css("color", "green").appendTo(div);
         } else {
-            $('<div>').html(__('Ticket NOT paid', 'event-tickets-with-ticket-scanner')).css("color", "red").appendTo(div);
+            $('<div>').html(__('Ticket NOT paid', 'event-tickets-with-ticket-scanner')).addClass('saso-scan-msg-error').appendTo(div);
         }
         // Seat information
         let seatHtml = _getSeatInfoHtml(data._ret);
@@ -1669,10 +1723,16 @@ qrScanner.toggleFlash(); // toggle the flash if supported; async.
             content.append('<p style="text-align:center;color:green"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></p>');
             t = 'Redeemed';
         } else {
-            content.append('<h3 style="color:red !important;text-align:center;">'+__('NOT REDEEMED - see reason below', 'event-tickets-with-ticket-scanner')+'</h3>');
+            content.append('<h3 class="saso-scan-msg-error" style="text-align:center;">'+__('NOT REDEEMED - see reason below', 'event-tickets-with-ticket-scanner')+'</h3>');
             content.append('<p style="text-align:center;color:red;"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></p>');
             t = 'Not redeemed';
         }
+        // Full-viewport feedback for the redeem verdict (3.4.2): green on a
+        // successful redeem, red on the hard failure. This renderer is the
+        // single choke point — every caller (auto-redeem, the redeem button,
+        // re-opened ticket info) paints the same color. system.redeemed_
+        // successfully is set by displayRedeemedInfo() from the REST reply.
+        showScanFeedback(system.redeemed_successfully ? 'success' : 'error');
         if (typeof system.last_scanned_ticket.data != null && system.last_scanned_ticket.data._ret && system.last_scanned_ticket.data._ret.ticket_title && system.last_scanned_ticket.data._ret.ticket_title != "") {
             content.append('<h4 style="text-align:center;">'+system.last_scanned_ticket.data._ret.ticket_title+'</h4>');
         }
@@ -1703,10 +1763,13 @@ qrScanner.toggleFlash(); // toggle the flash if supported; async.
     }
     function displayRedeemedOrderInfo(code, data) {
         vibrateOnResult(data.errors.length === 0);
+        // Full-viewport feedback: errors are hard failures (red), a partially
+        // not redeemed order is the orange WARNING — stays neutral, no red.
+        showScanFeedback(data.errors.length > 0 ? 'error' : (data.not_redeemed.length ? null : 'success'));
         let content = $('<div>');
         content.html('<center>'+escapeHtml(code)+'</center>');
         if (data.errors.length > 0) {
-            content.append('<h3 style="color:red !important;text-align:center;">'+__('ERRORS - see reason below', 'event-tickets-with-ticket-scanner')+'</h3>');
+            content.append('<h3 class="saso-scan-msg-error" style="text-align:center;">'+__('ERRORS - see reason below', 'event-tickets-with-ticket-scanner')+'</h3>');
         } else if (data.not_redeemed.length) { // is not implemented yet
             content.append('<h3 style="color:orange !important;text-align:center;">'+__('NOT REDEEMED - see reason below', 'event-tickets-with-ticket-scanner')+'</h3>');
         } else {
@@ -1779,7 +1842,8 @@ qrScanner.toggleFlash(); // toggle the flash if supported; async.
                 SasoScannerOffline.handleScan(code, system.currentCVV || '');
                 return;
             }
-            updateTicketScannerInfoArea('<h1 style="color:red !important;">'+escapeHtml(response.data)+'</h3>');
+            updateTicketScannerInfoArea('<h1 class="saso-scan-msg-error">'+escapeHtml(response.data)+'</h3>');
+            showScanFeedback('error');
 
             showScanNextTicketButton();
 
@@ -2088,6 +2152,16 @@ qrScanner.toggleFlash(); // toggle the flash if supported; async.
         });
     }
     function canTicketBeRedeemed(data) {
+        // F1 (t_3382c1e7): the order-ticket redeem response
+        // {is_order_ticket, errors, not_redeemed, redeemed, products} has no
+        // top-level _ret, and it reaches this helper on every order scan via
+        // showScanNextTicketButton() → buildRedeemButton(orderData) — without
+        // the guard the scan result render dies with
+        // "Cannot read properties of undefined (reading 'allow_redeem_only_paid')".
+        // Same guard pattern as getRetrievedScanFeedbackState(). Conservative
+        // default: false — no auto-redeem for data whose paid-gate cannot be
+        // evaluated; the operator drives the manual flow.
+        if (!data || !data._ret) return false;
         let allow_redeem = false;
         if (data._ret.allow_redeem_only_paid) {
             if (data._ret.is_paid) {
@@ -2136,7 +2210,7 @@ qrScanner.toggleFlash(); // toggle the flash if supported; async.
     function displayTicketInfoButtons(data) {
         let div = $('<div>').css('text-align', 'center');
         if (!data._ret.is_paid && !data._ret.is_without_order) {
-            $('<h4 style="color:red !important;">').html(sprintf(/* translators: %s: order status */__('Ticket is NOT paid (%s).', 'event-tickets-with-ticket-scanner'), data._ret.order_status)).appendTo(div);
+            $('<h4 class="saso-scan-msg-error">').html(sprintf(/* translators: %s: order status */__('Ticket is NOT paid (%s).', 'event-tickets-with-ticket-scanner'), data._ret.order_status)).appendTo(div);
         }
         $('<button class="button-ticket-options">').html(_x('Reload', 'label', 'event-tickets-with-ticket-scanner')).appendTo(div).on('click', e=>{
             retrieveTicket(system.code, true);
@@ -2376,8 +2450,10 @@ qrScanner.toggleFlash(); // toggle the flash if supported; async.
 
         // Seat info banner
         let seatBanner = $('<div class="seating-plan-seat-banner">');
-        seatBanner.html('<strong>' + (ret.seat_label_text || _x('Seat', 'label', 'event-tickets-with-ticket-scanner')) + ':</strong> ' +
-            ret.seat_label + (ret.seat_category ? ' (' + ret.seat_category + ')' : ''));
+        // Escape the guest-controlled seat label / category before they are
+        // written into the banner HTML. CVE-2026-137139.
+        seatBanner.html('<strong>' + escapeHtml(ret.seat_label_text || _x('Seat', 'label', 'event-tickets-with-ticket-scanner')) + ':</strong> ' +
+            escapeHtml(ret.seat_label) + (ret.seat_category ? ' (' + escapeHtml(ret.seat_category) + ')' : ''));
         content.append(seatBanner);
 
         // Plan description if available
@@ -2455,8 +2531,10 @@ qrScanner.toggleFlash(); // toggle the flash if supported; async.
 
         // Seat info banner
         let seatBanner = $('<div class="seating-plan-seat-banner">');
-        seatBanner.html('<strong>' + (ticketRet.seat_label_text || _x('Seat', 'label', 'event-tickets-with-ticket-scanner')) + ':</strong> ' +
-            ticketRet.seat_label + (ticketRet.seat_category ? ' (' + ticketRet.seat_category + ')' : ''));
+        // Escape the guest-controlled seat label / category before they are
+        // written into the banner HTML. CVE-2026-137139.
+        seatBanner.html('<strong>' + escapeHtml(ticketRet.seat_label_text || _x('Seat', 'label', 'event-tickets-with-ticket-scanner')) + ':</strong> ' +
+            escapeHtml(ticketRet.seat_label) + (ticketRet.seat_category ? ' (' + escapeHtml(ticketRet.seat_category) + ')' : ''));
         content.append(seatBanner);
 
         // Plan description if available
@@ -2670,6 +2748,24 @@ qrScanner.toggleFlash(); // toggle the flash if supported; async.
         content += '.btn-seating-plan {background:#2196F3 !important;color:#fff !important;}';
         content += '.btn-venue-image {background:#FF9800 !important;color:#fff !important;}';
         content += '.seating-plan-description {background:#f0f0f0;padding:10px 15px;border-radius:6px;margin-bottom:15px;color:#555;font-size:0.95em;}';
+        // Full-viewport scan feedback layer (3.4.2): fixed, pointer-transparent,
+        // covers 100vh (dvh where supported), sits BELOW the scanner card
+        // (9999) and below the seating modal (10000) — the card keeps its own
+        // readable surface, so the ticket info contrast is unchanged.
+        content += '.saso-scan-feedback {position:fixed;top:0;left:0;width:100vw;height:100vh;height:100dvh;z-index:9998;pointer-events:none;}';
+        content += '.saso-scan-feedback--success {background:#16a34a;}';
+        content += '.saso-scan-feedback--error {background:#dc2626;}';
+        // B1 contrast polish (card I follow-up): the modern scanner card is
+        // transparent (body.saso-scanner-standalone .saso-ticket), so while the
+        // color layer is active the card carries its own translucent white
+        // backdrop. css 'red' (#ff0000) caps at 3.998:1 even on pure white, so
+        // red accents also darken to #b91c1c in the layer state; the base rule
+        // keeps the exact previous red outside the layer (neutral states are
+        // pixel-identical). Green accents (#008000) reach 4.7:1 on the backdrop
+        // and keep their original inline styling.
+        content += '.saso-scan-feedback-front {position:relative;z-index:9999;background:rgba(255,255,255,0.92);}';
+        content += '.saso-scan-msg-error {color:red !important;}';
+        content += '.saso-scan-feedback-front .saso-scan-msg-error {color:#b91c1c !important;}';
         addStyleCode(content);
     }
     function refreshNoncePeriodically() {
