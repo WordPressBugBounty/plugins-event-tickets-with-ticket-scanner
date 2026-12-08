@@ -3,7 +3,7 @@ Contributors: sasonikolov
 Tags: event tickets, ticket scanner, box office, pos, seating plan
 Requires at least: 6.0
 Requires PHP: 8.1
-Stable tag: 3.5.0
+Stable tag: 3.5.1
 Tested up to: 7.2
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -272,6 +272,9 @@ Major release: Old premium version will no longer work with this version. Intera
 Old premium version will no longer work with this version. You need to downgrade the basic plugin or get a new license for premium to update your premium plugin too.
 
 == Changelog ==
+
+= 3.5.1 — 2026-12-07 =
+* Fixed: the Auth Token name is displayed correctly in the token list. It was shown URL-encoded (for example "INNN%202027%20-%20Agent" instead of "INNN 2027 - Agent"). The stored name was always correct; only the list display was wrong.
 
 = 3.5.0 — 2026-12-02 =
 * Security: values in the ticket export can no longer be interpreted as formulas by Excel — a buyer-entered name starting with =, +, - or @ is exported as plain text

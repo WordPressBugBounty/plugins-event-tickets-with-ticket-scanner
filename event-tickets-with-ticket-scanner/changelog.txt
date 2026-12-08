@@ -1,3 +1,6 @@
+= 3.5.1 — 2026-12-07 =
+* Fixed: the Auth Token name is displayed correctly in the token list. It was shown URL-encoded (for example "INNN%202027%20-%20Agent" instead of "INNN 2027 - Agent"). The stored name was always correct; only the list display was wrong.
+
 = 3.5.0 — 2026-12-02 =
 * Security: values in the ticket export can no longer be interpreted as formulas by Excel — a buyer-entered name starting with =, +, - or @ is exported as plain text
 * Security: the per-ticket name and value are now cleaned up as plain text on every request (cart update included), and they are escaped on the public ticket page — a manipulated entry can no longer be stored as script and executed when the ticket link is opened
@@ -63,14 +66,14 @@
 
 = 3.3.1 - 2026-11-03 =
 * New: PRODUCTID search filter in the ticket list (and the product ticket download) now also matches product variations of variable products — existing tickets resolve via their order item, new tickets store the variation id directly.
-* New: public bridge for premium online payment (Stufe 3) — a paid shop order completes through the exact Kasse confirmation path (confirmInternalOrderPayment), no visible change without premium 1.9.1+.
+* New: public bridge for premium online payment (stage 3) — a paid shop order completes through the exact Kasse confirmation path (confirmInternalOrderPayment), no visible change without premium 1.9.1+.
 * Fix: seat selector showed an empty seat map after the 3.3.0 update — the event-date condition in the seat query was aliased to the seats table, which does not carry that column on standard installations, so the query failed silently (seats stayed visible in the designer and in the stats but never reached the selector); the condition now targets the reservation rows and works on every schema.
 
 = 3.3.0 - 2026-11-01 =
 * New: Products & Tax — VAT rates as manageable entities and products with a type (event ticket, add-on, fee) plus optional/auto-add flags and per-list default rates; every sale freezes the resolved rate per line (product rate > list default > 0%) into a cent-exact net/tax/gross breakdown. Managed in its own admin section (data tables, dialog editing) beside Seating Plans; while WooCommerce is active a notice marks these entries as unnecessary there.
 * New: sell products without an event (drinks, merchandise) with categories and type-aware descriptions alongside ticket types — in the online shop and at the Kasse; auto-add fees sit on every order of their list (or globally) and start at quantity 1 in the sell dialog, add-ons only when chosen.
 * New: public shop catalog [sasoEventTicketsValidator_shop_catalog] and event detail page [sasoEventTicketsValidator_shop_event] for lists marked "show in shop" — Buy opens the event's own order page (premium), and both pages are freely designable via sandboxed Twig templates.
-* New: Kasse receipts (Kassenbelege) — numbered, sequential, reprintable snapshots with per-rate tax breakdown, business name and VAT ID from the settings; plus an order detail view (lines, tax breakdown, payment trail) on every order card.
+* New: Kasse receipts — numbered, sequential, reprintable snapshots with per-rate tax breakdown, business name and VAT ID from the settings; plus an order detail view (lines, tax breakdown, payment trail) on every order card.
 * Security: audit follow-up — escaped exception output, prepared ticket-number lookup, removed dead legacy endpoints, capability checks on destructive admin actions.
 * Fix: Kasse printing — direct-sale tickets print again (the ticket-number check compared the wrong order id (#8001)), and draft (unpaid) orders no longer offer ticket printing or PDFs.
 * Fix: seating hardening — empty seat map on updated schemas, third-party price refreshes (geo-pricing) no longer clear a confirmed seat selection before add-to-cart, and the seat-map refresh race right after confirming seats.

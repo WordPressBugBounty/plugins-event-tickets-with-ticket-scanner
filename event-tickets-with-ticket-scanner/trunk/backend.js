@@ -1090,8 +1090,13 @@ function destroy_tags(t) {
 						"columns":[
 							{"data":null,"className":'details-control',"orderable":false,"defaultContent":'', "width":10},
 							{"data":"name", "orderable":true,
+								// #015783: der Name war in der Liste URL-encoded sichtbar
+								// (die alte Version nutzte hier URL-Kodierung statt
+								// HTML-Escaping). Fuer die Anzeige HTML-escapen, fuer
+								// Sortierung/Filter den Rohwert lassen.
 								"render": ( data, type, row )=>{
-									return encodeURIComponent(data);
+									if (type === 'display') return $('<div/>').text(data == null ? '' : String(data)).html();
+									return data;
 								}
 							},
 							{"data":"time", "orderable":true, "width":80,

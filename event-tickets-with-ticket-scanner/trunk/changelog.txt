@@ -1,3 +1,6 @@
+= 3.5.1 — 2026-12-07 =
+* Fixed: the Auth Token name is displayed correctly in the token list. It was shown URL-encoded (for example "INNN%202027%20-%20Agent" instead of "INNN 2027 - Agent"). The stored name was always correct; only the list display was wrong.
+
 = 3.5.0 — 2026-12-02 =
 * Security: values in the ticket export can no longer be interpreted as formulas by Excel — a buyer-entered name starting with =, +, - or @ is exported as plain text
 * Security: the per-ticket name and value are now cleaned up as plain text on every request (cart update included), and they are escaped on the public ticket page — a manipulated entry can no longer be stored as script and executed when the ticket link is opened
