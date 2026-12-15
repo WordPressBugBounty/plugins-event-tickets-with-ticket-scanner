@@ -2443,6 +2443,10 @@ final class sasoEventtickets_Ticket {
 		$ret .= "X-ALT-DESC;FMTTYPE=text/html:".$desc."<br>".$event_url."\r\n";
 		$ret .= "URL:".trim($event_url)."\r\n";
 		$ret .= "END:VEVENT\r\n";
+		// Seam: additional VEVENT blocks (e.g. the attendee's own agenda plan).
+		// The filter receives the finished event block and may append more
+		// VEVENT entries; $codeObj is the ticket the file is generated for.
+		$ret = apply_filters($this->MAIN->_add_filter_prefix.'ics_events', $ret, $product, $codeObj);
 		$ret .= "END:VCALENDAR";
 		return $ret;
 	}

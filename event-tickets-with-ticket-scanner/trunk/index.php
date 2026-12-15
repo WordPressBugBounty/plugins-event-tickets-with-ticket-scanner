@@ -3,7 +3,7 @@
  * Plugin Name: Event Tickets with Ticket Scanner
  * Plugin URI: https://vollstart.com/event-tickets-with-ticket-scanner/docs/
  * Description: You can create and generate tickets and codes. You can redeem the tickets at entrance using the built-in ticket scanner. You customer can download a PDF with the ticket information. The Premium allows you also to activate user registration and more. This allows your user to register them self to a ticket.
- * Version: 3.5.1
+ * Version: 3.5.2
  * Author: Vollstart
  * Author URI: https://vollstart.com
  * Requires at least: 6.0
@@ -27,7 +27,7 @@ if (!defined('ABSPATH')) exit;
 include_once(plugin_dir_path(__FILE__)."init_file.php");
 
 if (!defined('SASO_EVENTTICKETS_PLUGIN_VERSION'))
-	define('SASO_EVENTTICKETS_PLUGIN_VERSION', '3.5.1');
+	define('SASO_EVENTTICKETS_PLUGIN_VERSION', '3.5.2');
 if (!defined('SASO_EVENTTICKETS_PLUGIN_DIR_PATH'))
 	define('SASO_EVENTTICKETS_PLUGIN_DIR_PATH', plugin_dir_path(__FILE__));
 
@@ -620,6 +620,12 @@ class sasoEventtickets {
 		}
 
 		add_action('admin_init', [$this, 'periodicLicenseCheck']);
+		// #015815: Wenn die redeemed-Migration auf grossen Installationen nicht
+		// in einem Request fertig wurde, arbeitet sie hier in den folgenden
+		// Admin-Requests weiter — pro Request begrenzt, damit kein Timeout entsteht.
+		add_action('admin_init', function(){
+			$this->getAdmin()->continuePendingRedeemedMigration();
+		});
 
 		// Congress: Admin menu always active (guarded — class files arrive in later tasks)
 		if (file_exists(plugin_dir_path(__FILE__) . 'includes/congress/class-congress-admin.php')) {
@@ -1750,6 +1756,7 @@ class sasoEventtickets {
 			'ticketScannerFullscreenColorFeedback' => $this->getOptions()->isOptionCheckboxActive('ticketScannerFullscreenColorFeedback'),
 			'ticketScannerRescanWaitSeconds' => max(0, intval($this->getOptions()->getOptionValue('ticketScannerRescanWaitSeconds', 7))),
 			'ticketScannerRedeemButtonAtTop' => $this->getOptions()->isOptionCheckboxActive('ticketScannerRedeemButtonAtTop'),
+			'ticketScannerIgnoreForeignQrCodes' => (bool) $this->getOptions()->isOptionCheckboxActive('ticketScannerIgnoreForeignQrCodes'),
 			'_cvvMaskInput' => (bool) $this->getOptions()->isOptionCheckboxActive('wcTicketScannerCVVMaskInput'),
 			'_cvvOneStage'  => (bool) $this->getOptions()->isOptionCheckboxActive('wcTicketScannerCVVOneStageFlow'),
 		];

@@ -16,6 +16,7 @@ class sasoEventtickets_TemplateVariables {
             ['group' => __('Ticket', $td),   'label' => __('Start time', $td),      'token' => 'TICKET.start_time'],
             ['group' => __('Ticket', $td),   'label' => __('Location', $td),        'token' => 'TICKET.location'],
             ['group' => __('Ticket', $td),   'label' => __('Seat label', $td),      'token' => 'TICKET.seat_label'],
+            ['group' => __('Ticket', $td),   'label' => __('Name per ticket', $td), 'token' => 'TICKET.name_per_ticket'],
             ['group' => __('Order', $td),    'label' => __('Order number', $td),    'token' => 'ORDER.get_order_number()'],
             ['group' => __('Order', $td),    'label' => __('Order date paid', $td), 'token' => 'TICKET.order_date_paid_text'],
             ['group' => __('Customer', $td), 'label' => __('First name', $td),      'token' => 'CUSTOMER.first_name'],

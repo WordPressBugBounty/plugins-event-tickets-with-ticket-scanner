@@ -9,19 +9,19 @@ if (!defined('ABSPATH')) exit;
 class sasoEventtickets_TemplateVariables {
 
     public static function getList(): array {
-        $td = 'event-tickets-with-ticket-scanner';
         return [
-            ['group' => __('Ticket', $td),   'label' => __('Ticket number', $td),   'token' => 'TICKET.public_ticket_number'],
-            ['group' => __('Ticket', $td),   'label' => __('Start date', $td),      'token' => 'TICKET.start_date'],
-            ['group' => __('Ticket', $td),   'label' => __('Start time', $td),      'token' => 'TICKET.start_time'],
-            ['group' => __('Ticket', $td),   'label' => __('Location', $td),        'token' => 'TICKET.location'],
-            ['group' => __('Ticket', $td),   'label' => __('Seat label', $td),      'token' => 'TICKET.seat_label'],
-            ['group' => __('Order', $td),    'label' => __('Order number', $td),    'token' => 'ORDER.get_order_number()'],
-            ['group' => __('Order', $td),    'label' => __('Order date paid', $td), 'token' => 'TICKET.order_date_paid_text'],
-            ['group' => __('Customer', $td), 'label' => __('First name', $td),      'token' => 'CUSTOMER.first_name'],
-            ['group' => __('Customer', $td), 'label' => __('Last name', $td),       'token' => 'CUSTOMER.last_name'],
-            ['group' => __('Customer', $td), 'label' => __('Email', $td),           'token' => 'CUSTOMER.user_email'],
-            ['group' => __('Product', $td),  'label' => __('Product name', $td),    'token' => 'PRODUCT.get_name()'],
+            ['group' => __('Ticket', 'event-tickets-with-ticket-scanner'),   'label' => __('Ticket number', 'event-tickets-with-ticket-scanner'),   'token' => 'TICKET.public_ticket_number'],
+            ['group' => __('Ticket', 'event-tickets-with-ticket-scanner'),   'label' => __('Start date', 'event-tickets-with-ticket-scanner'),      'token' => 'TICKET.start_date'],
+            ['group' => __('Ticket', 'event-tickets-with-ticket-scanner'),   'label' => __('Start time', 'event-tickets-with-ticket-scanner'),      'token' => 'TICKET.start_time'],
+            ['group' => __('Ticket', 'event-tickets-with-ticket-scanner'),   'label' => __('Location', 'event-tickets-with-ticket-scanner'),        'token' => 'TICKET.location'],
+            ['group' => __('Ticket', 'event-tickets-with-ticket-scanner'),   'label' => __('Seat label', 'event-tickets-with-ticket-scanner'),      'token' => 'TICKET.seat_label'],
+            ['group' => __('Ticket', 'event-tickets-with-ticket-scanner'),   'label' => __('Name per ticket', 'event-tickets-with-ticket-scanner'), 'token' => 'TICKET.name_per_ticket'],
+            ['group' => __('Order', 'event-tickets-with-ticket-scanner'),    'label' => __('Order number', 'event-tickets-with-ticket-scanner'),    'token' => 'ORDER.get_order_number()'],
+            ['group' => __('Order', 'event-tickets-with-ticket-scanner'),    'label' => __('Order date paid', 'event-tickets-with-ticket-scanner'), 'token' => 'TICKET.order_date_paid_text'],
+            ['group' => __('Customer', 'event-tickets-with-ticket-scanner'), 'label' => __('First name', 'event-tickets-with-ticket-scanner'),      'token' => 'CUSTOMER.first_name'],
+            ['group' => __('Customer', 'event-tickets-with-ticket-scanner'), 'label' => __('Last name', 'event-tickets-with-ticket-scanner'),       'token' => 'CUSTOMER.last_name'],
+            ['group' => __('Customer', 'event-tickets-with-ticket-scanner'), 'label' => __('Email', 'event-tickets-with-ticket-scanner'),           'token' => 'CUSTOMER.user_email'],
+            ['group' => __('Product', 'event-tickets-with-ticket-scanner'),  'label' => __('Product name', 'event-tickets-with-ticket-scanner'),    'token' => 'PRODUCT.get_name()'],
         ];
     }
 }

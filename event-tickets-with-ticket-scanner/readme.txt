@@ -3,7 +3,7 @@ Contributors: sasonikolov
 Tags: event tickets, ticket scanner, box office, pos, seating plan
 Requires at least: 6.0
 Requires PHP: 8.1
-Stable tag: 3.5.1
+Stable tag: 3.5.2
 Tested up to: 7.2
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -272,6 +272,13 @@ Major release: Old premium version will no longer work with this version. Intera
 Old premium version will no longer work with this version. You need to downgrade the basic plugin or get a new license for premium to update your premium plugin too.
 
 == Changelog ==
+
+= 3.5.2 — 2026-12-12 =
+* New: the attendee name of a ticket is available as its own template variable (TICKET.name_per_ticket) - the customer variables always point to the buyer, which is wrong for group bookings
+* New: option to ignore foreign QR codes at the ticket scanner (off by default) - a QR code that cannot be a ticket code (a vCard contact code, a foreign URL) is then ignored silently instead of showing an error; ticket codes and ticket URLs are always processed
+* New: the calendar file (ICS) can be extended with additional event entries through the filter saso_eventtickets_ics_events - an extension can add the attendee's own agenda plan to the calendar file
+* Fix: the database migration that marks redeemed tickets no longer runs on every plugin update - it only runs when the database version actually changes, and it works in batches so it cannot slow down the update to a timeout on large installations
+* New: index on the ticket list column in the codes table - the ticket list, the list overview and the list export are noticeably faster on large installations
 
 = 3.5.1 — 2026-12-07 =
 * Fixed: the Auth Token name is displayed correctly in the token list. It was shown URL-encoded (for example "INNN%202027%20-%20Agent" instead of "INNN 2027 - Agent"). The stored name was always correct; only the list display was wrong.

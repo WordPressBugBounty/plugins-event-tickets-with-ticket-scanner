@@ -253,6 +253,13 @@ class sasoEventtickets_TicketDesigner {
         }
 		$ticket['name_per_ticket_label'] = $label;
 
+        // The attendee name of THIS ticket. The label above is only the
+        // configurable "Name per ticket {count}" text - the name itself comes
+        // from the ticket meta. It is guest-controlled (posted by the browser)
+        // and this template runs inside {% autoescape false %}, so sanitize it
+        // here, the same way the seat label is handled.
+        $ticket['name_per_ticket'] = sanitize_text_field((string) ($metaObj['wc_ticket']['name_per_ticket'] ?? ''));
+
         $label = $this->MAIN->getTicketHandler()->getLabelValuePerTicket($product_parent_original->get_id());
         $ticket["value_per_ticket_pos"] = "";
         if (strpos(" ".$label, "{count}") > 0) {

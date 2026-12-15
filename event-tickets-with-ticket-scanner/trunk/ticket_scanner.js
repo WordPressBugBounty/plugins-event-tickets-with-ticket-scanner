@@ -63,8 +63,26 @@ jQuery(document).ready(()=>{
         ticketScannerStartCamWithoutButtonClicked:false,
         ticketScannerDontShowOptionControls:toBool(myAjax.ticketScannerDontShowOptionControls),
         ticketScannerDontShowBtnPDF:toBool(myAjax.ticketScannerDontShowBtnPDF),
-        ticketScannerDontShowBtnBadge:toBool(myAjax.ticketScannerDontShowBtnBadge)
+        ticketScannerDontShowBtnBadge:toBool(myAjax.ticketScannerDontShowBtnBadge),
+        ticketScannerIgnoreForeignQrCodes:(typeof myAjax !== "undefined" && typeof myAjax.ticketScannerIgnoreForeignQrCodes !== "undefined") ? toBool(myAjax.ticketScannerIgnoreForeignQrCodes) : false
     };
+
+    /**
+     * Conservative check: can this scanned text be a ticket code at all?
+       * Only texts that are definitely something else are rejected, so a valid
+       * ticket code or ticket URL is never silently dropped:
+       *  - a vCard contact code (BEGIN:VCARD ...) is never a ticket code
+       *  - an http(s) URL without a "code=" parameter is never a ticket code
+       * Everything else (bare codes, ticket URLs, auth token JSON) is sent to
+       * the server, which decides.
+       */
+      function couldBeTicketCode(scannedText) {
+          if (!scannedText) return false;
+          var t = String(scannedText).trim();
+          if (/^BEGIN:VCARD/i.test(t)) return false;
+          if (/^https?:\/\//i.test(t) && t.indexOf('code=') === -1) return false;
+          return true;
+      }
 
     // Same-code dedup window: how long a repeated scan of the SAME ticket code is
     // ignored (camera keeps framing the ticket). Global option, default 7 seconds.
@@ -334,7 +352,17 @@ jQuery(document).ready(()=>{
             }
             */
             if (decodedText != "") {
-                retrieveTicket(decodedText);
+                // Global owner setting: ignore QR codes that cannot be a ticket code
+                // (vCard contact code, foreign URL) silently - no error message, no
+                // server request. Everything that could be a ticket code is always
+                // sent to the server, so a valid code is never lost.
+                if (ticket_scanner_operating_option.ticketScannerIgnoreForeignQrCodes
+                    && !couldBeTicketCode(decodedText)) {
+                    clearAreas();
+                    $("#reader_output").html('');
+                } else {
+                    retrieveTicket(decodedText);
+                }
             } else {
                 renderInfoBox(__("Scan error", 'event-tickets-with-ticket-scanner'), __("Cannot find the public ticket number in the QR code. Please try a QR code of a ticket.", 'event-tickets-with-ticket-scanner'), showScanNextTicketButton);
             }

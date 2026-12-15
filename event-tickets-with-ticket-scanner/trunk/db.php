@@ -5,7 +5,7 @@ class sasoEventticketsDB extends sasoEventtickets_DB {
 	// 1.28 (3.5.0 R2): the RSVP registrations table — one row per form/manual
 	// registration, linking the visitor to the internal order that carries
 	// the real tickets (codes) and holding the one-time cancel token.
-	public $dbversion = '1.28';
+	public $dbversion = '1.29';
 	public function __construct($MAIN) {
 		$this->MAIN = $MAIN;
 		parent::$dbprefix = "saso_eventtickets_";
@@ -696,7 +696,18 @@ class sasoEventtickets_DB {
 					$this->MAIN->getAdmin()->logErrorToDB($e, null, 'Premium DB upgrade job failed: ' . $e->getMessage());
 				}
 			}
-			update_option( self::$dbprefix."db_version", $this->dbversion );
+			// #015815: Wenn die redeemed-Migration noch Arbeit offen hat, darf
+			// db_version noch nicht gespeichert werden — sonst waere der naechste
+			// Request "fertig" und die Migration wuerde nie zu Ende gearbeitet.
+			// Das Pending-Flag in der AdminSettings sorgt dafuer, dass die
+			// Fortsetzung in den folgenden Admin-Requests laeuft.
+			$redeemedPending = false;
+			if (method_exists($this->MAIN->getAdmin(), 'hasPendingRedeemedMigration')) {
+				$redeemedPending = $this->MAIN->getAdmin()->hasPendingRedeemedMigration();
+			}
+			if (!$redeemedPending) {
+				update_option( self::$dbprefix."db_version", $this->dbversion );
+			}
 		}
 	}
 	public static function plugin_deactivated() {

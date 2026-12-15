@@ -5,6 +5,16 @@ class sasoEventtickets_AdminSettings {
 
 	/** A foreign plugin may fill the template-fields filter, not flood it. */
 	private const MAX_TEMPLATE_ORDER_FIELDS = 200;
+	/**
+	 * #015815: how many codes the redeemed-migration may mark per batch.
+	 * Keeps the work per request bounded so no request times out.
+	 */
+	private const MIGRATION_BATCH_SIZE = 500;
+
+	/**
+	 * #015815: time budget (seconds) for the migration within one request.
+	 */
+	private const MIGRATION_TIME_BUDGET = 5.0;
 	private $MAIN;
 
 	private $_CACHE = [];
@@ -3797,15 +3807,148 @@ class sasoEventtickets_AdminSettings {
 		return $daten;
 	}
 
+
+	/**
+	 * Mark codes that carry a redemption date in their meta as redeemed.
+	 *
+	 * #015815 (09.12.2026): the migration used to run as ONE statement over the
+	 * whole codes table on every plugin update (the block was guarded only by the
+	 * new db version, not by the previous one) — with millions of codes the LIKE
+	 * on the longtext meta column scanned the entire table and the request died
+	 * with a 504. Now:
+	 *  - it runs only when the db version actually crosses the 1.0 boundary,
+	 *  - it works in batches, so one request never touches more than
+	 *    MIGRATION_BATCH_SIZE rows per batch,
+	 *  - the work is spread over several calls until every candidate is marked.
+	 *
+	 * @param int $maxBatches 0 = run batches until the time budget is used up
+	 * @return int number of rows marked in this call
+	 */
+	public function markRedeemedCodesWithRedemptionDate(int $maxBatches = 0): int {
+		global $wpdb;
+		$table = $this->MAIN->getDB()->getTabelle("codes");
+
+		$batchSize = (int) apply_filters($this->MAIN->_add_filter_prefix.'migration_batch_size', self::MIGRATION_BATCH_SIZE);
+		if ($batchSize < 1) {
+			$batchSize = self::MIGRATION_BATCH_SIZE;
+		}
+
+		$marked = 0;
+		$batches = 0;
+		$deadline = microtime(true) + self::MIGRATION_TIME_BUDGET;
+
+		do {
+			// Only codes still flagged as not redeemed can qualify — the index on
+			// `redeemed` makes that filter cheap. The candidates are read in
+			// batches, so the memory usage stays flat no matter how big the table is.
+			$ids = $wpdb->get_col(
+				"SELECT id FROM {$table}
+				 WHERE redeemed = 0
+				   AND meta LIKE '%\"redeemed_date\":\"%'
+				   AND meta NOT LIKE '%\"redeemed_date\":\"\"%'
+				 ORDER BY id ASC
+				 LIMIT " . intval($batchSize)
+			);
+
+			if (empty($ids)) {
+				delete_option($this->MAIN->getPrefix() . 'codes_redeemed_migration_pending');
+				break;
+			}
+
+			$idList = implode(',', array_map('intval', $ids));
+			$marked += (int) $wpdb->query(
+				"UPDATE {$table} SET redeemed = 1 WHERE id IN ({$idList}) AND redeemed = 0"
+			);
+
+			$batches++;
+			if ($maxBatches > 0 && $batches >= $maxBatches) {
+				break;
+			}
+		} while (microtime(true) < $deadline);
+
+		// Is there work left? Then remember it so the next admin request
+		// continues — the migration must not depend on a single request.
+		$left = (int) $wpdb->get_var("SELECT COUNT(*) FROM {$table} WHERE redeemed = 0 AND meta LIKE '%\"redeemed_date\":\"%' AND meta NOT LIKE '%\"redeemed_date\":\"\"%'");
+		if ($left > 0) {
+			update_option($this->MAIN->getPrefix() . 'codes_redeemed_migration_pending', '1', false);
+		} else {
+			delete_option($this->MAIN->getPrefix() . 'codes_redeemed_migration_pending');
+		}
+
+		return $marked;
+	}
+
+	/**
+	 * Continue the redeemed-migration if it did not finish in one go.
+	 *
+	 * #015815: on installations with millions of codes the migration cannot run
+	 * to the end inside a single request without a timeout. The remaining work
+	 * is picked up by the following admin requests instead.
+	 */
+	/**
+	 * Is the redeemed-migration still unfinished?
+	 *
+	 * #015815: the db_version must only be written when the migration is done —
+	 * otherwise the following request would consider the upgrade finished and
+	 * the migration would never be completed.
+	 */
+	public function hasPendingRedeemedMigration(): bool {
+		return (bool) get_option($this->MAIN->getPrefix() . 'codes_redeemed_migration_pending');
+	}
+
+	public function continuePendingRedeemedMigration(): void {
+		if (!get_option($this->MAIN->getPrefix() . 'codes_redeemed_migration_pending')) {
+			return;
+		}
+		$this->markRedeemedCodesWithRedemptionDate(1);
+	}
+
 	public function performJobsAfterDBUpgraded($dbversion="", $dbversion_pre="") {
 		if (empty($dbversion)) {
 			$dbversion = $this->MAIN->getDB()->dbversion;
 		}
 
-		if (version_compare( $dbversion, '1.0', '>' ) && version_compare( $dbversion, '2.0', '<' )) {
+		// Migration: codes that carry a redemption date in their meta but are
+		// still flagged redeemed=0 get marked as redeemed.
+		//
+		// #015815 (09.12.2026): the block used to be guarded ONLY by the new db
+		// version ("> 1.0 && < 2.0") and not by the previous one — so with
+		// db_version = 1.28 it ran on EVERY plugin update. The LIKE on the
+		// longtext meta column is a full table scan; on installations with
+		// millions of codes the request died with a 504 timeout. Because the
+		// timeout killed the request before db_version was written, the whole
+		// thing repeated on every following request. It now runs only when the
+		// db version actually crosses the 1.0 boundary — exactly like every
+		// sibling migration block below.
+		if (version_compare( $dbversion, '1.0', '>=' ) && version_compare( $dbversion_pre, '1.0', '<=' )
+			&& version_compare( $dbversion, '2.0', '<' )) {
+			$this->markRedeemedCodesWithRedemptionDate();
+		}
+
+		// Migration: codes that carry a redemption date in their meta but are
+		// still flagged redeemed=0 get marked as redeemed.
+		//
+		// #015815 (09.12.2026): the block used to be guarded ONLY by the new db
+		// version ("> 1.0 && < 2.0") and not by the previous one — so with
+		// db_version = 1.28 it ran on EVERY plugin update. The LIKE on the
+		// longtext `meta` column is a full table scan; on installations with
+		// millions of codes the request died with a 504 timeout. It now runs
+		// only when the db version actually crosses the 1.0 boundary, like every
+		// sibling migration block below.
+
+
+		// #015815 (09.12.2026): Index auf codes.list_id. Rund zehn Queries der
+		// Produktion filtern nach list_id (Listen-Uebersicht, Export je Liste,
+		// Code-Liste je Liste) — ohne Index ist jede davon ein Full-Table-Scan.
+		// Eigener Block mit Versions-Guard: in der 'additional'-Liste laeuft jedes
+		// CREATE INDEX bei jedem installiereTabellen() mit.
+		if (version_compare($dbversion, '1.29', '>=') && version_compare($dbversion_pre, '1.29', '<')) {
 			global $wpdb;
 			$table = $this->MAIN->getDB()->getTabelle("codes");
-			$wpdb->query("UPDATE {$table} SET redeemed = 1 WHERE redeemed = 0 AND meta LIKE '%\"redeemed_date\":\"%' AND meta NOT LIKE '%\"redeemed_date\":\"\"%'");
+			$hasIndex = $wpdb->get_results("SHOW INDEX FROM {$table} WHERE Column_name = 'list_id'");
+			if (empty($hasIndex)) {
+				$wpdb->query("CREATE INDEX idx7 ON {$table} (list_id)");
+			}
 		}
 
 		// v1.10: Add last_seen column to seat_blocks for heartbeat tracking
