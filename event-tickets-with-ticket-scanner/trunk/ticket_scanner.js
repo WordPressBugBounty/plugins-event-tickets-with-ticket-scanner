@@ -37,6 +37,15 @@ jQuery(document).ready(()=>{
     myAjax.rest_route = rest_route;
     myAjax.non_pretty_permalink_url = pre_route+'/?rest_route='+myAjax.rest_route;
 
+    // Scanner access key (open scanner mode, #015888): the REST permission
+    // check requires it when no login/role/token is configured. Stored per
+    // device; entered once via promptScannerAccessKey().
+    try {
+        system.scanner_access_key = window.localStorage.getItem('sasoet_scanner_access_key') || '';
+    } catch (e) {
+        system.scanner_access_key = '';
+    }
+
     system.INPUTFIELD;
     system.AUTHTOKENREMOVEBUTTON;
     system.ADDITIONBUTTONS;
@@ -818,6 +827,11 @@ qrScanner.toggleFlash(); // toggle the flash if supported; async.
             if (Ajax_sasoEventtickets && Ajax_sasoEventtickets._params && Ajax_sasoEventtickets._params.auth) key = Ajax_sasoEventtickets._params.auth;
             _data[key] = ticket_scanner_operating_option.auth.code;
         }
+        // scanner access key for the open mode (#015888): sent with every
+        // scanner request (retrieve, redeem, badge download, offline pack).
+        if (system.scanner_access_key && system.scanner_access_key != "") {
+            _data.access_key = system.scanner_access_key;
+        }
         if (system.nonce != '') {
             $.ajaxSetup({
                 beforeSend: function(xhr) {
@@ -887,6 +901,10 @@ qrScanner.toggleFlash(); // toggle the flash if supported; async.
             }
         }, "json").always(jqXHR=>{
             if(jqXHR.status == 401 || jqXHR.status == 403) {
+                if (jqXHR.responseJSON && jqXHR.responseJSON.code == 'rest_scanner_access_key') {
+                    promptScannerAccessKey(jqXHR.responseJSON.message);
+                    return;
+                }
                 renderFatalError(__("Access rights missing. Please login first.", 'event-tickets-with-ticket-scanner') + " "+(jqXHR.responseJSON && jqXHR.responseJSON.message ? jqXHR.responseJSON.message : '') );
             }
             if(jqXHR.status == 400) {
@@ -915,6 +933,10 @@ qrScanner.toggleFlash(); // toggle the flash if supported; async.
             }
         }, "json").always(jqXHR=>{
             if(jqXHR.status == 401 || jqXHR.status == 403) {
+                if (jqXHR.responseJSON && jqXHR.responseJSON.code == 'rest_scanner_access_key') {
+                    promptScannerAccessKey(jqXHR.responseJSON.message);
+                    return;
+                }
                 renderFatalError(__("Access rights missing. Please login first.", 'event-tickets-with-ticket-scanner') + " " + (jqXHR.responseJSON && jqXHR.responseJSON.message ? jqXHR.responseJSON.message : '') );
             }
             if(jqXHR.status == 400) {
@@ -924,6 +946,38 @@ qrScanner.toggleFlash(); // toggle the flash if supported; async.
     }
     function _getSpinnerHTML() {
         return '<span class="lds-dual-ring"></span>';
+    }
+    /**
+     * Open scanner mode requires an access key (#015888). The REST permission
+     * check answers 401 rest_scanner_access_key when the key is missing,
+     * wrong, or not configured. Ask the operator once, store the key per
+     * device (localStorage) and ask to re-scan — every subsequent request
+     * carries it via _getURLAndDateForAjax().
+     */
+    function promptScannerAccessKey(serverMessage) {
+        if ($('#sasoet_scanner_access_key_dialog').length) return; // already open
+        let intro = __("This scanner requires an access key. Enter the key the event organizer gave you.", 'event-tickets-with-ticket-scanner');
+        if (serverMessage) intro = escapeHtml(serverMessage);
+        let dlg = $('<div id="sasoet_scanner_access_key_dialog" style="padding:10px"><p style="margin-bottom:10px">' + intro + '</p><input type="password" id="sasoet_scanner_access_key_input" style="width:100%;padding:8px;box-sizing:border-box" autocomplete="off" /></div>');
+        dlg.dialog({
+            title: __("Scanner access key", 'event-tickets-with-ticket-scanner'),
+            modal: true,
+            minWidth: 420,
+            buttons: [
+                {text: __("Save and scan again", 'event-tickets-with-ticket-scanner'), click: function() {
+                    let key = $('#sasoet_scanner_access_key_input', this).val().trim();
+                    if (key) {
+                        system.scanner_access_key = key;
+                        try { window.localStorage.setItem('sasoet_scanner_access_key', key); } catch (e) {}
+                    }
+                    $(this).dialog("close");
+                    dlg.remove();
+                    clearAreas();
+                    renderFatalError(__("Access key saved. Please scan the ticket again.", 'event-tickets-with-ticket-scanner'));
+                }},
+                {text: __("Cancel", 'event-tickets-with-ticket-scanner'), click: function() { $(this).dialog("close"); dlg.remove(); }}
+            ]
+        });
     }
     /**
      * Append the redeem-counter block (max amount / usage / per-day /

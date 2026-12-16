@@ -304,7 +304,7 @@ class sasoEventtickets_Options {
 		$options[] = [
 				'key'=>'wcTicketScannerAllowedRoles',
 				'label'=>__("Allow the specific role to access the ticket scanner", 'event-tickets-with-ticket-scanner'),
-				'desc'=>__("If a role is chosen, then the user with this role is allowed to use the ticket scanner. This will not exclude the 'administrator', if the option is activated.", 'event-tickets-with-ticket-scanner'),
+				'desc'=>__("If a role is chosen, then the user with this role is allowed to use the ticket scanner. This will not exclude the 'administrator', if the option is activated. With 'no login required' a scanner access key is asked at the scanner (set it below).", 'event-tickets-with-ticket-scanner'),
 				'type'=>"dropdown",
 				'def'=>"-",
 				'additional'=>$additional,
@@ -312,6 +312,7 @@ class sasoEventtickets_Options {
 				'_doc_video'=>'https://youtu.be/VsgAYhgf_iA'
 				];
 		$options[] = ['key'=>'wcTicketOnlyLoggedInScannerAllowed', 'label'=>__('Allow logged in user as adminstrator to open the ticket scanner', 'event-tickets-with-ticket-scanner'), 'desc'=>__('If active, only logged-in user can scan a ticket. It is also testing if the user is an administrator.', 'event-tickets-with-ticket-scanner'), 'type'=>'checkbox', '_doc'=>['video'=>'https://youtu.be/rnv4HULJNHM']];
+		$options[] = ['key'=>'wcTicketScannerAccessKey', 'label'=>__('Scanner access key', 'event-tickets-with-ticket-scanner'), 'desc'=>__('Required when the ticket scanner is open for staff without a WordPress login or role. The scanner page asks for this key before tickets can be retrieved or redeemed. Share it only with your scanning staff. Leave empty together with a role or login-only mode if you do not need it.', 'event-tickets-with-ticket-scanner'), 'type'=>'text', 'def'=>'', 'isPublic'=>false];
 		$options[] = ['key'=>'wcTicketAllowRedeemOnlyPaid', 'label'=>__('Allow to redeem ticket only if it is paid', 'event-tickets-with-ticket-scanner'), 'desc'=>__('If active, only paid and not refunded or cancelled tickets can be redeemed by the ticket scanner. Normal users can anyway not redeem unpaid tickets by themself.', 'event-tickets-with-ticket-scanner'), 'type'=>'checkbox', 'def'=>false, '_doc_video'=>'https://youtu.be/nS2J7CYb6eM'];
 		$options[] = ['key'=>'wcTicketScanneCountRetrieveAsConfirmed', 'label'=>__('Count each ticket scan with the ticket scanner as a confirmed status check', 'event-tickets-with-ticket-scanner'), 'desc'=>__('If active, each ticket scan will be counted treated as a confirmed validation check and increase the confirmed status check counter. Only if the ticket is active.', 'event-tickets-with-ticket-scanner'), 'type'=>'checkbox', '_doc_video'=>'https://youtu.be/BUuV9FDR7ww'];
 		$options[] = ['key'=>'wcTicketScannerDisplayConfirmedCount', 'label'=>__('Display confirmed status checks on the ticket scanner view', 'event-tickets-with-ticket-scanner'), 'desc'=>__('If active, the confirmed validation checks are displayed whith the retrieved ticket on the ticket scanner.', 'event-tickets-with-ticket-scanner'), 'type'=>'checkbox'];

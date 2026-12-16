@@ -3,7 +3,7 @@ Contributors: sasonikolov
 Tags: event tickets, ticket scanner, box office, pos, seating plan
 Requires at least: 6.0
 Requires PHP: 8.1
-Stable tag: 3.5.2
+Stable tag: 3.5.3
 Tested up to: 7.2
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -273,7 +273,11 @@ Old premium version will no longer work with this version. You need to downgrade
 
 == Changelog ==
 
-= 3.5.2 — 2026-12-12 =
+= 3.5.3 - 2026-12-16 =
+* Security: the ticket scanner REST routes (retrieve, redeem, badge download, seating plan, offline pack) require a scanner access key when the scanner is open for staff without a login or role - previously an unauthenticated request that knew a ticket code could redeem the ticket remotely. Set the key under Settings → Scanner and share it with your scanning staff; the scanner page asks for it once. Scanners with an auth token, a required role or the login-only mode are unaffected
+* Security: all ticket scanner REST routes are rate limited (240 requests per minute per IP) to stop automated ticket-code guessing
+
+= 3.5.2 — 2026-12-14 =
 * New: the attendee name of a ticket is available as its own template variable (TICKET.name_per_ticket) - the customer variables always point to the buyer, which is wrong for group bookings
 * New: option to ignore foreign QR codes at the ticket scanner (off by default) - a QR code that cannot be a ticket code (a vCard contact code, a foreign URL) is then ignored silently instead of showing an error; ticket codes and ticket URLs are always processed
 * New: the calendar file (ICS) can be extended with additional event entries through the filter saso_eventtickets_ics_events - an extension can add the attendee's own agenda plan to the calendar file

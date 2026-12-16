@@ -77,6 +77,54 @@ final class sasoEventtickets_Ticket {
 		return $this->onlyLoggedInScannerAllowed;
 	}
 
+	/**
+	 * Scanner access key check for the "open" scanner mode (no login, no role,
+	 * no auth token). Returns true when the request carries the configured
+	 * key. Returns a 401 WP_Error (code rest_scanner_access_key) when no key
+	 * is configured or the given key does not match, so the scanner frontend
+	 * can prompt for the key instead of failing silently.
+	 *
+	 * Fixes unauthenticated redeem_ticket (CWE-306, #015888): the open mode
+	 * no longer grants access by default — the site owner must configure a
+	 * key and hand it to the scanning staff.
+	 */
+	private function checkScannerAccessKey(WP_REST_Request $web_request) {
+		$configured = (string) $this->MAIN->getOptions()->getOptionValue('wcTicketScannerAccessKey');
+		$given = (string) $web_request->get_param('access_key');
+		if ($configured === '' || $given === '' || !hash_equals($configured, $given)) {
+			return new WP_Error('rest_scanner_access_key',
+				__('Scanner access key required. The event organizer sets it under Event Tickets → Settings → Scanner (Scanner access key) and shares it with the scanning staff.', 'event-tickets-with-ticket-scanner'),
+				['status' => 401]
+			);
+		}
+		return true;
+	}
+
+	/**
+	 * Rate limit for all scanner REST routes: 240 requests per minute per
+	 * source IP (Cloudflare client IP when present). Protects against
+	 * unauthenticated ticket-code guessing on routes that accept a code
+	 * parameter. Returns true or a 429 WP_Error.
+	 */
+	private function checkScannerRateLimit() {
+		$ip = 'unknown';
+		if (!empty($_SERVER['HTTP_CF_CONNECTING_IP'])) {
+			$ip = $_SERVER['HTTP_CF_CONNECTING_IP'];
+		} elseif (!empty($_SERVER['REMOTE_ADDR'])) {
+			$ip = $_SERVER['REMOTE_ADDR'];
+		}
+		$bucket = 'sasoet_scan_rl_' . md5((string) $ip);
+		$count = (int) get_transient($bucket);
+		if ($count >= 240) {
+			return new WP_Error('rest_scanner_rate_limited',
+				__('Too many scanner requests. Please wait a minute and try again.', 'event-tickets-with-ticket-scanner'),
+				['status' => 429]
+			);
+		}
+		set_transient($bucket, $count + 1, MINUTE_IN_SECONDS);
+		return true;
+	}
+
 	public function getWPMLProductId($product_id) {
 		$pid = $product_id;
 		if ($product_id) {
@@ -417,6 +465,15 @@ final class sasoEventtickets_Ticket {
 	function rest_permission_callback(WP_REST_Request $web_request) {
 		$ret = false;
 
+		// Rate limit: brute-force protection for all scanner routes (fixes
+		// "no rate limit" on unauthenticated code guessing, #015888). 240
+		// requests/minute per source IP; large events stay well below this
+		// even with several scanners behind one connection.
+		$rate_limit_check = $this->checkScannerRateLimit();
+		if (is_wp_error($rate_limit_check)) {
+			return $rate_limit_check;
+		}
+
 		// Path 1: Authtoken authentication (for scanner team without WP accounts)
 		if ($web_request->has_param($this->MAIN->getAuthtokenHandler()::$authtoken_param)) {
 			$authHandler = $this->MAIN->getAuthtokenHandler();
@@ -430,10 +487,17 @@ final class sasoEventtickets_Ticket {
 				}
 			}
 		} else {
-			// Path 2: Check if scanner is open to everyone (no login required)
+			// Path 2: Scanner open to everyone — logged-in visitors keep open
+			// access (unchanged); anonymous requests require the site's scanner
+			// access key. Without a configured key the anonymous access stays
+			// closed (fixes unauthenticated redeem_ticket, CWE-306, #015888).
 			$allowed_role = $this->MAIN->getOptions()->getOptionValue('wcTicketScannerAllowedRoles');
 			if ($allowed_role == "-" && !$this->isOnlyLoggedInScannerAllowed()) {
-				$ret = true;
+				if (is_user_logged_in()) {
+					$ret = true;
+				} else {
+					$ret = $this->checkScannerAccessKey($web_request);
+				}
 			} else {
 				// Path 3: WordPress user authentication (must be logged in)
 				if (!is_user_logged_in()) return false;
