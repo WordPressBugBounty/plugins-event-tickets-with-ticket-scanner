@@ -10212,3 +10212,35 @@ msgstr ""
 #: wc_frontend.js:176
 msgid "This code is not valid for this product."
 msgstr ""
+
+#: sasoEventtickets_Options.php:362
+msgid "Green — calm confirmation until the next scan (default)"
+msgstr ""
+
+#: sasoEventtickets_Options.php:363
+msgid "Red — show the echo like a normal \"already redeemed\" ticket"
+msgstr ""
+
+#: sasoEventtickets_Options.php:364
+msgid "Orange — show the echo as an orange warning"
+msgstr ""
+
+#: sasoEventtickets_Options.php:365
+msgid "Off — no calm echo, a re-scan shows the normal \"already redeemed\" message"
+msgstr ""
+
+#: sasoEventtickets_Options.php:367
+msgid "Scanner: behavior when this scanner re-scans a ticket it redeemed itself (calm echo)"
+msgstr ""
+
+#: sasoEventtickets_Options.php:367
+msgid "After a scan & redeem, the scanner shows a calm confirmation instead of the red \"already redeemed\" error when the same ticket is scanned again on the same device. Choose how that confirmation looks: Green (default, current behavior — shown until the next scan), Red or Orange to display it as a visible warning, or Off — then the re-scan is handled like any other ticket and shows the normal red \"already redeemed\" message. This is a global setting for the site owner, not a personal scanner setting."
+msgstr ""
+
+#: sasoEventtickets_Options.php:368
+msgid "Scanner: show the calm echo only for this many seconds"
+msgstr ""
+
+#: sasoEventtickets_Options.php:368
+msgid "Time window for the calm echo (see the option above). Enter 0 to keep the current behavior: the echo stays until the next scan. Enter a number of seconds (for example 5) to make the echo disappear automatically after this time and to treat a later re-scan of the same ticket like any foreign \"already redeemed\" ticket (red). Default is 0."
+msgstr ""

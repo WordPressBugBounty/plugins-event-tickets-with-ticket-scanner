@@ -3,7 +3,7 @@ Contributors: sasonikolov
 Tags: event tickets, ticket scanner, box office, pos, seating plan
 Requires at least: 6.0
 Requires PHP: 8.1
-Stable tag: 3.5.3
+Stable tag: 3.5.4
 Tested up to: 7.2
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -273,7 +273,13 @@ Old premium version will no longer work with this version. You need to downgrade
 
 == Changelog ==
 
-= 3.5.3 - 2026-12-16 =
+= 3.5.4 — 2026-12-20 =
+* New: the behaviour of the scanner when it re-scans a ticket it redeemed itself is now configurable. Choose the calm confirmation in green (the previous behaviour), red or orange as a visible warning, or switch it off entirely — then the re-scan is handled like any other already redeemed ticket. You can also set a time window in seconds, so the confirmation disappears on its own and a later re-scan shows the normal red message again. The setting is made once for the whole site in the scanner settings.
+* Fix: the calm confirmation no longer stays on the screen until the page is reloaded. It disappears when the next scan happens, and with a time window it also expires on its own.
+* Fix: the wording of the scanner confirmation is now part of the plugin translations, so it can be translated in the admin area as well.
+* Fix: the wallet ticket endpoint no longer counts every REST request of the whole site against its rate limit. Only real wallet requests count now, so a busy admin page or a scanner can no longer be locked out of the REST API (HTTP 429) by unrelated requests.
+
+= 3.5.3 — 2026-12-16 =
 * Security: the ticket scanner REST routes (retrieve, redeem, badge download, seating plan, offline pack) require a scanner access key when the scanner is open for staff without a login or role - previously an unauthenticated request that knew a ticket code could redeem the ticket remotely. Set the key under Settings → Scanner and share it with your scanning staff; the scanner page asks for it once. Scanners with an auth token, a required role or the login-only mode are unaffected
 * Security: all ticket scanner REST routes are rate limited (240 requests per minute per IP) to stop automated ticket-code guessing
 

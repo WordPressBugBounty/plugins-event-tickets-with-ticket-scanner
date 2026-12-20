@@ -73,7 +73,18 @@ jQuery(document).ready(()=>{
         ticketScannerDontShowOptionControls:toBool(myAjax.ticketScannerDontShowOptionControls),
         ticketScannerDontShowBtnPDF:toBool(myAjax.ticketScannerDontShowBtnPDF),
         ticketScannerDontShowBtnBadge:toBool(myAjax.ticketScannerDontShowBtnBadge),
-        ticketScannerIgnoreForeignQrCodes:(typeof myAjax !== "undefined" && typeof myAjax.ticketScannerIgnoreForeignQrCodes !== "undefined") ? toBool(myAjax.ticketScannerIgnoreForeignQrCodes) : false
+        ticketScannerIgnoreForeignQrCodes:(typeof myAjax !== "undefined" && typeof myAjax.ticketScannerIgnoreForeignQrCodes !== "undefined") ? toBool(myAjax.ticketScannerIgnoreForeignQrCodes) : false,
+        // Calm echo for the self-redeem re-scan (owner options, La Fonte
+        // Vienna): 'green' keeps the historical green confirmation,
+        // 'red'/'orange' recolor it as a warning, 'off' removes it entirely
+        // (the re-scan then gets the normal red "already redeemed" answer).
+        // Unknown values fall back to 'green' = today's behavior.
+        scannerCalmEcho:(typeof myAjax !== "undefined" && typeof myAjax.scannerCalmEcho !== "undefined" && myAjax.scannerCalmEcho !== "") ? String(myAjax.scannerCalmEcho) : 'green',
+        // 0 = echo stays until the next scan (today's behavior). N > 0 = the
+        // echo only lives for this many seconds after the redeem: the overlay
+        // dismisses itself and a re-scan AFTER the window takes the normal
+        // (red "already redeemed") path.
+        scannerCalmEchoSeconds:(typeof myAjax !== "undefined" && typeof myAjax.scannerCalmEchoSeconds !== "undefined") ? Math.max(0, parseInt(myAjax.scannerCalmEchoSeconds, 10) || 0) : 0
     };
 
     /**
@@ -248,6 +259,15 @@ jQuery(document).ready(()=>{
         system.last_scanned_ticket = {code: decodedText, timestamp: time()};
         updateLastScanTime();
 
+        // A pending calm-echo dismissal (scannerCalmEchoSeconds) belongs to
+        // the PREVIOUS scan result — cancel it here so it can never clobber
+        // this or the next scan's output (La Fonte Vienna: the echo must not
+        // block or overwrite following scans).
+        if (system._calmEchoTimer) {
+            window.clearTimeout(system._calmEchoTimer);
+            system._calmEchoTimer = null;
+        }
+
         // Make the successful READ unmistakable (Saso 2026-09-11): green frame
         // like the Swiss card terminals + explicit "waiting for server" text.
         // The operator sees: scan registered, now the server answer is pending.
@@ -288,9 +308,44 @@ jQuery(document).ready(()=>{
                 return;
             }
             let _ret = (_d && _d.data && _d.data._ret) ? _d.data._ret : null;
+            // Calm-echo configuration (owner options scannerCalmEcho /
+            // scannerCalmEchoSeconds, customer case La Fonte Vienna): green =
+            // today's behavior; red/orange = echo in a warning color; off =
+            // no echo at all; seconds > 0 = echo only within a short window
+            // after the redeem. Off or an expired window falls through to
+            // the NORMAL flow — the server answers "already redeemed" (red)
+            // exactly like for any other re-scan, so a QR code that was
+            // passed on to a second person is never waved through on a
+            // green screen. The state itself was never wrong (no double
+            // counting) — only the signal and its lifetime were.
+            var _echoMode = ticket_scanner_operating_option.scannerCalmEcho || 'green';
+            var _echoSecs = parseInt(ticket_scanner_operating_option.scannerCalmEchoSeconds, 10);
+            if (isNaN(_echoSecs) || _echoSecs < 0) _echoSecs = 0;
+            var _echoLive = true;
+            if (_echoMode == "off") {
+                _echoLive = false;
+            } else if (_echoSecs > 0) {
+                var _echoTs = (_d && typeof _d.ts === 'number') ? _d.ts : 0;
+                if (_echoTs && Date.now() - _echoTs > _echoSecs * 1000) _echoLive = false;
+            }
+            if (!_echoLive) {
+                // Echo off or window over: drop the session entry so this
+                // re-scan (and every later one) takes the normal path.
+                delete self_redeemed_this_session[decodedText];
+            } else {
+            var _echoColor = 'green';
+            if (_echoMode == 'red') _echoColor = 'red';
+            else if (_echoMode == 'orange') _echoColor = 'orange';
+            // green keeps the historic inline accent; red uses the shared
+            // error accent class (no inline color:red styles — B1 rule) and
+            // orange the warning accent class, so the colors also stay
+            // readable on top of the full-screen feedback layer.
+            var _echoHead = '<h3 style="color:green !important;">';
+            if (_echoMode == 'red') _echoHead = '<h3 class="saso-scan-msg-error">';
+            else if (_echoMode == 'orange') _echoHead = '<h3 class="saso-scan-msg-warning">';
             clearAreas();
             $("#reader_output").html('');
-            let _echo = $('<div style="text-align:center;"><h3 style="color:green !important;">'+__('Redeemed', 'event-tickets-with-ticket-scanner')+'</h3><p>'+__('This ticket was already redeemed by this scanner a moment ago', 'event-tickets-with-ticket-scanner')+(_d && _d.date ? ' ('+_d.date+')' : '')+'.</p></div>');
+            let _echo = $('<div style="text-align:center;">'+_echoHead+__('Redeemed', 'event-tickets-with-ticket-scanner')+'</h3><p>'+__('This ticket was already redeemed by this scanner a moment ago', 'event-tickets-with-ticket-scanner')+(_d && _d.date ? ' ('+_d.date+')' : '')+'.</p></div>');
             updateTicketScannerInfoArea(_echo);
             // Multi-redeem tickets (e.g. 10 redeems): allow deliberate further
             // redeems of the SAME code without waiting for the dedup window —
@@ -300,10 +355,28 @@ jQuery(document).ready(()=>{
                 buildRedeemButton(_d.data, true).appendTo(_btns);
             }
             vibrateOnResult(true);
-            showScanFeedback('success');
+            showScanFeedback(_echoColor == 'red' ? 'error' : (_echoColor == 'orange' ? 'warning' : 'success'));
+            // Time window (scannerCalmEchoSeconds > 0): the echo disappears
+            // after this time and the scanner returns to its normal state —
+            // the next scan must be possible again (La Fonte Vienna). The
+            // dismissal never clobbers a newer scan: startScanProcessing()
+            // cancels the pending timer and the callback skips while a scan
+            // is in flight or a newer scan took over the info area.
+            if (_echoSecs > 0) {
+                var _echoScanTs = system.last_scanned_ticket ? system.last_scanned_ticket.timestamp : 0;
+                if (system._calmEchoTimer) window.clearTimeout(system._calmEchoTimer);
+                system._calmEchoTimer = window.setTimeout(()=>{
+                    system._calmEchoTimer = null;
+                    if (loadingticket) return;
+                    if (system.last_scanned_ticket && system.last_scanned_ticket.timestamp !== _echoScanTs) return;
+                    updateTicketScannerInfoArea('');
+                    hideScanFeedback();
+                }, _echoSecs * 1000);
+            }
             showScanNextTicketButton();
             finishScanLifecycle();
             return;
+            }
         }
 
         if (qrScanner != null) {
@@ -723,7 +796,7 @@ qrScanner.toggleFlash(); // toggle the flash if supported; async.
      */
     function showScanFeedback(state) {
         hideScanFeedback();
-        if (state !== 'success' && state !== 'error') return;
+        if (state !== 'success' && state !== 'error' && state !== 'warning') return;
         if (!ticket_scanner_operating_option.ticketScannerFullscreenColorFeedback) return;
         var $card = $('#reader').parent();
         if (!$card || $card.length === 0) return;
@@ -1765,9 +1838,9 @@ qrScanner.toggleFlash(); // toggle the flash if supported; async.
                     }
                 } catch (e) { _echoData = data; }
             }
-            self_redeemed_this_session[code] = {date: _rd, data: _echoData};
+            self_redeemed_this_session[code] = {date: _rd, data: _echoData, ts: Date.now()};
             if (system.last_scanned_ticket.code && system.last_scanned_ticket.code !== code) {
-                self_redeemed_this_session[system.last_scanned_ticket.code] = {date: _rd, data: _echoData};
+                self_redeemed_this_session[system.last_scanned_ticket.code] = {date: _rd, data: _echoData, ts: Date.now()};
             }
         }
         vibrateOnResult(data.redeem_successfully);
@@ -2837,6 +2910,12 @@ qrScanner.toggleFlash(); // toggle the flash if supported; async.
         content += '.saso-scan-feedback {position:fixed;top:0;left:0;width:100vw;height:100vh;height:100dvh;z-index:9998;pointer-events:none;}';
         content += '.saso-scan-feedback--success {background:#16a34a;}';
         content += '.saso-scan-feedback--error {background:#dc2626;}';
+        // Orange warning layer for the calm-echo "red/orange" owner option
+        // (scannerCalmEcho): the echo can be painted as a warning instead of
+        // a calm green confirmation.
+        content += '.saso-scan-feedback--warning {background:#f59e0b;}';
+        content += '.saso-scan-msg-warning {color:#b45309 !important;}';
+        content += '.saso-scan-feedback-front .saso-scan-msg-warning {color:#78350f !important;}';
         // B1 contrast polish (card I follow-up): the modern scanner card is
         // transparent (body.saso-scanner-standalone .saso-ticket), so while the
         // color layer is active the card carries its own translucent white

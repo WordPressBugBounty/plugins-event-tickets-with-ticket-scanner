@@ -27,20 +27,19 @@ class sasoEventtickets_Wallet_REST {
 	 * Register REST routes for the wallet API.
 	 */
 	public function register_routes(): void {
-		// Security (Wordfence review 2026-10): the wallet resolve endpoint is
-		// public by design, but must not be brute-forceable. Cheap transients
-		// rate-limit the lookups per IP before any DB resolution happens.
-		$ip = $this->MAIN->getCore()->getRealIpAddr();
-		if ($ip !== '') {
-			$tk = 'saso_et_wallet_rl_' . md5($ip);
-			$n = intval(get_transient($tk));
-			if ($n >= 60) {
-				status_header(429);
-				wp_send_json_error(['code' => 'rate_limited', 'message' => 'Too many requests'], 429);
-			}
-			set_transient($tk, $n + 1, 5 * MINUTE_IN_SECONDS);
-		}
-		register_rest_route('saso-eventtickets/v1', '/wallet/ticket/(?P<public_id>[a-zA-Z0-9_\-]+)', [
+	    // Security (Wordfence review 2026-10): the wallet resolve endpoint is
+	    // public by design, but must not be brute-forceable. Cheap transients
+	    // rate-limit the lookups per IP before any DB resolution happens.
+	    //
+	    // The limit itself lives in rest_get_wallet_ticket() — deliberately:
+	    // register_routes() runs for EVERY REST request of the whole site
+	    // (rest_api_init bootstraps every router), so a limit counted here
+	    // also caught unrelated REST traffic (admin heartbeat, WooCommerce,
+	    // the ticket scanner boot). After 60 requests within 5 minutes the
+	    // whole REST API answered 429 with a raw JSON body — at a busy
+	    // entrance the scanner page then stopped working (found 20.12.2026
+	    // while testing the calm echo, ticket #015918).
+	    register_rest_route('saso-eventtickets/v1', '/wallet/ticket/(?P<public_id>[a-zA-Z0-9_\-]+)', [
 			'methods'             => \WP_REST_Server::READABLE,
 			'callback'            => [$this, 'rest_get_wallet_ticket'],
 			'permission_callback' => '__return_true',
