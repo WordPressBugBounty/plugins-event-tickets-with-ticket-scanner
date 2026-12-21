@@ -176,6 +176,10 @@
 	border-color: var(--saso-primary);
 }
 
+/* The mobile preview height lives in ticket_scanner.js (applyMobilePreviewHeight)
+   — it sets the height on the video element itself, so it works in the legacy
+   layout too (this stylesheet is only enqueued in the modern layout). */
+
 .saso-scanner__result { margin-top: var(--saso-space-lg); }
 
 .saso-scanner__ticket-card {

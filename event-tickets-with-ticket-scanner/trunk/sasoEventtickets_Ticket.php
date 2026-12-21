@@ -521,6 +521,29 @@ final class sasoEventtickets_Ticket {
 		$ret = apply_filters( $this->MAIN->_add_filter_prefix.'ticket_rest_permission_callback', $ret, $web_request );
 		return $ret;
 	}
+	function rest_permission_callback_offline_config(WP_REST_Request $web_request) {
+		$rate_limit_check = $this->checkScannerRateLimit();
+		if (is_wp_error($rate_limit_check)) {
+			return $rate_limit_check;
+		}
+
+		$authHandler = $this->MAIN->getAuthtokenHandler();
+		if ($web_request->has_param($authHandler::$authtoken_param)) {
+			$code = (string) $web_request->get_param($authHandler::$authtoken_param);
+			try {
+				$tokenObj = $authHandler->getAuthtokenByCode($code);
+			} catch (Exception $e) {
+				$tokenObj = null; // unknown token → neutral answer
+			}
+			if ($tokenObj) {
+				$this->authtoken = $code;
+				if (!empty($tokenObj['id'])) $this->authtoken_id = (int) $tokenObj['id'];
+			}
+		}
+
+		$ret = apply_filters( $this->MAIN->_add_filter_prefix.'ticket_rest_permission_callback', true, $web_request );
+		return $ret;
+	}
 	function rest_ping(?WP_REST_Request $web_request = null) {
 		return ['time'=>time(), 'img_pfad'=>plugins_url( "img/",__FILE__ ), '_ret'=>['_server'=>$this->getTimes()] ];
 	}
@@ -541,7 +564,11 @@ final class sasoEventtickets_Ticket {
 			$code = $this->authtoken;
 		}
 		if (empty($code)) return null;
-		$tokenObj = $authHandler->getAuthtokenByCode($code);
+		try {
+			$tokenObj = $authHandler->getAuthtokenByCode($code);
+		} catch (Exception $e) {
+			return null;
+		}
 		if (!$tokenObj) return null;
 		// keep the redeem path's token context in sync (list bindings etc.)
 		$this->authtoken = $code;

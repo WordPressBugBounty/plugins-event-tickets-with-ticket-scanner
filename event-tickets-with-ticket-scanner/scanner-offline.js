@@ -43,6 +43,14 @@ window.SasoScannerOffline = (function () {
         var q = [];
         for (var k in (params || {})) { if (params.hasOwnProperty(k)) q.push(encodeURIComponent(k) + '=' + encodeURIComponent(params[k])); }
         if (token()) q.push('auth=' + encodeURIComponent(token()));
+        var accessKey = '';
+        try { accessKey = window.localStorage.getItem('sasoet_scanner_access_key') || ''; }
+        catch (e) { accessKey = ''; }
+        if (accessKey) q.push('access_key=' + encodeURIComponent(accessKey));
+        if (window.console && console.info) {
+            console.info('[ET-Scanner] offline ' + endpoint +
+                ' | access_key gesendet: ' + (accessKey ? 'ja' : 'NEIN (kein Key im localStorage)'));
+        }
         return url + (q.length ? '?' + q.join('&') : '');
     }
 
@@ -291,13 +299,26 @@ window.SasoScannerOffline = (function () {
 
     // ── boot ──────────────────────────────────────────────────
 
-    function init() {
-        state.pack = lsGet(LS_PACK, null);
-        fetch(restUrl('offline_config'), { credentials: 'same-origin' })
-            .then(function (r) { return r.json(); })
-            .then(function (json) {
+    var configRetryAt = 0;   // no retry before this timestamp
+    var CONFIG_RETRY_DELAY_MS = 30000;
+
+    function loadConfig(force) {
+        var now = Date.now();
+        if (!force && now < configRetryAt) return Promise.resolve(null);
+        return fetch(restUrl('offline_config'), { credentials: 'same-origin' })
+            .then(function (r) { return r.json().then(function (j) { return { status: r.status, json: j }; }); })
+            .then(function (res) {
+                var json = res.json || {};
+                if (res.status === 401 || res.status === 403) {
+                    configRetryAt = Date.now() + CONFIG_RETRY_DELAY_MS;
+                    if (window.console && console.info) {
+                        console.info('[ET-Scanner] offline_config: ' + res.status +
+                            ' — kein Zugangsschluessel. Der Offline-Modus startet, sobald der Schluessel eingegeben wurde.');
+                    }
+                    return null;
+                }
                 var cfg = json && json.success ? json.data : null;
-                if (!cfg || !cfg.offline || cfg.mode === 'off') return; // off = behave exactly as before
+                if (!cfg || !cfg.offline || cfg.mode === 'off') return null; // off = behave exactly as before
                 state.config = cfg;
                 state.mode = cfg.mode || 'off';
                 lsSet('saso_et_offline_was_active', true);
@@ -309,8 +330,9 @@ window.SasoScannerOffline = (function () {
                 } else if (state.mode === 'ask') {
                     askOrResume();
                 }
+                return cfg;
             })
-            .catch(function () { /* offline start with cached pack */
+            .catch(function () {
                 if (state.pack && lsGet('saso_et_offline_was_active', false)) {
                     state.ready = true;
                     state.mode = 'token';
@@ -318,7 +340,29 @@ window.SasoScannerOffline = (function () {
                     renderBar();
                     startEngines();
                 }
+                return null;
             });
+    }
+
+    function init() {
+        state.pack = lsGet(LS_PACK, null);
+        loadConfig(false);
+        try {
+            window.addEventListener('storage', function (e) {
+                if (e.key === 'sasoet_scanner_access_key' && e.newValue) {
+                    loadConfig(true);
+                }
+            });
+        } catch (e) { /* storage events unavailable — the 30s retry covers it */ }
+        var keyPoll = setInterval(function () {
+            var k = '';
+            try { k = window.localStorage.getItem('sasoet_scanner_access_key') || ''; } catch (e) {}
+            if (k && k !== state.lastSeenKey) {
+                state.lastSeenKey = k;
+                loadConfig(true);
+            }
+        }, 5000);
+        try { window.addEventListener('beforeunload', function () { clearInterval(keyPoll); }); } catch (e) {}
     }
 
     // ask-mode: on scanner start (fresh session), offer preloading — from

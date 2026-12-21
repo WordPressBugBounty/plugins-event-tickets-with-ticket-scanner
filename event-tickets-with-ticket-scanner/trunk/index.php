@@ -3,7 +3,7 @@
  * Plugin Name: Event Tickets with Ticket Scanner
  * Plugin URI: https://vollstart.com/event-tickets-with-ticket-scanner/docs/
  * Description: You can create and generate tickets and codes. You can redeem the tickets at entrance using the built-in ticket scanner. You customer can download a PDF with the ticket information. The Premium allows you also to activate user registration and more. This allows your user to register them self to a ticket.
- * Version: 3.5.4
+ * Version: 3.5.5
  * Author: Vollstart
  * Author URI: https://vollstart.com
  * Requires at least: 6.0
@@ -26,7 +26,7 @@ if (!defined('ABSPATH')) exit;
 include_once(plugin_dir_path(__FILE__)."init_file.php");
 
 if (!defined('SASO_EVENTTICKETS_PLUGIN_VERSION'))
-	define('SASO_EVENTTICKETS_PLUGIN_VERSION', '3.5.4');
+	define('SASO_EVENTTICKETS_PLUGIN_VERSION', '3.5.5');
 if (!defined('SASO_EVENTTICKETS_PLUGIN_DIR_PATH'))
 	define('SASO_EVENTTICKETS_PLUGIN_DIR_PATH', plugin_dir_path(__FILE__));
 
@@ -1677,12 +1677,18 @@ class sasoEventtickets {
 		wp_enqueue_script('html5-qrcode');
 
 		// https://github.com/nimiq/qr-scanner - NEW scanner lib
-		$js_url = plugin_dir_url(__FILE__)."3rd/qr-scanner-1.4.2/qr-scanner.umd.min.js?_v=".$this->getPluginVersion();
+		// filemtime cache buster: the plugin version stays the same during
+		// development (version-offen convention), so ?_v= alone would leave
+		// the OLD file in the browser cache after a patch — the scanner would
+		// keep running the previous code (Saso 21.12.2026, #015918: a fixed
+		// scanner-offline.js and a patched qr-scanner never reached the phone).
+		$js_url = plugin_dir_url(__FILE__)."3rd/qr-scanner-1.4.2/qr-scanner.umd.min.js?_v=".$this->getPluginVersion()."&_f=".filemtime(__DIR__.'/3rd/qr-scanner-1.4.2/qr-scanner.umd.min.js');
 		wp_register_script('qr-scanner', $js_url, array('jquery', 'jquery-ui-dialog'));
 		wp_enqueue_script('qr-scanner');
 
 		$js_url = "ticket_scanner.js?_v=".$this->getPluginVersion();
 		if (defined('WP_DEBUG')) $js_url .= '&t='.time();
+		$js_url .= "&_f=".filemtime(__DIR__.'/ticket_scanner.js');
 		$js_url = plugins_url( $js_url,__FILE__ );
 		wp_register_script('ajax_script_ticket_scanner', $js_url, array('jquery', 'jquery-ui-dialog', 'wp-i18n'));
 		wp_enqueue_script('ajax_script_ticket_scanner');
@@ -1690,7 +1696,7 @@ class sasoEventtickets {
 
 		// Offline scanning (token-controlled) — loaded after the scanner,
 		// hooks into redeemTicket when no connection is available.
-		$js_url = plugins_url( "scanner-offline.js?_v=".$this->getPluginVersion(), __FILE__);
+		$js_url = plugins_url( "scanner-offline.js?_v=".$this->getPluginVersion()."&_f=".filemtime(__DIR__.'/scanner-offline.js'), __FILE__);
 		wp_register_script('saso_et_scanner_offline', $js_url, array('ajax_script_ticket_scanner'));
 		wp_enqueue_script('saso_et_scanner_offline');
 		// translated UI strings shipped server-side (no client JED split)
@@ -1753,6 +1759,12 @@ class sasoEventtickets {
 			'ticketScannerThemeColor' => $this->getOptions()->getOptionValue('ticketScannerThemeColor', '#2e74b5'),
 			'ticketScannerVibrate' => $this->getOptions()->isOptionCheckboxActive('ticketScannerVibrate'),
 			'ticketScannerFullscreenColorFeedback' => $this->getOptions()->isOptionCheckboxActive('ticketScannerFullscreenColorFeedback'),
+			// Stop the camera when the scanner shows the ticket info instead of
+			// the camera preview (battery + no camera light in the face).
+			// Applies when "Start cam to scan next ticket immediately" is OFF —
+			// with that preset the preview comes back right away anyway.
+			// Default off = the camera keeps running, as before.
+			'ticketScannerStopCameraWhenPreviewHidden' => $this->getOptions()->isOptionCheckboxActive('ticketScannerStopCameraWhenPreviewHidden'),
 			'ticketScannerRescanWaitSeconds' => max(0, intval($this->getOptions()->getOptionValue('ticketScannerRescanWaitSeconds', 7))),
 			'ticketScannerRedeemButtonAtTop' => $this->getOptions()->isOptionCheckboxActive('ticketScannerRedeemButtonAtTop'),
 			'ticketScannerIgnoreForeignQrCodes' => (bool) $this->getOptions()->isOptionCheckboxActive('ticketScannerIgnoreForeignQrCodes'),
@@ -1760,6 +1772,14 @@ class sasoEventtickets {
 			// window. Defaults (green / 0) keep the previous behavior.
 			'scannerCalmEcho' => $this->getOptions()->getOptionValue('scannerCalmEcho', 'green'),
 			'scannerCalmEchoSeconds' => max(0, intval($this->getOptions()->getOptionValue('scannerCalmEchoSeconds', 0))),
+			// Scan verdict colours (owner options): whitelist on the stored
+			// value so no arbitrary string can reach a style attribute in
+			// the scanner JS. Defaults (green / red / white / white) keep
+			// today's behavior; the JS side enforces the same lists.
+			'scannerRedeemedColor' => in_array($scanVerdictColor = $this->getOptions()->getOptionValue('scannerRedeemedColor', 'green'), ['green','red','orange','white'], true) ? $scanVerdictColor : 'green',
+			'scannerNotRedeemedColor' => in_array($scanVerdictColor = $this->getOptions()->getOptionValue('scannerNotRedeemedColor', 'red'), ['green','red','orange','white'], true) ? $scanVerdictColor : 'red',
+			'scannerScannedColor' => in_array($scanVerdictColor = $this->getOptions()->getOptionValue('scannerScannedColor', 'white'), ['green','red','orange','white'], true) ? $scanVerdictColor : 'white',
+			'scannerFeedbackTextColor' => in_array($scanVerdictColor = $this->getOptions()->getOptionValue('scannerFeedbackTextColor', 'white'), ['white','black','auto'], true) ? $scanVerdictColor : 'white',
 			'_cvvMaskInput' => (bool) $this->getOptions()->isOptionCheckboxActive('wcTicketScannerCVVMaskInput'),
 			'_cvvOneStage'  => (bool) $this->getOptions()->isOptionCheckboxActive('wcTicketScannerCVVOneStageFlow'),
 		];

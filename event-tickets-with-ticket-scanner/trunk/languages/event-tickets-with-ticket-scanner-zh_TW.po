@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: Serial Codes Generator and Validator 2.9.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/event-tickets-"
 "with-ticket-scanner\n"
-"POT-Creation-Date: 2026-12-16T16:44:25+00:00\n"
+"POT-Creation-Date: 2026-12-21T09:28:28+00:00\n"
 "PO-Revision-Date: 2026-03-24 18:00+0100\n"
 "Last-Translator: \n"
 "Language-Team: Chinese (Traditional)\n"
@@ -14,6 +14,14 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #. Plugin Name of the plugin
+#: sasoEventtickets_Options.php:293
+msgid "If a role is chosen, then the users with this role can create, rename and delete ticket lists in the event ticket admin area, without the administrator rights. A ticket list is a name and its own message texts - it contains no buyer data, no ticket code and no scanner token. Off by default: only the administrator can manage ticket lists."
+msgstr "若選擇了某個角色，則具有該角色的使用者便可以在活動票券管理後台中建立、重新命名與刪除票券清單，而無須具備管理員權限。票券清單僅包含名稱及其自訂的訊息文字 - 其中不含任何買方資料、票券代碼或掃描器權杖。預設為關閉：只有管理員能夠管理票券清單。"
+
+#: sasoEventtickets_Options.php:293
+msgid "Allow the specific role to manage ticket lists"
+msgstr "允許特定角色管理票券清單"
+
 #: index.php
 msgid "Event Tickets with Ticket Scanner"
 msgstr "Event Tickets with Ticket Scanner"
@@ -82,7 +90,7 @@ msgstr "載入中…"
 #: includes/congress/class-template-variables.php:16
 #: includes/congress/class-template-variables.php:17
 #: includes/congress/class-template-variables.php:18
-#: sasoEventtickets_AdminSettings.php:5774 sasoEventtickets_Options.php:733
+#: sasoEventtickets_AdminSettings.php:5774 sasoEventtickets_Options.php:766
 #: backend.js:4226 wc_backend.js:387 wc_backend.js:584
 msgid "Ticket"
 msgstr "票券"
@@ -104,7 +112,7 @@ msgid "Start time"
 msgstr "開始時間"
 
 #: includes/congress/class-template-variables.php:16
-#: sasoEventtickets_Options.php:735
+#: sasoEventtickets_Options.php:768
 msgid "Location"
 msgstr "地點"
 
@@ -137,7 +145,7 @@ msgstr "付款時間："
 #: includes/congress/class-template-variables.php:21
 #: includes/congress/class-template-variables.php:22
 #: includes/congress/class-template-variables.php:23
-#: sasoEventtickets_AdminSettings.php:5759 sasoEventtickets_Options.php:737
+#: sasoEventtickets_AdminSettings.php:5759 sasoEventtickets_Options.php:770
 msgid "Customer"
 msgstr "客戶"
 
@@ -493,12 +501,12 @@ msgid "Open seating plan and publish"
 msgstr ""
 
 #. translators: %s = portal label, e.g. "Infos", "Opera"
-#: includes/wallet/class-wallet-rest.php:276
+#: includes/wallet/class-wallet-rest.php:275
 #, php-format
 msgid "Open %s"
 msgstr "開啟 %s"
 
-#: includes/woocommerce/class-email.php:443 sasoEventtickets_Options.php:1007
+#: includes/woocommerce/class-email.php:443 sasoEventtickets_Options.php:1040
 msgid "Open your congress page"
 msgstr "開啟您的大會頁面"
 
@@ -674,8 +682,8 @@ msgstr "每張票券可用的天數"
 
 #: includes/woocommerce/class-order.php:1009
 #: includes/woocommerce/class-order.php:1015
-#: includes/woocommerce/class-order.php:1260 sasoEventtickets_Options.php:736
-#: sasoEventtickets_Ticket.php:1464 backend.js:8019 js/seating_admin.js:1582
+#: includes/woocommerce/class-order.php:1260 sasoEventtickets_Options.php:769
+#: sasoEventtickets_Ticket.php:1469 backend.js:8019 js/seating_admin.js:1582
 msgid "Seat"
 msgstr "座位"
 
@@ -1297,228 +1305,228 @@ msgstr "無效的 product_id"
 msgid "invalid date format — expected Y-m-d"
 msgstr "無效的日期格式 — 應為 Y-m-d"
 
-#: index.php:148 backend.js:7538
+#: index.php:147 backend.js:7538
 msgid "is active"
 msgstr "已啟用"
 
-#: index.php:782 index.php:910 index.php:915
+#: index.php:781 index.php:909 index.php:914
 msgid "Add to Vollstart Wallet"
 msgstr "加入 Vollstart Wallet"
 
 #. translators: %s: name of the shop
-#: index.php:813
+#: index.php:812
 #, php-format
 msgid "Ticket for %s"
 msgstr ""
 
-#: index.php:817
+#: index.php:816
 msgid "Send to phone"
 msgstr ""
 
-#: index.php:818
+#: index.php:817
 msgid ""
 "Only send it to the person who is coming — whoever has the link can show the "
 "QR code."
 msgstr ""
 
-#: index.php:917
+#: index.php:916
 msgid "Add to Wallet"
 msgstr "加入 Wallet"
 
-#: index.php:1191
+#: index.php:1190
 msgid "Event Tickets is active."
 msgstr ""
 
-#: index.php:1192
+#: index.php:1191
 msgid ""
 "Two steps and your shop can sell and check tickets: connect a product with a "
 "ticket list, and give your door team access to the scanner."
 msgstr ""
 
-#: index.php:1195
+#: index.php:1194
 msgid "Set up now"
 msgstr ""
 
-#: index.php:1217
+#: index.php:1216
 msgid "Event Tickets"
 msgstr "活動門票"
 
-#: index.php:1226
+#: index.php:1225
 msgid "You do not have sufficient permissions to access this page."
 msgstr "您沒有足夠的權限存取此頁面。"
 
-#: index.php:1325 index.php:1372
+#: index.php:1324 index.php:1371
 msgid "Version"
 msgstr "版本"
 
-#: index.php:1348
+#: index.php:1347
 msgid "Click here, to visit the documentation of this plugin."
 msgstr "點擊此處造訪此插件的說明文件。"
 
-#: index.php:1349
+#: index.php:1348
 msgid ""
 "You can use this plugin to sell tickets and even redeem them. Check out the "
 "documentation for"
 msgstr "您可以使用此外掛銷售票券，甚至進行兌換。請查看以下功能的說明文件"
 
-#: index.php:1349
+#: index.php:1348
 msgid "more details here"
 msgstr "更多詳情請見此處"
 
-#: index.php:1354
+#: index.php:1353
 msgid "Plugin Rating"
 msgstr "外掛評分"
 
-#: index.php:1356
+#: index.php:1355
 msgid "If you like our plugin, then please give us a"
 msgstr "如果您喜歡我們的外掛，請給我們一個"
 
-#: index.php:1361
+#: index.php:1360
 msgid "Premium Homepage"
 msgstr "進階版首頁"
 
-#: index.php:1363
+#: index.php:1362
 msgid "You can find more details about the"
 msgstr "您可以在以下位置找到更多詳細資訊"
 
-#: index.php:1363
+#: index.php:1362
 msgid "premium version here"
 msgstr "進階版請見此處"
 
-#: index.php:1369
+#: index.php:1368
 msgid "Maintenance &amp; Support"
 msgstr ""
 
 #. translators: %s: date of the last plugin update
-#: index.php:1377
+#: index.php:1376
 #, php-format
 msgid "last updated %s"
 msgstr ""
 
-#: index.php:1381
+#: index.php:1380
 msgid "See what changed in each release"
 msgstr ""
 
 #. translators: %d: average number of hours until support replies
-#: index.php:1385
+#: index.php:1384
 #, php-format
 msgid "Support replies in %d hour on average."
 msgid_plural "Support replies in %d hours on average."
 msgstr[0] ""
 
-#: index.php:1388
+#: index.php:1387
 msgid "Ask a question"
 msgstr ""
 
-#: index.php:1395
+#: index.php:1394
 msgid "Shortcodes"
 msgstr "短碼"
 
-#: index.php:1405
+#: index.php:1404
 msgid "Event calendar form"
 msgstr ""
 
-#: index.php:1406
+#: index.php:1405
 msgid "Displays the event calendar. Supports parameters below."
 msgstr ""
 
-#: index.php:1408
+#: index.php:1407
 msgid "Number of months to display (higher than 0). Default: 3"
 msgstr ""
 
-#: index.php:1414
+#: index.php:1413
 msgid "Assigned tickets and codes"
 msgstr ""
 
-#: index.php:1415
+#: index.php:1414
 msgid "Displays tickets assigned to the current user or a specific order."
 msgstr ""
 
-#: index.php:1417
+#: index.php:1416
 msgid "Show tickets from a specific order (user must own it)"
 msgstr ""
 
-#: index.php:1418
+#: index.php:1417
 msgid "Output format. Values: json"
 msgstr "輸出格式。值：json"
 
-#: index.php:1419
+#: index.php:1418
 msgid ""
 "Fields to show: codes, validation, user, used, confirmedCount, woocommerce, "
 "wc_rp, wc_ticket"
 msgstr ""
 
-#: index.php:1420
+#: index.php:1419
 msgid "Show download button for all tickets as PDF. Values: true/false"
 msgstr ""
 
-#: index.php:1425 sasoEventtickets_Options.php:294
-#: sasoEventtickets_Ticket.php:2794
+#: index.php:1424 sasoEventtickets_Options.php:294
+#: sasoEventtickets_Ticket.php:2799
 msgid "Ticket scanner"
 msgstr "票券掃描器"
 
-#: index.php:1426
+#: index.php:1425
 msgid ""
 "Embeds the browser-based scanner in a page. Useful when the standalone "
 "scanner URL has security restrictions."
 msgstr ""
 
-#: index.php:1431
+#: index.php:1430
 msgid "Ticket detail view"
 msgstr ""
 
-#: index.php:1432
+#: index.php:1431
 msgid ""
 "Shows the ticket detail page within a page. Useful when /ticket/ URL "
 "rewriting fails."
 msgstr ""
 
-#: index.php:1434
+#: index.php:1433
 msgid "Read ?ticket=CODE from URL (default behaviour)"
 msgstr ""
 
-#: index.php:1435
+#: index.php:1434
 msgid "Show details for a specific code directly"
 msgstr ""
 
-#: index.php:1440
+#: index.php:1439
 msgid "Shop catalog"
 msgstr ""
 
-#: index.php:1441
+#: index.php:1440
 msgid ""
 "Public shop catalog: lists marked \"show in shop\" appear with their active "
 "products, grouped by category."
 msgstr ""
 
-#: index.php:1443
+#: index.php:1442
 msgid "Comma-separated list ids to limit the catalog to (optional)"
 msgstr ""
 
-#: index.php:1449
+#: index.php:1448
 msgid "Event detail page"
 msgstr ""
 
-#: index.php:1450
+#: index.php:1449
 msgid ""
 "Public detail page of one \"show in shop\" list: event date, time and "
 "location with its buyable products. Buy buttons open the event's online shop "
 "page (premium) with the ticket type preselected."
 msgstr ""
 
-#: index.php:1452
+#: index.php:1451
 msgid "Show details for this list id directly"
 msgstr ""
 
-#: index.php:1453
+#: index.php:1452
 msgid "Read ?event=LISTID from URL (default behaviour)"
 msgstr ""
 
-#: index.php:1459
+#: index.php:1458
 msgid "Ticket buy button"
 msgstr ""
 
-#: index.php:1460
+#: index.php:1459
 msgid ""
 "Buy button for a ticket list or a concrete ticket on any post: links the "
 "event shop page (premium) with the ticket type preselected, else the linked "
@@ -1526,59 +1534,59 @@ msgid ""
 "included."
 msgstr ""
 
-#: index.php:1462
+#: index.php:1461
 msgid ""
 "Code list name, or a numeric list / product / ticket id (at least one of "
 "ticket / type is required)"
 msgstr ""
 
-#: index.php:1463
+#: index.php:1462
 msgid "Ticket type (product name) inside the list to preselect"
 msgstr ""
 
-#: index.php:1464
+#: index.php:1463
 msgid ""
 "Show \"X of Y available\" when a contingent limit is set. Values: 1/0. "
 "Default: 1"
 msgstr ""
 
-#: index.php:1465
+#: index.php:1464
 msgid ""
 "Scarcity hint shown when only few tickets are left (your text; English "
 "default when empty)"
 msgstr ""
 
-#: index.php:1466
+#: index.php:1465
 msgid "Button label. Default: \"Buy tickets\""
 msgstr ""
 
-#: index.php:1474
+#: index.php:1473
 msgid "Shortcode"
 msgstr ""
 
-#: index.php:1475 js/seating_admin.js:1542
+#: index.php:1474 js/seating_admin.js:1542
 msgid "Description"
 msgstr "描述"
 
-#: index.php:1501
+#: index.php:1500
 msgid "PHP Filters"
 msgstr "PHP 篩選器"
 
-#: index.php:1502
+#: index.php:1501
 msgid ""
 "You can use PHP code to register your filter functions for the validation "
 "check."
 msgstr "您可以使用 PHP 程式碼為驗證檢查註冊您的篩選函式。"
 
-#: index.php:1503
+#: index.php:1502
 msgid "Click here for more help about the functions"
 msgstr "點擊此處以取得更多功能說明"
 
-#: index.php:1512
+#: index.php:1511
 msgid "For plugin developers: show your checkout fields on the ticket"
 msgstr "給外掛開發者：把結帳欄位顯示在票券上"
 
-#: index.php:1513
+#: index.php:1512
 msgid ""
 "Does your plugin add fields to the checkout or to the order? Register them "
 "here and they are listed where our users write their ticket template, so "
@@ -1590,21 +1598,21 @@ msgstr ""
 "本的位置，任何人都不必到資料庫裡查詢 meta 鍵。至於取值本身並不需要我們：票券"
 "範本可用 ORDER.get_meta(\"your_key\") 讀取任何訂單 meta。"
 
-#: index.php:1517
+#: index.php:1516
 msgid ""
 "Your function receives an array and returns it with your fields added. Two "
 "keys per field are enough:"
 msgstr "您的函式接收一個陣列，加入欄位後回傳。每個欄位兩個鍵即可："
 
-#: index.php:1519
+#: index.php:1518
 msgid "the order meta key, exactly as you store it"
 msgstr "訂單的 meta 鍵，與您儲存時完全一致"
 
-#: index.php:1520
+#: index.php:1519
 msgid "what the field is called for the shop owner"
 msgstr "該欄位對店主顯示的名稱"
 
-#: index.php:1522
+#: index.php:1521
 msgid ""
 "The heading above your fields is the name of your plugin - we take it from "
 "the plugin the callback lives in, you do not have to send it. Want a "
@@ -1613,174 +1621,174 @@ msgstr ""
 "欄位上方的標題就是您的外掛名稱——我們從回呼所在的外掛取得，不需要您傳入。想用"
 "其他標題？把它作為陣列鍵提供一次即可："
 
-#: index.php:1699
+#: index.php:1698
 msgid "Connected"
 msgstr ""
 
-#: index.php:1700
+#: index.php:1699
 msgid "Offline — scans are validated locally and queued"
 msgstr ""
 
 #. translators: %s: number of preloaded tickets
-#: index.php:1702
+#: index.php:1701
 #, php-format
 msgid "Preloaded tickets: %s"
 msgstr ""
 
 #. translators: %s: number of tickets waiting for sync
-#: index.php:1704
+#: index.php:1703
 #, php-format
 msgid "Waiting for sync: %s"
 msgstr ""
 
 #. translators: %s: number of conflicts after the last sync
-#: index.php:1706
+#: index.php:1705
 #, php-format
 msgid "Conflicts after last sync: %s"
 msgstr ""
 
-#: index.php:1707
+#: index.php:1706
 msgid "Sync now"
 msgstr ""
 
-#: index.php:1708
+#: index.php:1707
 msgid "Offline scanner"
 msgstr ""
 
-#: index.php:1709
+#: index.php:1708
 msgid "Pack too large — restrict the offline lists on the auth token"
 msgstr ""
 
-#: index.php:1710
+#: index.php:1709
 msgid "Sync failed — will retry"
 msgstr ""
 
-#: index.php:1711
+#: index.php:1710
 msgid "Unknown ticket (offline)"
 msgstr ""
 
-#: index.php:1712
+#: index.php:1711
 msgid "CVV-protected ticket — an online connection is required"
 msgstr ""
 
-#: index.php:1713
+#: index.php:1712
 msgid "Already redeemed (offline state)"
 msgstr ""
 
-#: index.php:1714
+#: index.php:1713
 msgid "Valid — saved, queued for sync"
 msgstr ""
 
-#: index.php:1715
+#: index.php:1714
 msgid "Offline scanning?"
 msgstr ""
 
-#: index.php:1716
+#: index.php:1715
 msgid ""
 "Preload the tickets onto this device so scanning keeps working when the "
 "connection drops?"
 msgstr ""
 
-#: index.php:1717
+#: index.php:1716
 msgid "Load tickets — from today onwards"
 msgstr ""
 
-#: index.php:1718
+#: index.php:1717
 msgid "Load tickets — today only"
 msgstr ""
 
-#: index.php:1719
+#: index.php:1718
 msgid "No, stay online"
 msgstr ""
 
-#: index.php:1720
+#: index.php:1719
 msgid "Offline…"
 msgstr ""
 
-#: index.php:1721
+#: index.php:1720
 msgid "Loading tickets…"
 msgstr ""
 
-#: index.php:1797
+#: index.php:1808
 msgid "No ticket code provided. Use ?ticket=YOUR-CODE in the URL."
 msgstr "未提供票券代碼。請在網址中使用 ?ticket=您的代碼。"
 
-#: index.php:1886
+#: index.php:1897
 msgid "Download All Tickets as PDF"
 msgstr "將所有門票下載為 PDF"
 
 #. translators: %d: maximum number of tickets
-#: index.php:1892
+#: index.php:1903
 #, php-format
 msgid ""
 "Too many tickets (%1$d). Maximum %2$d tickets can be downloaded at once."
 msgstr "票券數量過多（%1$d）。單次最多只能下載 %2$d 張票券。"
 
-#: index.php:1924
+#: index.php:1935
 msgid "You must be logged in to download tickets."
 msgstr "您必須登入才能下載票券。"
 
-#: index.php:1930
+#: index.php:1941
 msgid "Security check failed. Please refresh the page and try again."
 msgstr "安全性檢查失敗。請重新整理頁面後再試一次。"
 
-#: index.php:1937 wc_backend.js:339
+#: index.php:1948 wc_backend.js:339
 msgid "No tickets found."
 msgstr "找不到票券。"
 
 #. translators: %d: maximum number of tickets
-#: index.php:1946
+#: index.php:1957
 #, php-format
 msgid "Too many tickets. Maximum %d tickets can be downloaded at once."
 msgstr "票券數量過多。單次最多只能下載 %d 張票券。"
 
-#: index.php:1965
+#: index.php:1976
 msgid "Error generating PDF. Please try again later."
 msgstr "產生 PDF 時發生錯誤,請稍後再試。"
 
-#: index.php:2051
+#: index.php:2062
 msgid "You do not have permission to view tickets for this order."
 msgstr "您沒有檢視此訂單票券的權限。"
 
-#: index.php:2276 index.php:2915 ticket_scanner.js:321
+#: index.php:2287 index.php:2926 ticket_scanner.js:417
 msgid "...loading..."
 msgstr "...載入中..."
 
 #. translators: 1: number of tickets still available, 2: total contingent of the list/product
-#: index.php:2368
+#: index.php:2379
 #, php-format
 msgid "%1$d of %2$d ticket available"
 msgid_plural "%1$d of %2$d tickets available"
 msgstr[0] ""
 
-#: index.php:2377
+#: index.php:2388
 msgid "Only a few tickets left!"
 msgstr ""
 
-#: index.php:2388
+#: index.php:2399
 msgid "Buy tickets"
 msgstr ""
 
 #. translators: %s: tax rate percentage
-#: index.php:2747
+#: index.php:2758
 #, php-format
 msgid "incl. %s %% VAT"
 msgstr ""
 
-#: index.php:2755
+#: index.php:2766
 msgid "included"
 msgstr ""
 
-#: index.php:2757
+#: index.php:2768
 msgid "Add-on"
 msgstr ""
 
-#: index.php:2761
+#: index.php:2772
 msgid "Buy"
 msgstr "購買"
 
 #. translators: %1$s: expiration date, %2$s: renewal URL
-#: index.php:2983
+#: index.php:2994
 #, php-format
 msgid ""
 "Your Event-Tickets Premium subscription expires on %1$s. %2$sRenew now%3$s "
@@ -1790,7 +1798,7 @@ msgstr ""
 "能。"
 
 #. translators: %1$d: days remaining in grace period, %2$s: renewal URL
-#: index.php:3000
+#: index.php:3011
 #, php-format
 msgid ""
 "Your Premium subscription has expired. You have %1$d days remaining before "
@@ -1799,7 +1807,7 @@ msgstr ""
 "您的進階版訂閱已到期。在功能停用之前您還有 %1$d 天。%2$s立即重新啟用%3$s"
 
 #. translators: %1$s: renewal URL
-#: index.php:3008
+#: index.php:3019
 #, php-format
 msgid ""
 "Your Premium subscription has expired. Premium features are now limited. "
@@ -1807,33 +1815,33 @@ msgid ""
 msgstr "您的進階版訂閱已到期。進階版功能現已受限。%1$s立即重新啟用%2$s"
 
 #. translators: %d: number of missed features
-#: index.php:3066
+#: index.php:3077
 #, php-format
 msgid "You're missing %d new premium features!"
 msgstr "您缺少 %d 項新的進階版功能!"
 
 #. translators: %d: number of additional features not listed
-#: index.php:3076
+#: index.php:3087
 #, php-format
 msgid "...and %d more"
 msgstr "...還有 %d 項"
 
-#: index.php:3080
+#: index.php:3091
 msgid "Renew now"
 msgstr "立即續訂"
 
-#: index.php:3123
+#: index.php:3134
 msgid "unknown"
 msgstr "未知"
 
-#: index.php:3137
+#: index.php:3148
 msgid ""
 "Event Tickets: Your Premium subscription has expired. Please renew your "
 "license to continue using Premium features."
 msgstr ""
 "Event Tickets:您的 Premium 訂閱已過期,請續訂授權以繼續使用 Premium 功能。"
 
-#: index.php:3141
+#: index.php:3152
 msgid ""
 "Event Tickets: The Starter plugin is installed. Please update to the latest "
 "Premium version within the Plugins page."
@@ -1842,98 +1850,98 @@ msgstr ""
 "本。"
 
 #. translators: %s: installed Premium plugin version
-#: index.php:3147
+#: index.php:3158
 #, php-format
 msgid ""
 "Event Tickets: Your Premium plugin (v%s) is outdated and not compatible with "
 "this version."
 msgstr "Event Tickets:您的 Premium 外掛(v%s)版本過舊,與目前版本不相容。"
 
-#: index.php:3162
+#: index.php:3173
 msgid "Solution: Renew Your Premium License"
 msgstr "解決方案:續訂您的 Premium 授權"
 
-#: index.php:3164
+#: index.php:3175
 msgid "Renew your license"
 msgstr "續約您的授權"
 
-#: index.php:3166
+#: index.php:3177
 msgid "Update your license key in Event Tickets settings"
 msgstr "請在 Event Tickets 設定中更新您的授權金鑰"
 
-#: index.php:3168 index.php:3211
+#: index.php:3179 index.php:3222
 msgid "Enter your license key in Event Tickets settings"
 msgstr "在 Event Tickets 設定中輸入您的授權金鑰"
 
-#: index.php:3170
+#: index.php:3181
 msgid "Click \"Check License\" to verify your new subscription"
 msgstr "點擊「檢查授權」以驗證您的新訂閱"
 
-#: index.php:3171
+#: index.php:3182
 msgid "Update the Premium plugin via Plugins > Updates"
 msgstr "透過「外掛程式」>「更新」來更新 Premium 外掛"
 
-#: index.php:3176
+#: index.php:3187
 msgid "Renew License"
 msgstr "續約授權"
 
-#: index.php:3179
+#: index.php:3190
 msgid ""
 "Contact support via support@vollstart.com if you think this is not correct."
 msgstr "如果您認為這不正確，請透過 support@vollstart.com 聯絡支援。"
 
-#: index.php:3191
+#: index.php:3202
 msgid "Solution: Update to Premium via Plugins Page"
 msgstr "解決方案:透過外掛頁面升級為 Premium"
 
 #. translators: %s: plugin folder name
-#: index.php:3196
+#: index.php:3207
 #, php-format
 msgid ""
 "It looks like the full Premium plugin is ALREADY installed (%s) next to the "
 "Starter — the Starter only needs to be removed:"
 msgstr ""
 
-#: index.php:3201
+#: index.php:3212
 msgid "Go to Plugins > Installed Plugins"
 msgstr ""
 
-#: index.php:3202
+#: index.php:3213
 msgid "Deactivate and DELETE the entry labeled \"Starter\" (version 1.5.x)"
 msgstr ""
 
-#: index.php:3203
+#: index.php:3214
 msgid ""
 "This warning disappears immediately — your Premium license keeps working"
 msgstr ""
 
-#: index.php:3207
+#: index.php:3218
 msgid ""
 "The Starter plugin needs to be updated to Premium. Please update within the "
 "Plugins page:"
 msgstr "Starter 外掛需要升級為 Premium,請至外掛頁面進行更新:"
 
-#: index.php:3213 index.php:3246
+#: index.php:3224 index.php:3257
 msgid "Go to Plugins > Add New > Upload Plugin"
 msgstr "前往 外掛 > 安裝外掛 > 上傳外掛"
 
-#: index.php:3214
+#: index.php:3225
 msgid "Upload the Premium ZIP file"
 msgstr "上傳 Premium ZIP 檔案"
 
-#: index.php:3215
+#: index.php:3226
 msgid "WordPress will replace the Starter plugin with Premium"
 msgstr "WordPress 將會以付費版取代基礎版外掛"
 
-#: index.php:3216
+#: index.php:3227
 msgid "Click \"Replace current with uploaded\" and activate"
 msgstr "點擊「以新檔案取代現有檔案」並啟用"
 
-#: index.php:3225
+#: index.php:3236
 msgid "Solution: Update Premium Plugin"
 msgstr "解決方案:更新 Premium 外掛"
 
-#: index.php:3227
+#: index.php:3238
 msgid ""
 "Your current Premium plugin is outdated and incompatible. Premium features "
 "have been temporarily disabled to prevent errors. Your tickets and data are "
@@ -1943,41 +1951,41 @@ msgstr ""
 "票券與資料均安全無虞。"
 
 #. translators: %s: installed Premium plugin version
-#: index.php:3232
+#: index.php:3243
 #, php-format
 msgid "Required version: 1.6.0 or higher. You have: %s"
 msgstr "需要版本：1.6.0 或更高。您目前的版本：%s"
 
-#: index.php:3237
+#: index.php:3248
 msgid "To restore premium features:"
 msgstr "若要還原 Premium 功能："
 
 #. translators: %s: URL to account
-#: index.php:3242
+#: index.php:3253
 #, php-format
 msgid "Download the latest Premium from your %1$saccount%2$s"
 msgstr "從您的 %1$s帳號%2$s 下載最新 Premium 版本"
 
-#: index.php:3247
+#: index.php:3258
 msgid "Upload the new Premium ZIP file"
 msgstr "上傳新的 Premium ZIP 檔案"
 
-#: index.php:3248
+#: index.php:3259
 msgid "WordPress will ask to replace - confirm to update"
 msgstr "WordPress 將會詢問是否要取代——請確認以進行更新"
 
-#: index.php:3253
+#: index.php:3264
 msgid "Contact Support"
 msgstr "聯絡支援"
 
-#: index.php:3261
+#: index.php:3272
 msgid ""
 "Your tickets, orders, and data are completely safe. You can continue using "
 "the basic features while updating."
 msgstr "您的票券、訂單與資料完全安全。您可以在更新期間繼續使用基本功能。"
 
 #. translators: 1: link opener, 2: link closer
-#: index.php:3268
+#: index.php:3279
 #, php-format
 msgid ""
 "Alternatively, your old Premium plugin still works with basic plugin "
@@ -1987,7 +1995,7 @@ msgstr ""
 "降級基本外掛%2$s。"
 
 #. translators: 1: current PHP version 2: required PHP version
-#: index.php:3292
+#: index.php:3303
 #, php-format
 msgid ""
 "Your server is running PHP %1$s. This plugin requires PHP %2$s or higher. "
@@ -1996,16 +2004,16 @@ msgstr ""
 "您的伺服器目前執行 PHP %1$s。本外掛需要 PHP %2$s 或更高版本,請升級 PHP 以確保"
 "完整相容性。"
 
-#: index.php:3347
+#: index.php:3358
 msgid "Options migration to custom database table is incomplete."
 msgstr "選項遷移至自訂資料庫表尚未完成。"
 
-#: index.php:3349
+#: index.php:3360
 msgid "Migrate Options"
 msgstr "移轉選項"
 
 #. translators: 1: list name, 2: attempts, 3: clear URL
-#: index.php:3385
+#: index.php:3396
 #, php-format
 msgid ""
 "⚠️ CRITICAL: Ticket format for \"%1$s\" is exhausted! It took %2$d attempts "
@@ -2016,7 +2024,7 @@ msgstr ""
 "能會失敗。%3$s編輯清單%4$s | %5$s關閉%4$s"
 
 #. translators: 1: list name, 2: attempts, 3: clear URL
-#: index.php:3403
+#: index.php:3414
 #, php-format
 msgid ""
 "⚠️ WARNING: Ticket format for \"%1$s\" is running out of combinations. It "
@@ -2580,7 +2588,7 @@ msgid ""
 "user is an administrator."
 msgstr "如果啟用，僅限登入使用者可以掃描票券。同時也會檢查使用者是否為管理員。"
 
-#: sasoEventtickets_Options.php:315 ticket_scanner.js:963
+#: sasoEventtickets_Options.php:315 ticket_scanner.js:1121
 msgid "Scanner access key"
 msgstr ""
 
@@ -2905,6 +2913,23 @@ msgstr ""
 "色。"
 
 #: sasoEventtickets_Options.php:354
+msgid "Scanner: stop the camera when no scanner preview is shown"
+msgstr "掃描器：未顯示掃描預覽時關閉相機"
+
+#: sasoEventtickets_Options.php:354
+msgid ""
+"If active, the camera is switched off as soon as the scanner shows the "
+"ticket information instead of the camera preview. The camera light goes "
+"out and the device saves battery — the scanning staff is not standing at "
+"the entrance with the camera light burning. The \"Scan next Ticket\" "
+"button switches the camera back on. This applies when the preset \"Start "
+"cam to scan next ticket immediately\" is OFF, because that preset shows "
+"the preview right away anyway. Off by default: the camera keeps running "
+"during the ticket information, as it always did."
+msgstr ""
+"啟用後，掃描器顯示票券資訊而非相機預覽時，相機會立即關閉。相機指示燈熄滅，裝置節省電量——驗票人員不必開著相機燈守在入口處。「掃描下一張票券」按鈕會重新開啟相機。此設定適用於預設「立即開啟相機掃描下一張票券」為關閉的情況，因為該預設一開始就會顯示預覽。預設為關閉：顯示票券資訊期間相機保持開啟，與以往相同。"
+
+#: sasoEventtickets_Options.php:354
 msgid "Preset: Show redeem button at the top on ticket scanner"
 msgstr ""
 
@@ -2932,15 +2957,154 @@ msgid ""
 "seconds."
 msgstr ""
 
-#: sasoEventtickets_Options.php:356
+#: sasoEventtickets_Options.php:362
+msgid "Green — calm confirmation until the next scan (default)"
+msgstr "綠色 — 平靜確認，直到下次掃描（預設）"
+
+#: sasoEventtickets_Options.php:363
+msgid "Red — show the echo like a normal \"already redeemed\" ticket"
+msgstr "紅色 — 將回顯顯示為一般「已兌換」票券"
+
+#: sasoEventtickets_Options.php:364
+msgid "Orange — show the echo as an orange warning"
+msgstr "橙色 — 將回顯顯示為橙色警告"
+
+#: sasoEventtickets_Options.php:365
+msgid ""
+"Off — no calm echo, a re-scan shows the normal \"already redeemed\" message"
+msgstr "關閉 — 無平靜回顯，重新掃描時顯示一般「已兌換」訊息"
+
+#: sasoEventtickets_Options.php:367
+msgid ""
+"Scanner: behavior when this scanner re-scans a ticket it redeemed itself "
+"(calm echo)"
+msgstr "掃描器：當此掃描器重新掃描自己兌換過的票券時的行為（平靜回顯）"
+
+#: sasoEventtickets_Options.php:367
+msgid ""
+"After a scan & redeem, the scanner shows a calm confirmation instead of the "
+"red \"already redeemed\" error when the same ticket is scanned again on the "
+"same device. Choose how that confirmation looks: Green (default, current "
+"behavior — shown until the next scan), Red or Orange to display it as a "
+"visible warning, or Off — then the re-scan is handled like any other ticket "
+"and shows the normal red \"already redeemed\" message. This is a global "
+"setting for the site owner, not a personal scanner setting."
+msgstr ""
+"掃描並兌換後，若同一張票券在同一裝置上被再次掃描，掃描器會顯示平靜確認，而不"
+"是紅色的「已兌換」錯誤。請選擇此確認的顯示方式：綠色（預設，目前行為 — 一直顯"
+"示到下次掃描）、紅色或橙色（以醒目警告顯示），或關閉 — 此時重新掃描將像其他票"
+"券一樣處理，並顯示一般的紅色「已兌換」訊息。這是網站擁有者的全域設定，並非掃"
+"描器的個人設定。"
+
+#: sasoEventtickets_Options.php:368
+msgid "Scanner: show the calm echo only for this many seconds"
+msgstr "掃描器：平靜回顯僅顯示此秒數"
+
+#: sasoEventtickets_Options.php:368
+msgid ""
+"Time window for the calm echo (see the option above). Enter 0 to keep the "
+"current behavior: the echo stays until the next scan. Enter a number of "
+"seconds (for example 5) to make the echo disappear automatically after this "
+"time and to treat a later re-scan of the same ticket like any foreign "
+"\"already redeemed\" ticket (red). Default is 0."
+msgstr ""
+"平靜回顯的時間窗口（見上方選項）。輸入 0 可保持目前行為：回顯會保留到下次掃"
+"描。輸入秒數（例如 5）可讓回顯在該時間後自動消失，且之後對同一票券的重新掃描"
+"將按外來「已兌換」票券處理（紅色）。預設值為 0。"
+
+#: sasoEventtickets_Options.php:375
+msgid "Green"
+msgstr "綠色"
+
+#: sasoEventtickets_Options.php:376
+msgid "Red"
+msgstr "紅色"
+
+#: sasoEventtickets_Options.php:377
+msgid "Orange"
+msgstr "橙色"
+
+#: sasoEventtickets_Options.php:378
+msgid "White (no full-screen colour)"
+msgstr "白色（無全螢幕顏色）"
+
+#: sasoEventtickets_Options.php:381
+msgid "White"
+msgstr "白色"
+
+#: sasoEventtickets_Options.php:382
+msgid "Black"
+msgstr "黑色"
+
+#: sasoEventtickets_Options.php:383
+msgid "Auto (white on dark colours, black on light ones)"
+msgstr "自動（深色用白字，淺色用黑字）"
+
+#: sasoEventtickets_Options.php:385
+msgid "Scanner: colour for a successfully redeemed ticket"
+msgstr "掃描器：票券成功兌換時的顏色"
+
+#: sasoEventtickets_Options.php:385
+msgid ""
+"Choose the colour the ticket scanner paints when a ticket is successfully "
+"redeemed: the full screen takes this colour, and the Redeemed heading and "
+"the check icon follow it. Green is the default and keeps the current "
+"behavior. Choose White to show a successful redeem without a full-screen "
+"colour, in the normal look. This is a global setting for the site owner, not "
+"a personal scanner setting."
+msgstr "選擇票券成功兌換時，掃描器要填滿的顏色：全螢幕會變成此顏色，「已兌換」標題與打勾圖示也會跟著使用此顏色。綠色為預設值，維持目前的行為。選擇白色則以正常樣式顯示成功兌換，不填滿全螢幕顏色。此為網站管理員的全域設定，不是個人掃描器設定。"
+
+#: sasoEventtickets_Options.php:386
+msgid "Scanner: colour when the ticket is not redeemed"
+msgstr "掃描器：票券未兌換時的顏色"
+
+#: sasoEventtickets_Options.php:386
+msgid ""
+"Choose the colour the ticket scanner paints when a ticket is rejected "
+"(unknown code, already used, expired, not paid): the full screen takes this "
+"colour, and the \"NOT REDEEMED\" heading and the X icon follow it. Red is "
+"the default and keeps the current behavior. Choose White to show rejections "
+"without a full-screen colour, in the normal look. This is a global setting "
+"for the site owner, not a personal scanner setting."
+msgstr "選擇票券被拒絕時（未知代碼、已使用、過期、未付款），掃描器要填滿的顏色：全螢幕會變成此顏色，「未兌換」標題與 X 圖示也會跟著使用此顏色。紅色為預設值，維持目前的行為。選擇白色則以正常樣式顯示拒絕結果，不填滿全螢幕顏色。此為網站管理員的全域設定，不是個人掃描器設定。"
+
+#: sasoEventtickets_Options.php:387
+msgid "Scanner: colour when the ticket was only scanned (no redeem)"
+msgstr "掃描器：僅掃描票券（未兌換）時的顏色"
+
+#: sasoEventtickets_Options.php:387
+msgid ""
+"Choose the colour for a scan that only validates a ticket without redeeming "
+"it (the ticket info and \"Code valid\" views). White (default) keeps the "
+"normal screen without a full-screen colour. Green, Red or Orange paint the "
+"full screen for these views as well — the ticket information stays readable "
+"on top. This is a global setting for the site owner, not a personal scanner "
+"setting."
+msgstr "選擇僅驗證票券而不兌換時要使用的顏色（票券資訊與「代碼有效」畫面）。白色（預設）維持一般畫面，不填滿全螢幕顏色。綠色、紅色或橙色也會為這些畫面填滿全螢幕 — 票券資訊仍可在上方保持可讀。此為網站管理員的全域設定，不是個人掃描器設定。"
+
+#: sasoEventtickets_Options.php:388
+msgid "Scanner: text colour on the full-screen feedback"
+msgstr "掃描器：全螢幕回饋畫面的文字顏色"
+
+#: sasoEventtickets_Options.php:388
+msgid ""
+"Text colour for the scanner content while a full-screen feedback colour is "
+"shown, so the text stays readable on the colour (for example white on red "
+"instead of red on red). White (default) is readable on the dark feedback "
+"colours green and red, Black on light ones, Auto picks per colour: white on "
+"green/red, black on orange. This is a global setting for the site owner, not "
+"a personal scanner setting."
+msgstr "顯示全螢幕回饋顏色時，掃描器內容的文字顏色，讓文字在該顏色上保持可讀（例如紅色背景上用白字，而不是紅字配紅底）。白色（預設）在深色的回饋顏色（綠色與紅色）上可讀，淺色則用黑色；自動會依顏色選擇：綠色與紅色用白字，橙色用黑字。此為網站管理員的全域設定，不是個人掃描器設定。"
+
+#: sasoEventtickets_Options.php:389
 msgid "Do not change the order status"
 msgstr "不要變更訂單狀態"
 
-#: sasoEventtickets_Options.php:362
+#: sasoEventtickets_Options.php:395
 msgid "Choose the new order status if you redeem successfully a ticket"
 msgstr "當成功兌換票券時，選擇新的訂單狀態"
 
-#: sasoEventtickets_Options.php:363
+#: sasoEventtickets_Options.php:396
 msgid ""
 "In doubt, do not play with it. :) If an order status is choosen and the "
 "ticket is redeemed successfully, then the order status will be set to your "
@@ -2949,13 +3113,13 @@ msgstr ""
 "如有疑問，請勿更動。:) 若選擇了訂單狀態且票券兌換成功，則訂單狀態將會被設定為"
 "您選擇的狀態。若未選擇，則訂單狀態不會有任何變動。"
 
-#: sasoEventtickets_Options.php:370
+#: sasoEventtickets_Options.php:403
 msgid ""
 "Choose the new order status if your customer view the ticket details and/or "
 "download the PDF ticket"
 msgstr "當您的客戶查看票券詳細資料及/或下載 PDF 票券時，選擇新的訂單狀態"
 
-#: sasoEventtickets_Options.php:371
+#: sasoEventtickets_Options.php:404
 msgid ""
 "In doubt, do not play with it. :) If an order status is choosen and the "
 "ticket is viewed online or the PDF is downloaded, then the order status will "
@@ -2973,11 +3137,11 @@ msgstr ""
 "款」，而該選項啟用中，則訂單將會被設定為您的新狀態，僅因為您的客戶下載了 PDF "
 "票券！在絕大多數使用情境下此選項並無意義——僅供少數特殊情境使用。"
 
-#: sasoEventtickets_Options.php:376
+#: sasoEventtickets_Options.php:409
 msgid "Display server and ticket times on the ticket scannner"
 msgstr "在票券掃描器上顯示伺服器與票券時間"
 
-#: sasoEventtickets_Options.php:376
+#: sasoEventtickets_Options.php:409
 msgid ""
 "If active, then the server time, time zone and ticket times are displayed "
 "additional to the ticket scanner info. Ticket times, only if available."
@@ -2985,22 +3149,22 @@ msgstr ""
 "啟用後，將在票券掃描器資訊之外額外顯示伺服器時間、時區與票券時間。票券時間僅"
 "在可用時顯示。"
 
-#: sasoEventtickets_Options.php:380
+#: sasoEventtickets_Options.php:413
 msgid "Compatibility Mode"
 msgstr "相容模式"
 
-#: sasoEventtickets_Options.php:381
+#: sasoEventtickets_Options.php:414
 msgid ""
 "These settings can help to make it work, in case you adjusted your server "
 "and/or Wordpress settings."
 msgstr ""
 "如果您調整過伺服器及/或 WordPress 設定,這些設定可以幫助您讓功能正常運作。"
 
-#: sasoEventtickets_Options.php:384
+#: sasoEventtickets_Options.php:417
 msgid "Ticket detail URL path"
 msgstr "票券詳細 URL 路徑"
 
-#: sasoEventtickets_Options.php:384
+#: sasoEventtickets_Options.php:417
 msgid ""
 "If left empty, default will be using the default ticket detail page from "
 "within the plugin folder. On some installations this leads to a 403 problem. "
@@ -3016,11 +3180,11 @@ msgstr ""
 "「event-tickets/myticket」或「event-tickets/ticket-details/」。開頭與結尾的斜"
 "線「/」會被忽略。"
 
-#: sasoEventtickets_Options.php:385
+#: sasoEventtickets_Options.php:418
 msgid "Compatibility mode for ticket URL"
 msgstr ""
 
-#: sasoEventtickets_Options.php:385
+#: sasoEventtickets_Options.php:418
 msgid ""
 "If your theme is showing the 404 title or the ticket is not rendered at all, "
 "then you can try to use this compatibility mode. If active, then the URL /"
@@ -3028,11 +3192,11 @@ msgid ""
 "and ticket PDF page. Some themes causing issues with the normal mode."
 msgstr ""
 
-#: sasoEventtickets_Options.php:386
+#: sasoEventtickets_Options.php:419
 msgid "Compatibility mode for ticket images using URL instead of file location"
 msgstr ""
 
-#: sasoEventtickets_Options.php:386
+#: sasoEventtickets_Options.php:419
 msgid ""
 "If your images on the PDF are not shown then this option trigger not to use "
 "the file location but an URL to your image. <b>Note:</b> Your firewall need "
@@ -3040,11 +3204,11 @@ msgid ""
 "added to the PDF."
 msgstr ""
 
-#: sasoEventtickets_Options.php:387
+#: sasoEventtickets_Options.php:420
 msgid "Activate ob_end_flush"
 msgstr ""
 
-#: sasoEventtickets_Options.php:387
+#: sasoEventtickets_Options.php:420
 msgid ""
 "Some plugins and/or themes are injecting a ob (caching) operation and this "
 "can harm the PDF generation. If you experience, that your PDF ticket is not "
@@ -3052,11 +3216,11 @@ msgid ""
 "your wordpress installation!"
 msgstr ""
 
-#: sasoEventtickets_Options.php:388
+#: sasoEventtickets_Options.php:421
 msgid "Rest Service URL path"
 msgstr "REST 服務網址路徑"
 
-#: sasoEventtickets_Options.php:388
+#: sasoEventtickets_Options.php:421
 msgid ""
 "In case your ticket scanner cannot call the Rest service, because your setup "
 "is using a different location for the wordpress system, then you can add "
@@ -3068,15 +3232,15 @@ msgstr ""
 "您可以在此加入您系統的 URL。若留空，預設將使用從伺服器取得的 URL。僅能填入 "
 "FQDN，例如「https://yourdomain」。此值將會附加於 /wp-json/... 之後。"
 
-#: sasoEventtickets_Options.php:392
+#: sasoEventtickets_Options.php:425
 msgid "Digital Wallets"
 msgstr "數位錢包"
 
-#: sasoEventtickets_Options.php:393
+#: sasoEventtickets_Options.php:426
 msgid "Allow your customers to add tickets to digital wallets."
 msgstr "讓您的客戶將票券加入數位錢包。"
 
-#: sasoEventtickets_Options.php:396
+#: sasoEventtickets_Options.php:429
 msgid ""
 "If active, customers can add their tickets to the Vollstart Wallet app "
 "(wallet.vollstart.com). A button will appear on the ticket detail page and "
@@ -3090,11 +3254,11 @@ msgstr ""
 "於一處管理。<b>您的資料保持私密</b> — 票券資料直接由您的商店傳輸到客戶的瀏覽"
 "器,Vollstart 絕不會接收或儲存任何票券資料。"
 
-#: sasoEventtickets_Options.php:396
+#: sasoEventtickets_Options.php:429
 msgid "Learn more about security & privacy"
 msgstr "進一步了解安全性與隱私權"
 
-#: sasoEventtickets_Options.php:398
+#: sasoEventtickets_Options.php:431
 msgid ""
 "Warning: The WordPress REST API appears to be disabled. The Vollstart Wallet "
 "requires the REST API to function."
@@ -3102,15 +3266,15 @@ msgstr ""
 "警告：WordPress REST API 似乎已停用。Vollstart Wallet 需要 REST API 才能運"
 "作。"
 
-#: sasoEventtickets_Options.php:400
+#: sasoEventtickets_Options.php:433
 msgid "Enable Vollstart Wallet"
 msgstr "啟用 Vollstart 錢包"
 
-#: sasoEventtickets_Options.php:404
+#: sasoEventtickets_Options.php:437
 msgid "Let customers send their ticket on"
 msgstr ""
 
-#: sasoEventtickets_Options.php:405
+#: sasoEventtickets_Options.php:438
 msgid ""
 "If active, the ticket page offers to pass the ticket along: on a phone the "
 "usual share sheet opens (WhatsApp, Telegram, Signal, mail, whatever is "
@@ -3120,11 +3284,11 @@ msgid ""
 "receives the link can show the QR code."
 msgstr ""
 
-#: sasoEventtickets_Options.php:417
+#: sasoEventtickets_Options.php:450
 msgid "Direct sales (no WooCommerce order)"
 msgstr ""
 
-#: sasoEventtickets_Options.php:418
+#: sasoEventtickets_Options.php:451
 msgid ""
 "For tickets you sell or hand out without a shop order — at the door, by "
 "invoice, or as printed cards. Create the numbers in a ticket list, switch "
@@ -3132,11 +3296,11 @@ msgid ""
 "in the list's settings does the same for a single list."
 msgstr ""
 
-#: sasoEventtickets_Options.php:421
+#: sasoEventtickets_Options.php:454
 msgid "Allow tickets without a WooCommerce order"
 msgstr ""
 
-#: sasoEventtickets_Options.php:421
+#: sasoEventtickets_Options.php:454
 msgid ""
 "Off by default. If active, tickets that belong to no order — for example "
 "numbers you generated yourself to sell at the door, by invoice or as printed "
@@ -3149,11 +3313,11 @@ msgid ""
 "settings."
 msgstr ""
 
-#: sasoEventtickets_Options.php:426
+#: sasoEventtickets_Options.php:459
 msgid "Show the Kasse area in the admin menu"
 msgstr ""
 
-#: sasoEventtickets_Options.php:426
+#: sasoEventtickets_Options.php:459
 msgid ""
 "On by default. If turned off, the Kasse tab (sell tickets directly from a "
 "list, manage internal sales) is hidden completely. Useful as a safety stop "
@@ -3161,52 +3325,52 @@ msgid ""
 "separate handheld."
 msgstr ""
 
-#: sasoEventtickets_Options.php:427
+#: sasoEventtickets_Options.php:460
 msgid "Show the ticket lists overview in the Kasse area"
 msgstr ""
 
-#: sasoEventtickets_Options.php:427
+#: sasoEventtickets_Options.php:460
 msgid ""
 "On by default. If turned off, the Kasse area skips the list-of-lists tile "
 "view and opens the sale popup directly (useful on small touch screens where "
 "one ticket list is sold at a time)."
 msgstr ""
 
-#: sasoEventtickets_Options.php:430
+#: sasoEventtickets_Options.php:463
 msgid "Receipt: business name (seller line)"
 msgstr ""
 
-#: sasoEventtickets_Options.php:430
+#: sasoEventtickets_Options.php:463
 msgid ""
 "Printed as the header of every Kasse receipt (Beleg) — your business or "
 "venue name. Left empty, the receipt starts with the order details."
 msgstr ""
 
-#: sasoEventtickets_Options.php:431
+#: sasoEventtickets_Options.php:464
 msgid "Receipt: VAT ID (USt-IdNr.)"
 msgstr ""
 
-#: sasoEventtickets_Options.php:431
+#: sasoEventtickets_Options.php:464
 msgid ""
 "Printed under the business name on the Kasse receipt. Left empty, the line "
 "is omitted."
 msgstr ""
 
-#: sasoEventtickets_Options.php:432
+#: sasoEventtickets_Options.php:465
 msgid "Receipt: number prefix"
 msgstr ""
 
-#: sasoEventtickets_Options.php:432
+#: sasoEventtickets_Options.php:465
 msgid ""
 "Prefix of the sequential receipt number, e.g. \"B-\" for B-000001. Left "
 "empty, the number is plain (000001)."
 msgstr ""
 
-#: sasoEventtickets_Options.php:436
+#: sasoEventtickets_Options.php:469
 msgid "Woocommerce ticket sale"
 msgstr "WooCommerce票券銷售"
 
-#: sasoEventtickets_Options.php:437
+#: sasoEventtickets_Options.php:470
 msgid ""
 "You can assign a list to a product and this will generate or re-use a ticket "
 "from this list as a ticket number. It will be printed on the purchase "
@@ -3215,45 +3379,45 @@ msgstr ""
 "您可以將清單指派給產品，系統將會從此清單產生或重複使用一張票券作為票券編號，"
 "並列印在給客戶的購買資訊上。"
 
-#: sasoEventtickets_Options.php:441
+#: sasoEventtickets_Options.php:474
 msgid "Show the redeem button on the ticket detail view for the client"
 msgstr "在客戶的票券詳細頁面顯示兌換按鈕"
 
-#: sasoEventtickets_Options.php:441
+#: sasoEventtickets_Options.php:474
 msgid ""
 "If active, it will add the self-redeem button on the ticket detail view."
 msgstr "如果啟用，將會在票券詳細資料檢視中新增自行兌換按鈕。"
 
-#: sasoEventtickets_Options.php:442
+#: sasoEventtickets_Options.php:475
 msgid "Show the input fields on the checkout page"
 msgstr "在結帳頁面顯示輸入欄位"
 
-#: sasoEventtickets_Options.php:442
+#: sasoEventtickets_Options.php:475
 msgid ""
 "If active, it will add the input fields to ask for values configured on the "
 "product. Eg. name, date picker."
 msgstr ""
 "如果啟用，將會新增輸入欄位以詢問產品上設定的值，例如姓名、日期選擇器等。"
 
-#: sasoEventtickets_Options.php:443
+#: sasoEventtickets_Options.php:476
 msgid ""
 "Text that will be added before the ticket number on the PDF invoice, order "
 "table and order details"
 msgstr "將在 PDF 發票、訂單表格與訂單詳細資訊中票券編號前加入的文字"
 
-#: sasoEventtickets_Options.php:443
+#: sasoEventtickets_Options.php:476
 msgid "If left empty, default will be 'Ticket number:'"
 msgstr "若留空，預設為「票券編號：」"
 
-#: sasoEventtickets_Options.php:443
+#: sasoEventtickets_Options.php:476
 msgid "Ticket number:"
 msgstr "票券編號:"
 
-#: sasoEventtickets_Options.php:444
+#: sasoEventtickets_Options.php:477
 msgid "Hide the PDF download button on ticket detail page"
 msgstr "隱藏票券詳細頁面上的 PDF 下載按鈕"
 
-#: sasoEventtickets_Options.php:444
+#: sasoEventtickets_Options.php:477
 msgid ""
 "If active, it will not display the PDF download button on the ticket detail "
 "view. But the PDF can still be generated with the URL."
@@ -3261,11 +3425,11 @@ msgstr ""
 "如果啟用，將不會在票券詳細資料檢視上顯示 PDF 下載按鈕。但 PDF 仍可透過 URL 產"
 "生。"
 
-#: sasoEventtickets_Options.php:450 sasoEventtickets_Options.php:451
+#: sasoEventtickets_Options.php:483 sasoEventtickets_Options.php:484
 msgid "View access (security)"
 msgstr ""
 
-#: sasoEventtickets_Options.php:450 sasoEventtickets_Options.php:451
+#: sasoEventtickets_Options.php:483 sasoEventtickets_Options.php:484
 msgid ""
 "Each output reachable through the ticket link can be switched off "
 "individually. When off, the view is no longer rendered and a short "
@@ -3275,11 +3439,11 @@ msgid ""
 "you already sent (e.g. in emails) to a disabled view will stop working."
 msgstr ""
 
-#: sasoEventtickets_Options.php:452
+#: sasoEventtickets_Options.php:485
 msgid "Trust proxy IP headers (X-Forwarded-For)"
 msgstr ""
 
-#: sasoEventtickets_Options.php:452
+#: sasoEventtickets_Options.php:485
 msgid ""
 "Only enable this if your site runs behind a reverse proxy or CDN (e.g. "
 "Cloudflare, Loadbalancer). The X-Forwarded-For / Client-IP headers are "
@@ -3288,71 +3452,71 @@ msgid ""
 "cannot be bypassed by header forgery."
 msgstr ""
 
-#: sasoEventtickets_Options.php:453
+#: sasoEventtickets_Options.php:486
 msgid "Show the ticket detail view"
 msgstr ""
 
-#: sasoEventtickets_Options.php:453
+#: sasoEventtickets_Options.php:486
 msgid ""
 "If off, the HTML ticket detail page is no longer rendered and a "
 "\"deactivated\" notice is shown instead."
 msgstr ""
 
-#: sasoEventtickets_Options.php:454
+#: sasoEventtickets_Options.php:487
 msgid "Show the PDF ticket view"
 msgstr ""
 
-#: sasoEventtickets_Options.php:454
+#: sasoEventtickets_Options.php:487
 msgid ""
 "If off, the ticket PDF can no longer be generated through the ticket link "
 "(403)."
 msgstr ""
 
-#: sasoEventtickets_Options.php:455
+#: sasoEventtickets_Options.php:488
 msgid "Show the calendar (ICS) file"
 msgstr ""
 
-#: sasoEventtickets_Options.php:455
+#: sasoEventtickets_Options.php:488
 msgid ""
 "If off, the ICS calendar file can no longer be downloaded through the ticket "
 "link (403)."
 msgstr ""
 
-#: sasoEventtickets_Options.php:456
+#: sasoEventtickets_Options.php:489
 msgid "Show the badge PDF"
 msgstr ""
 
-#: sasoEventtickets_Options.php:456
+#: sasoEventtickets_Options.php:489
 msgid ""
 "If off, the badge PDF can no longer be downloaded through the ticket link "
 "(403)."
 msgstr ""
 
-#: sasoEventtickets_Options.php:457
+#: sasoEventtickets_Options.php:490
 msgid "Show the \"all tickets in one PDF\" view"
 msgstr ""
 
-#: sasoEventtickets_Options.php:457
+#: sasoEventtickets_Options.php:490
 msgid ""
 "If off, the combined \"all tickets of an order as one PDF\" download is no "
 "longer generated through the order link (403)."
 msgstr ""
 
-#: sasoEventtickets_Options.php:458
+#: sasoEventtickets_Options.php:491
 msgid "Show the Event Guide"
 msgstr ""
 
-#: sasoEventtickets_Options.php:458
+#: sasoEventtickets_Options.php:491
 msgid ""
 "If off, the congress / event-portal page reachable through the ticket link "
 "is no longer rendered and a \"deactivated\" notice is shown instead."
 msgstr ""
 
-#: sasoEventtickets_Options.php:459
+#: sasoEventtickets_Options.php:492
 msgid "Allow redemption by plain ticket number"
 msgstr ""
 
-#: sasoEventtickets_Options.php:459
+#: sasoEventtickets_Options.php:492
 msgid ""
 "Off by default. If active, a ticket can <b>additionally</b> be redeemed "
 "using only the plain ticket number printed on the card. The full public "
@@ -3363,13 +3527,13 @@ msgid ""
 "<code>wcassignmentReuseNotusedCodes</code>)."
 msgstr ""
 
-#: sasoEventtickets_Options.php:460
+#: sasoEventtickets_Options.php:493
 msgid ""
 "Display the order detail view link with all tickets in one page in the "
 "purchase order email"
 msgstr "在訂單購買郵件中顯示一個頁面包含所有票券的訂單詳細資料檢視連結"
 
-#: sasoEventtickets_Options.php:460
+#: sasoEventtickets_Options.php:493
 msgid ""
 "If active, a link to see all tickets QR codes within the purchase email to "
 "the client. This speeds up the entrance for groups and family ticket "
@@ -3378,13 +3542,13 @@ msgstr ""
 "如果啟用，將會在寄給客戶的購買郵件中放置一個查看所有票券 QR Code 的連結。這可"
 "加快團體和家庭票券購買的入場速度。該連結會位於訂單明細表格下方。"
 
-#: sasoEventtickets_Options.php:461
+#: sasoEventtickets_Options.php:494
 msgid ""
 "Display the order detail view link with all tickets in one page on the "
 "checkout page"
 msgstr "在結帳頁面上顯示一個頁面包含所有票券的訂單詳細資料檢視連結"
 
-#: sasoEventtickets_Options.php:461
+#: sasoEventtickets_Options.php:494
 msgid ""
 "If active, a link to see all tickets QR codes within the checkout page will "
 "be placed. Only if the purchase has tickets. This speeds up the entrance for "
@@ -3394,12 +3558,12 @@ msgstr ""
 "券時才會顯示。這可加快團體和家庭票券購買的入場速度。該連結會位於訂單明細表格"
 "上方。"
 
-#: sasoEventtickets_Options.php:462
+#: sasoEventtickets_Options.php:495
 msgid ""
 "Display all tickets in one PDF download button/link on purchase order email"
 msgstr "在訂單購買郵件中以單一 PDF 下載按鈕／連結顯示所有票券"
 
-#: sasoEventtickets_Options.php:462
+#: sasoEventtickets_Options.php:495
 msgid ""
 "If active, a link to download all tickets as one PDF within the purchase "
 "email to the client. It will be below the order details table."
@@ -3407,12 +3571,12 @@ msgstr ""
 "如果啟用，將會在寄給客戶的購買郵件中、訂單明細表格下方放置一個下載所有票券為"
 "單一 PDF 的連結。"
 
-#: sasoEventtickets_Options.php:463
+#: sasoEventtickets_Options.php:496
 msgid ""
 "Display all tickets in one PDF download button/link on the checkout page"
 msgstr "在結帳頁面上以單一 PDF 下載按鈕／連結顯示所有票券"
 
-#: sasoEventtickets_Options.php:463
+#: sasoEventtickets_Options.php:496
 msgid ""
 "If active, a link to download all tickets as one PDF on the checkout page "
 "above the order details will be placed. Only if the purchase has tickets."
@@ -3420,12 +3584,12 @@ msgstr ""
 "如果啟用，將會在結帳頁面訂單明細上方放置一個下載所有票券為單一 PDF 的連結。僅"
 "在該購買包含票券時才會顯示。"
 
-#: sasoEventtickets_Options.php:464
+#: sasoEventtickets_Options.php:497
 msgid ""
 "Display all tickets in one PDF download button/link on the order detail view"
 msgstr "在訂單詳細資料檢視中以單一 PDF 下載按鈕／連結顯示所有票券"
 
-#: sasoEventtickets_Options.php:464
+#: sasoEventtickets_Options.php:497
 msgid ""
 "If active, a link to download all tickets as one PDF on the order detail "
 "page below the tickets will be placed. Only if the purchase has tickets."
@@ -3433,11 +3597,11 @@ msgstr ""
 "如果啟用，將會在訂單詳細頁面票券下方放置一個下載所有票券為單一 PDF 的連結。僅"
 "在該購買包含票券時才會顯示。"
 
-#: sasoEventtickets_Options.php:465
+#: sasoEventtickets_Options.php:498
 msgid "Hide the PDF download button/link on purchase order email"
 msgstr "隱藏購買訂單電子郵件上的 PDF 下載按鈕/連結"
 
-#: sasoEventtickets_Options.php:465
+#: sasoEventtickets_Options.php:498
 msgid ""
 "If active, it will not display the PDF download option for a single ticket "
 "on the purchase email to the client. But the PDF can still be generated with "
@@ -3446,65 +3610,65 @@ msgstr ""
 "如果啟用，將不會在寄給客戶的購買郵件中顯示單張票券的 PDF 下載選項。但 PDF 仍"
 "可透過 URL 產生。"
 
-#: sasoEventtickets_Options.php:466
+#: sasoEventtickets_Options.php:499
 msgid "Hide the ticket detail page link on purchase order email"
 msgstr "隱藏購買訂單電子郵件上的票券詳細頁面連結"
 
-#: sasoEventtickets_Options.php:466
+#: sasoEventtickets_Options.php:499
 msgid ""
 "If active, it will not display the URWeL to the ticket detail page on the "
 "purchase email to the client."
 msgstr "如果啟用，將不會在寄給客戶的購買郵件中向票券詳細資料頁面顯示 URWeL。"
 
-#: sasoEventtickets_Options.php:467
+#: sasoEventtickets_Options.php:500
 msgid "Heading for the Ticket Download section within the purchase order email"
 msgstr "購買訂單電子郵件中票券下載區段的標題"
 
-#: sasoEventtickets_Options.php:467
+#: sasoEventtickets_Options.php:500
 msgid ""
 "If left empty, default will be 'Download Tickets' as the heading for the "
 "section below the order details table."
 msgstr "若留空，預設為「下載票券」作為訂單明細表格下方區段的標題。"
 
-#: sasoEventtickets_Options.php:467
+#: sasoEventtickets_Options.php:500
 msgid "Download Tickets"
 msgstr "下載門票"
 
-#: sasoEventtickets_Options.php:468
+#: sasoEventtickets_Options.php:501
 msgid "Text that will be added as the PDF Ticket download label"
 msgstr "將作為 PDF 票券下載標籤的文字"
 
-#: sasoEventtickets_Options.php:468
+#: sasoEventtickets_Options.php:501
 msgid ""
 "If left empty, default will be 'Download PDF Ticket' on the button and on "
 "the link within the purchase email."
 msgstr "若留空，預設為「下載 PDF 票券」作為按鈕與購買郵件中連結的文字。"
 
-#: sasoEventtickets_Options.php:468
+#: sasoEventtickets_Options.php:501
 msgid "Download PDF Ticket"
 msgstr "下載 PDF 門票"
 
-#: sasoEventtickets_Options.php:469
+#: sasoEventtickets_Options.php:502
 msgid "Text that will be added as the Order Ticket detail view label"
 msgstr "將作為訂單票券詳細檢視標籤的文字"
 
-#: sasoEventtickets_Options.php:469
+#: sasoEventtickets_Options.php:502
 msgid ""
 "If left empty, default will be 'Open Tickets' on the link within the "
 "purchase email."
 msgstr "若留空，預設為「開啟票券」作為購買郵件中連結的文字。"
 
-#: sasoEventtickets_Options.php:469
+#: sasoEventtickets_Options.php:502
 msgid "Open Tickets"
 msgstr "開啟票券"
 
-#: sasoEventtickets_Options.php:470
+#: sasoEventtickets_Options.php:503
 msgid ""
 "Set the order automatically to completed, if all purchased products are "
 "tickets"
 msgstr "若所有購買的商品皆為票券，則自動將訂單設為已完成"
 
-#: sasoEventtickets_Options.php:470
+#: sasoEventtickets_Options.php:503
 msgid ""
 "If active and all items of the order are tickets, then it will set the order "
 "status to completed if the order status is 'processing' and all purchased "
@@ -3513,11 +3677,11 @@ msgstr ""
 "如果啟用且訂單中的所有項目都是票券，則當訂單狀態為「處理中」且訂單中所有購買"
 "的項目都是票券時，會將訂單狀態設為已完成。"
 
-#: sasoEventtickets_Options.php:471
+#: sasoEventtickets_Options.php:504
 msgid "Hide ticket product after the event"
 msgstr "活動結束後隱藏票券產品"
 
-#: sasoEventtickets_Options.php:471
+#: sasoEventtickets_Options.php:504
 msgid ""
 "If active, then the plugin will search, once per day at 0:05, all ticket "
 "products that are public. Checks if the event date is set and expireed, and "
@@ -3530,11 +3694,11 @@ msgstr ""
 "已過期，若已過期則將其設為「隱藏」。<b>重要：這對日期選擇器票券的日期無效（客"
 "戶可自行選擇活動日期的情況）！系統將以結束日期值作為隱藏商品的依據。</b>"
 
-#: sasoEventtickets_Options.php:472
+#: sasoEventtickets_Options.php:505
 msgid "Stop online sales before the event starts"
 msgstr ""
 
-#: sasoEventtickets_Options.php:472
+#: sasoEventtickets_Options.php:505
 msgid ""
 "If active, ticket products can no longer be bought once the event start is "
 "closer than the number of hours below. Useful if you also sell at the box "
@@ -3543,50 +3707,50 @@ msgid ""
 "picked is used."
 msgstr ""
 
-#: sasoEventtickets_Options.php:473
+#: sasoEventtickets_Options.php:506
 msgid "How many hours before the event should online sales stop?"
 msgstr ""
 
-#: sasoEventtickets_Options.php:473
+#: sasoEventtickets_Options.php:506
 msgid ""
 "Only used if the option above is active. 0 means sales stop exactly at the "
 "event start. If the product has a date but no start time, the end of that "
 "day (23:59:59) counts as the start."
 msgstr ""
 
-#: sasoEventtickets_Options.php:474
+#: sasoEventtickets_Options.php:507
 msgid "Message added when tickets are still available at the box office"
 msgstr ""
 
-#: sasoEventtickets_Options.php:474
+#: sasoEventtickets_Options.php:507
 msgid ""
 "Appended to the 'sales closed' message for products where the box office is "
 "switched on (premium, per product)."
 msgstr ""
 
-#: sasoEventtickets_Options.php:474
+#: sasoEventtickets_Options.php:507
 msgid "Tickets are still available at the box office."
 msgstr ""
 
-#: sasoEventtickets_Options.php:475
+#: sasoEventtickets_Options.php:508
 msgid "Message when online sales are closed"
 msgstr ""
 
-#: sasoEventtickets_Options.php:475
+#: sasoEventtickets_Options.php:508
 msgid ""
 "You can use the placeholder {PRODUCT_NAME} for the product name. Shown in "
 "the cart and when the product is added to the cart."
 msgstr ""
 
-#: sasoEventtickets_Options.php:475
+#: sasoEventtickets_Options.php:508
 msgid "Online sales for \"{PRODUCT_NAME}\" have closed."
 msgstr ""
 
-#: sasoEventtickets_Options.php:476
+#: sasoEventtickets_Options.php:509
 msgid "Message when a closed ticket is dropped from the cart"
 msgstr ""
 
-#: sasoEventtickets_Options.php:476
+#: sasoEventtickets_Options.php:509
 msgid ""
 "WooCommerce removes a ticket from the cart as soon as it can no longer be "
 "bought — this happens when the buyer leaves the cart open past the sales "
@@ -3594,17 +3758,17 @@ msgid ""
 "default text."
 msgstr ""
 
-#: sasoEventtickets_Options.php:476
+#: sasoEventtickets_Options.php:509
 msgid ""
 "Online sales for \"{PRODUCT_NAME}\" have closed, so it was removed from your "
 "cart."
 msgstr ""
 
-#: sasoEventtickets_Options.php:477
+#: sasoEventtickets_Options.php:510
 msgid "Label for error message on cart for missing text value"
 msgstr "購物車上缺少文字值錯誤訊息的標籤"
 
-#: sasoEventtickets_Options.php:477
+#: sasoEventtickets_Options.php:510
 msgid ""
 "You can use the placeholder {PRODUCT_NAME} for the product name. If left "
 "empty, default will be 'The product {PRODUCT_NAME} requires a value for "
@@ -3613,15 +3777,15 @@ msgstr ""
 "您可以使用預留位置 {PRODUCT_NAME} 代表產品名稱。若留空，預設訊息將為「產品 "
 "{PRODUCT_NAME} 需要一個值才能結帳。」作為購物車的錯誤訊息。"
 
-#: sasoEventtickets_Options.php:477
+#: sasoEventtickets_Options.php:510
 msgid "The product \"{PRODUCT_NAME}\" requires a value for checkout."
 msgstr "商品「{PRODUCT_NAME}」在結帳時需要輸入值。"
 
-#: sasoEventtickets_Options.php:478
+#: sasoEventtickets_Options.php:511
 msgid "Label for error message on cart for not choosen dropdown value"
 msgstr "購物車上未選擇下拉選單值錯誤訊息的標籤"
 
-#: sasoEventtickets_Options.php:478
+#: sasoEventtickets_Options.php:511
 msgid ""
 "You can use the placeholder {PRODUCT_NAME} for the product name. If left "
 "empty, default will be 'The product {PRODUCT_NAME} requires a value from the "
@@ -3630,17 +3794,17 @@ msgstr ""
 "您可以使用預留位置 {PRODUCT_NAME} 代表產品名稱。若留空，預設訊息將為「產品 "
 "{PRODUCT_NAME} 需要從下拉選單中選擇一個值才能結帳。」作為購物車的錯誤訊息。"
 
-#: sasoEventtickets_Options.php:478
+#: sasoEventtickets_Options.php:511
 msgid ""
 "The product \"{PRODUCT_NAME}\" requires a value from the dropdown for "
 "checkout."
 msgstr "商品「{PRODUCT_NAME}」在結帳時需要從下拉選單中選擇值。"
 
-#: sasoEventtickets_Options.php:479
+#: sasoEventtickets_Options.php:512
 msgid "Label for error message on cart for not choosen a date"
 msgstr "購物車上未選擇日期錯誤訊息的標籤"
 
-#: sasoEventtickets_Options.php:479
+#: sasoEventtickets_Options.php:512
 msgid ""
 "You can use the placeholder {PRODUCT_NAME} and {count} for the product name. "
 "If left empty, default will be 'The product {PRODUCT_NAME} requires a value "
@@ -3650,15 +3814,15 @@ msgstr ""
 "為「產品 {PRODUCT_NAME} 需要從下拉選單中選擇一個值才能結帳。」作為購物車的錯"
 "誤訊息。"
 
-#: sasoEventtickets_Options.php:479 sasoEventtickets_Options.php:480
+#: sasoEventtickets_Options.php:512 sasoEventtickets_Options.php:513
 msgid "The product \"{PRODUCT_NAME}\" requires a valid date."
 msgstr "商品「{PRODUCT_NAME}」需要輸入有效日期。"
 
-#: sasoEventtickets_Options.php:480
+#: sasoEventtickets_Options.php:513
 msgid "Label for error message on cart for wrong date"
 msgstr "購物車上日期錯誤訊息的標籤"
 
-#: sasoEventtickets_Options.php:480
+#: sasoEventtickets_Options.php:513
 msgid ""
 "You can use the placeholder {PRODUCT_NAME} and {count} for the product name. "
 "If left empty, default will be 'The product {PRODUCT_NAME} requires a valid "
@@ -3667,11 +3831,11 @@ msgstr ""
 "您可以使用預留位置 {PRODUCT_NAME} 與 {count} 代表產品名稱。若留空，預設訊息將"
 "為「產品 {PRODUCT_NAME} 需要有效的日期。」作為購物車的錯誤訊息。"
 
-#: sasoEventtickets_Options.php:481
+#: sasoEventtickets_Options.php:514
 msgid "Label for error message on cart if the date is in the past"
 msgstr "購物車上日期為過去時間錯誤訊息的標籤"
 
-#: sasoEventtickets_Options.php:481
+#: sasoEventtickets_Options.php:514
 msgid ""
 "You can use the placeholder {PRODUCT_NAME} and {count} for the product name. "
 "If left empty, default will be 'The product {PRODUCT_NAME} requires a date "
@@ -3680,35 +3844,35 @@ msgstr ""
 "您可以使用預留位置 {PRODUCT_NAME} 與 {count} 代表產品名稱。若留空，預設訊息將"
 "為「產品 {PRODUCT_NAME} 需要選擇今天或未來的日期。」作為購物車的錯誤訊息。"
 
-#: sasoEventtickets_Options.php:481
+#: sasoEventtickets_Options.php:514
 msgid "The product {PRODUCT_NAME} requires a date from today or in the future."
 msgstr "商品 {PRODUCT_NAME} 的日期必須為今日或未來的日期。"
 
-#: sasoEventtickets_Options.php:485
+#: sasoEventtickets_Options.php:518
 msgid "Ticket PDF settings"
 msgstr "票券 PDF 設定"
 
-#: sasoEventtickets_Options.php:489
+#: sasoEventtickets_Options.php:522
 msgid "Font size for text on the ticket PDF"
 msgstr "票券 PDF 上文字使用的字型大小"
 
-#: sasoEventtickets_Options.php:489
+#: sasoEventtickets_Options.php:522
 msgid "Please choose a font size between 6pt and 16pt."
 msgstr "請選擇 6pt 到 16pt 之間的字型大小。"
 
-#: sasoEventtickets_Options.php:506
+#: sasoEventtickets_Options.php:539
 msgid "Font family for text on the ticket PDF"
 msgstr "票券 PDF 上文字使用的字型"
 
-#: sasoEventtickets_Options.php:506
+#: sasoEventtickets_Options.php:539
 msgid "If you need special characters you might change the font."
 msgstr "如果您需要特殊字元，可以更換字型。"
 
-#: sasoEventtickets_Options.php:507
+#: sasoEventtickets_Options.php:540
 msgid "Strip HTML from text"
 msgstr "移除文字中的 HTML"
 
-#: sasoEventtickets_Options.php:507
+#: sasoEventtickets_Options.php:540
 msgid ""
 "If you experience issues with the rendered PDF, then you can change the "
 "settings here to strip some not garanteed supported elements or choose even "
@@ -3717,23 +3881,23 @@ msgstr ""
 "若您遇到 PDF 渲染問題，可以在此變更設定以移除部分不確定支援的元素，或甚至選擇"
 "顯示 HTML 程式碼（有利於除錯用途）。"
 
-#: sasoEventtickets_Options.php:507
+#: sasoEventtickets_Options.php:540
 msgid "No HTML strip"
 msgstr "不過濾 HTML"
 
-#: sasoEventtickets_Options.php:507
+#: sasoEventtickets_Options.php:540
 msgid "Remove unsupported HTML (default)"
 msgstr "移除不支援的 HTML (預設)"
 
-#: sasoEventtickets_Options.php:507
+#: sasoEventtickets_Options.php:540
 msgid "Show HTML Tags as text (Debugging)"
 msgstr "將 HTML 標籤顯示為純文字（除錯用）"
 
-#: sasoEventtickets_Options.php:508
+#: sasoEventtickets_Options.php:541
 msgid "Display product variant name"
 msgstr "顯示商品變體名稱"
 
-#: sasoEventtickets_Options.php:508
+#: sasoEventtickets_Options.php:541
 msgid ""
 "If active, the variant name(s) will be display below the title without its "
 "variant id. Just the variant value. If more than one variant is choosen, "
@@ -3742,53 +3906,53 @@ msgstr ""
 "如果啟用，變體名稱將會顯示於標題下方，但不包含其變體編號，僅顯示變體值。如果"
 "選擇了多個變體，則分隔符將為空白字元。"
 
-#: sasoEventtickets_Options.php:509
+#: sasoEventtickets_Options.php:542
 msgid "Display the short description of the product on the ticket"
 msgstr "在票券上顯示商品的簡短描述"
 
-#: sasoEventtickets_Options.php:509 sasoEventtickets_Options.php:510
+#: sasoEventtickets_Options.php:542 sasoEventtickets_Options.php:543
 msgid "If active, it will be printed on the ticket detail view."
 msgstr "如果啟用，將會列印於票券詳細資料檢視上。"
 
-#: sasoEventtickets_Options.php:510
+#: sasoEventtickets_Options.php:543
 msgid "Display the customer note of the order on the ticket"
 msgstr "在票券上顯示訂單的客戶備註"
 
-#: sasoEventtickets_Options.php:511
+#: sasoEventtickets_Options.php:544
 msgid "Hide the customer name and address on the ticket"
 msgstr "隱藏票券上的客戶姓名與地址"
 
-#: sasoEventtickets_Options.php:511
+#: sasoEventtickets_Options.php:544
 msgid ""
 "If active, it will not print the customer information on the ticket detail "
 "view."
 msgstr "如果啟用，將不會在票券詳細資料檢視上列印客戶資訊。"
 
-#: sasoEventtickets_Options.php:512
+#: sasoEventtickets_Options.php:545
 msgid "Hide the payment method on the ticket"
 msgstr "隱藏票券上的付款方式"
 
-#: sasoEventtickets_Options.php:512
+#: sasoEventtickets_Options.php:545
 msgid ""
 "If active, it will not print the payment details on the ticket detail view."
 msgstr "如果啟用，將不會在票券詳細資料檢視上列印付款明細。"
 
-#: sasoEventtickets_Options.php:513 sasoEventtickets_Options.php:813
+#: sasoEventtickets_Options.php:546 sasoEventtickets_Options.php:846
 msgid "Hide your ticket price."
 msgstr "隱藏您的票券價格。"
 
-#: sasoEventtickets_Options.php:513
+#: sasoEventtickets_Options.php:546
 msgid ""
 "If active, the ticket price will not be displayed on the ticket and the PDF "
 "ticket. The ticket scanner will still display the price."
 msgstr ""
 "如果啟用，票券價格將不會顯示於票券和 PDF 票券上。票券掃描器仍會顯示價格。"
 
-#: sasoEventtickets_Options.php:515
+#: sasoEventtickets_Options.php:548
 msgid "Display the add ons of the purchased items of the order on the ticket"
 msgstr "在票券上顯示訂單中購買品項的加購項目"
 
-#: sasoEventtickets_Options.php:515
+#: sasoEventtickets_Options.php:548
 msgid ""
 "If active, it will print all the add on products of the order on the ticket. "
 "You can use the woocommerce (from another plugin) function "
@@ -3799,50 +3963,50 @@ msgstr ""
 "其他外掛）函式 'wc_product_addons_get_product_addons'，則可使用它，否則預設範"
 "本會逐一處理 meta 屬性 '_product_addons'。"
 
-#: sasoEventtickets_Options.php:516
+#: sasoEventtickets_Options.php:549
 msgid "Display the purchased items of the order on the ticket"
 msgstr "在票券上顯示訂單的購買品項"
 
-#: sasoEventtickets_Options.php:516
+#: sasoEventtickets_Options.php:549
 msgid ""
 "If active, it will print all the products of the order on the ticket. The "
 "ticket product will be excluded from the list."
 msgstr ""
 "如果啟用，將會把訂單中的所有產品列印於票券上。票券產品本身會從清單中排除。"
 
-#: sasoEventtickets_Options.php:517
+#: sasoEventtickets_Options.php:550
 msgid "Display the quantity of the purchased item on the ticket."
 msgstr "在票券上顯示購買品項的數量。"
 
-#: sasoEventtickets_Options.php:517
+#: sasoEventtickets_Options.php:550
 msgid ""
 "If active, it will print the amount of the purchased tickets on the ticket."
 msgstr "如果啟用，將會把已購買的票券數量列印於票券上。"
 
-#: sasoEventtickets_Options.php:518
+#: sasoEventtickets_Options.php:551
 msgid "Display the ticket list name on the ticket."
 msgstr "在票券上顯示票券清單名稱。"
 
-#: sasoEventtickets_Options.php:518
+#: sasoEventtickets_Options.php:551
 msgid "If active, it will print the name of the ticket list."
 msgstr "如果啟用，將會列印票券清單的名稱。"
 
-#: sasoEventtickets_Options.php:519
+#: sasoEventtickets_Options.php:552
 msgid "Display the ticket list description on the ticket."
 msgstr "在票券上顯示票券清單描述。"
 
-#: sasoEventtickets_Options.php:519
+#: sasoEventtickets_Options.php:552
 msgid ""
 "If active, it will print the description of the ticket list on the ticket."
 msgstr "如果啟用，將會把票券清單的描述列印於票券上。"
 
-#: sasoEventtickets_Options.php:520
+#: sasoEventtickets_Options.php:553
 msgid ""
 "Text that will be added to the PDF if the option <b>'Display the quantity of "
 "the purchased tickets'</b> is activated."
 msgstr "若啟用了「顯示已購買票券數量」選項,將加入至 PDF 的文字。"
 
-#: sasoEventtickets_Options.php:520
+#: sasoEventtickets_Options.php:553
 msgid ""
 "If left empty, default will be '{TICKET_POSITION} of {TICKET_TOTAL_AMOUNT} "
 "Tickets'. {TICKET_POSITION} will be replaced with the position within the "
@@ -3853,15 +4017,15 @@ msgstr ""
 "{TICKET_POSITION} 會替換為該品項購買數量中的位置，{TICKET_TOTAL_AMOUNT} 會替"
 "換為該訂單購買的票券數量。"
 
-#: sasoEventtickets_Options.php:520
+#: sasoEventtickets_Options.php:553
 msgid "{TICKET_POSITION} of {TICKET_TOTAL_AMOUNT} Tickets"
 msgstr "第 {TICKET_POSITION} 張,共 {TICKET_TOTAL_AMOUNT} 張票券"
 
-#: sasoEventtickets_Options.php:521
+#: sasoEventtickets_Options.php:554
 msgid "Display the registered user value on the ticket."
 msgstr "在票券上顯示已註冊的使用者值。"
 
-#: sasoEventtickets_Options.php:521
+#: sasoEventtickets_Options.php:554
 msgid ""
 "If active, it will print the registered user value on the ticket. The value "
 "and the label for it are only displayed, if the registered user value is not "
@@ -3870,112 +4034,112 @@ msgstr ""
 "如果啟用，將會把已註冊使用者的值列印於票券上。只有在已註冊使用者值不為空時，"
 "才會顯示該值及其標籤。"
 
-#: sasoEventtickets_Options.php:522
+#: sasoEventtickets_Options.php:555
 msgid "Hide your wordpress name"
 msgstr "隱藏您的 WordPress 網站名稱"
 
-#: sasoEventtickets_Options.php:522 sasoEventtickets_Options.php:810
+#: sasoEventtickets_Options.php:555 sasoEventtickets_Options.php:843
 msgid "If active, it will not display the wordpress name."
 msgstr "如果啟用，將不會顯示 WordPress 名稱。"
 
-#: sasoEventtickets_Options.php:523
+#: sasoEventtickets_Options.php:556
 msgid "Hide your blog description"
 msgstr "隱藏您的網站說明"
 
-#: sasoEventtickets_Options.php:523 sasoEventtickets_Options.php:811
+#: sasoEventtickets_Options.php:556 sasoEventtickets_Options.php:844
 msgid "If active, it will not display the wordpress description."
 msgstr "如果啟用，將不會顯示 WordPress 描述。"
 
-#: sasoEventtickets_Options.php:524
+#: sasoEventtickets_Options.php:557
 msgid "Hide your wordpress URL"
 msgstr "隱藏您的 WordPress 網址"
 
-#: sasoEventtickets_Options.php:524 sasoEventtickets_Options.php:812
+#: sasoEventtickets_Options.php:557 sasoEventtickets_Options.php:845
 msgid "If active, it will not display the wordpress URL."
 msgstr "如果啟用，將不會顯示 WordPress 網址。"
 
-#: sasoEventtickets_Options.php:525
+#: sasoEventtickets_Options.php:558
 msgid "You can display additional text on the PDF ticket"
 msgstr "您可以在 PDF 票券上顯示額外的文字"
 
-#: sasoEventtickets_Options.php:525
+#: sasoEventtickets_Options.php:558
 msgid ""
 "If you enter text here, then it will be added to the PDF ticket at the "
 "bottom part. You can add some corporate details if needed."
 msgstr ""
 "若您在此輸入文字，將會附加至 PDF 票券的底部。視需要可加入一些公司資訊。"
 
-#: sasoEventtickets_Options.php:526
+#: sasoEventtickets_Options.php:559
 msgid "Display a small logo (max. 300x300px) at the bottom in the center"
 msgstr "在底部中央顯示小型標誌（最大 300x300 像素）"
 
-#: sasoEventtickets_Options.php:526
+#: sasoEventtickets_Options.php:559
 msgid "If a media file is chosen, the logo will be placed on the ticket PDF."
 msgstr "如果選擇了媒體檔案，標誌將會放置在票券 PDF 上。"
 
-#: sasoEventtickets_Options.php:529
+#: sasoEventtickets_Options.php:562
 msgid "Choose logo for the ticket PDF"
 msgstr "選擇票券 PDF 的標誌"
 
-#: sasoEventtickets_Options.php:531
+#: sasoEventtickets_Options.php:564
 msgid ""
 "Too big! Choose an image with smaller size. Max 300px width, otherwise it "
 "will look not good on your ticket."
 msgstr ""
 "太大了！請選擇尺寸較小的圖片。最大寬度 300px，否則在您的票券上會顯示不佳。"
 
-#: sasoEventtickets_Options.php:535
+#: sasoEventtickets_Options.php:568
 msgid "Display a banner image at the top of the PDF"
 msgstr "在 PDF 頂端顯示橫幅圖片"
 
-#: sasoEventtickets_Options.php:535
+#: sasoEventtickets_Options.php:568
 msgid "If a media file is chosen, the banner will be placed on the ticket PDF."
 msgstr "如果選擇了媒體檔案，橫幅將會放置在票券 PDF 上。"
 
-#: sasoEventtickets_Options.php:538
+#: sasoEventtickets_Options.php:571
 msgid "Choose banner image for the ticket PDF"
 msgstr "選擇票券 PDF 的橫幅圖片"
 
-#: sasoEventtickets_Options.php:540
+#: sasoEventtickets_Options.php:573
 msgid ""
 "Too small! Choose an image with bigger size. Min 600px width, otherwise it "
 "will look not good on your ticket."
 msgstr ""
 "太小了！請選擇尺寸較大的圖片。最小寬度 600px，否則在您的票券上會顯示不佳。"
 
-#: sasoEventtickets_Options.php:545
+#: sasoEventtickets_Options.php:578
 msgid "Display a background image at the center of the PDF"
 msgstr "在 PDF 中央顯示背景圖片"
 
-#: sasoEventtickets_Options.php:545
+#: sasoEventtickets_Options.php:578
 msgid "If a media file is chosen, the image will be placed on the ticket PDF."
 msgstr "如果選擇了媒體檔案，圖片將會放置在票券 PDF 上。"
 
-#: sasoEventtickets_Options.php:547
+#: sasoEventtickets_Options.php:580
 msgid "Choose background image for the ticket PDF"
 msgstr "選擇票券 PDF 的背景圖片"
 
-#: sasoEventtickets_Options.php:551
+#: sasoEventtickets_Options.php:584
 msgid "Attach additional PDF to the PDF ticket"
 msgstr "將附加 PDF 附加至票券 PDF"
 
-#: sasoEventtickets_Options.php:551
+#: sasoEventtickets_Options.php:584
 msgid "If a PDF file is chosen, the PDF will be attached to the PDF ticket."
 msgstr "若選擇了 PDF 檔案,該 PDF 將會附加到 PDF 票券中。"
 
-#: sasoEventtickets_Options.php:554
+#: sasoEventtickets_Options.php:587
 msgid "Choose PDF to be added to the ticket PDF"
 msgstr "選擇要加入票券 PDF 的 PDF 檔案"
 
-#: sasoEventtickets_Options.php:561
+#: sasoEventtickets_Options.php:594
 msgid "Seating Plan settings"
 msgstr "座位圖設定"
 
-#: sasoEventtickets_Options.php:572
+#: sasoEventtickets_Options.php:605
 msgid "Show seating plan link in shop overview"
 msgstr ""
 
-#: sasoEventtickets_Options.php:573
+#: sasoEventtickets_Options.php:606
 msgid ""
 "If active, simple products with a seating plan show the seat selector (and "
 "'open seating plan' link) directly in the shop overview. Deactivate to hide "
@@ -3983,32 +4147,32 @@ msgid ""
 "first, then choose a seat."
 msgstr ""
 
-#: sasoEventtickets_Options.php:580
+#: sasoEventtickets_Options.php:613
 msgid "Seat reservation timeout (minutes)"
 msgstr "座位保留逾時(分鐘)"
 
-#: sasoEventtickets_Options.php:581
+#: sasoEventtickets_Options.php:614
 msgid ""
 "How long a seat is reserved for a customer before it becomes available "
 "again. Default is 15 minutes."
 msgstr "顧客保留座位後,經過幾分鐘該座位會重新釋出。預設為 15 分鐘。"
 
-#: sasoEventtickets_Options.php:586 sasoEventtickets_Options.php:587
-#: sasoEventtickets_Options.php:588 sasoEventtickets_Options.php:589
-#: sasoEventtickets_Options.php:590 sasoEventtickets_Options.php:591
-#: sasoEventtickets_Options.php:592
+#: sasoEventtickets_Options.php:619 sasoEventtickets_Options.php:620
+#: sasoEventtickets_Options.php:621 sasoEventtickets_Options.php:622
+#: sasoEventtickets_Options.php:623 sasoEventtickets_Options.php:624
+#: sasoEventtickets_Options.php:625
 msgid "minutes"
 msgstr "分鐘"
 
-#: sasoEventtickets_Options.php:588
+#: sasoEventtickets_Options.php:621
 msgid "default"
 msgstr "預設"
 
-#: sasoEventtickets_Options.php:598
+#: sasoEventtickets_Options.php:631
 msgid "Mark seats as sold from this order status"
 msgstr "從這個訂單狀態起將座位標示為已售"
 
-#: sasoEventtickets_Options.php:599
+#: sasoEventtickets_Options.php:632
 msgid ""
 "A seat becomes red on the seat map as soon as the ticket number is created - "
 "with payment methods that take days (cash voucher, bank transfer) the seat "
@@ -4020,31 +4184,31 @@ msgstr ""
 "轉帳），在此之前座位對其他人仍顯示為可選。在此選擇一個訂單狀態，座位便從該狀"
 "態起被佔用，與票號何時產生無關。維持預設即保留原有行為。"
 
-#: sasoEventtickets_Options.php:604
+#: sasoEventtickets_Options.php:637
 msgid "When the ticket number is created (default)"
 msgstr "產生票號時（預設）"
 
-#: sasoEventtickets_Options.php:605
+#: sasoEventtickets_Options.php:638
 msgid "Pending payment"
 msgstr "等待付款"
 
-#: sasoEventtickets_Options.php:606
+#: sasoEventtickets_Options.php:639
 msgid "On hold"
 msgstr "保留中"
 
-#: sasoEventtickets_Options.php:607
+#: sasoEventtickets_Options.php:640
 msgid "Processing"
 msgstr "處理中"
 
-#: sasoEventtickets_Options.php:608
+#: sasoEventtickets_Options.php:641
 msgid "Completed"
 msgstr "已完成"
 
-#: sasoEventtickets_Options.php:614
+#: sasoEventtickets_Options.php:647
 msgid "Hide seat reservation expiration time"
 msgstr "隱藏座位保留到期時間"
 
-#: sasoEventtickets_Options.php:615
+#: sasoEventtickets_Options.php:648
 msgid ""
 "If active, the countdown timer showing when the seat reservation expires "
 "will be hidden. This can help prevent automated bots from exploiting the "
@@ -4053,11 +4217,11 @@ msgstr ""
 "如果啟用，顯示座位預訂何時到期的倒數計時器將會被隱藏。這有助於防止自動化機器"
 "人濫用預訂系統。"
 
-#: sasoEventtickets_Options.php:621
+#: sasoEventtickets_Options.php:654
 msgid "Lock selected seats (no deselection)"
 msgstr "鎖定已選座位（不可取消選取）"
 
-#: sasoEventtickets_Options.php:622
+#: sasoEventtickets_Options.php:655
 msgid ""
 "If active, once a seat is selected it cannot be deselected by clicking on it "
 "again. Only replacement by selecting another seat is possible. Useful when "
@@ -4066,11 +4230,11 @@ msgstr ""
 "如果啟用，一旦選定座位後，再次點選將無法取消選擇。只能透過選擇其他座位來替"
 "換。這在與需要時間同步的第三方系統整合時很有用。"
 
-#: sasoEventtickets_Options.php:628
+#: sasoEventtickets_Options.php:661
 msgid "Auto-remove cart items with expired seat reservations"
 msgstr "自動移除購物車中已過期的座位預約"
 
-#: sasoEventtickets_Options.php:629
+#: sasoEventtickets_Options.php:662
 msgid ""
 "If active, cart items with expired seat reservations will be automatically "
 "removed from the cart. This prevents accidental purchases without selected "
@@ -4079,11 +4243,11 @@ msgstr ""
 "如果啟用，購物車中已過期的座位預訂將會自動從購物車中移除。這可防止在未選擇座"
 "位的情況下發生意外購買。"
 
-#: sasoEventtickets_Options.php:635
+#: sasoEventtickets_Options.php:668
 msgid "Create separate cart items for each seat"
 msgstr "為每個座位建立獨立的購物車項目"
 
-#: sasoEventtickets_Options.php:636
+#: sasoEventtickets_Options.php:669
 msgid ""
 "If active, each seat selection creates a separate cart item (quantity 1). If "
 "inactive (default), seats are combined in one cart item like the date picker."
@@ -4091,11 +4255,11 @@ msgstr ""
 "如果啟用，每次選擇座位都會建立一個獨立的購物車項目（數量 1）。如果停用（預"
 "設），則座位會像日期選擇器一樣合併在同一個購物車項目中。"
 
-#: sasoEventtickets_Options.php:642
+#: sasoEventtickets_Options.php:675
 msgid "Reserve seat only when adding to cart"
 msgstr "僅在加入購物車時保留座位"
 
-#: sasoEventtickets_Options.php:643
+#: sasoEventtickets_Options.php:676
 msgid ""
 "If active, seats are only reserved when adding to cart (not when selecting "
 "in the seat map). This reduces unnecessary reservations but increases the "
@@ -4104,11 +4268,11 @@ msgstr ""
 "如果啟用，座位僅在加入購物車時預訂（而非在座位圖中選擇時）。這可減少不必要的"
 "預訂，但會增加座位變得不可用的風險。"
 
-#: sasoEventtickets_Options.php:649
+#: sasoEventtickets_Options.php:682
 msgid "Heartbeat stale timeout (seconds)"
 msgstr "Heartbeat 逾時秒數"
 
-#: sasoEventtickets_Options.php:650
+#: sasoEventtickets_Options.php:683
 msgid ""
 "If a user's browser stops sending heartbeats (e.g., closed tab), consider "
 "their seat reservation as stale/free after this many seconds. Set to 0 to "
@@ -4117,70 +4281,70 @@ msgstr ""
 "如果使用者的瀏覽器停止傳送心跳（例如關閉分頁），請在經過這麼多秒後將其座位預"
 "訂視為過期／釋出。設為 0 表示停用（僅使用一般到期機制）。預設值：60 秒。"
 
-#: sasoEventtickets_Options.php:654
+#: sasoEventtickets_Options.php:687
 msgid "Disabled (use regular expiration)"
 msgstr "停用（使用一般的到期設定）"
 
-#: sasoEventtickets_Options.php:655
+#: sasoEventtickets_Options.php:688
 msgid "30 seconds"
 msgstr "30 秒"
 
-#: sasoEventtickets_Options.php:656
+#: sasoEventtickets_Options.php:689
 msgid "60 seconds (default)"
 msgstr "60 秒（預設）"
 
-#: sasoEventtickets_Options.php:657
+#: sasoEventtickets_Options.php:690
 msgid "90 seconds"
 msgstr "90 秒"
 
-#: sasoEventtickets_Options.php:658
+#: sasoEventtickets_Options.php:691
 msgid "120 seconds"
 msgstr "120 秒"
 
-#: sasoEventtickets_Options.php:663
+#: sasoEventtickets_Options.php:696
 msgid "Hide seating plan name in ticket scanner"
 msgstr "隱藏票券掃描器中的座位圖名稱"
 
-#: sasoEventtickets_Options.php:664
+#: sasoEventtickets_Options.php:697
 msgid ""
 "If active, the seating plan name will not be displayed in the ticket "
 "scanner. Only the seat label and category will be shown."
 msgstr "如果啟用，票券掃描器上將不會顯示座位圖名稱。僅顯示座位標籤和類別。"
 
-#: sasoEventtickets_Options.php:670
+#: sasoEventtickets_Options.php:703
 msgid "Show seat description in ticket scanner"
 msgstr "在票券掃描器中顯示座位說明"
 
-#: sasoEventtickets_Options.php:671
+#: sasoEventtickets_Options.php:704
 msgid ""
 "If active, the seat description will be displayed in the ticket scanner when "
 "scanning a ticket."
 msgstr "如果啟用，座位描述將會在掃描票券時顯示於票券掃描器上。"
 
-#: sasoEventtickets_Options.php:677
+#: sasoEventtickets_Options.php:710
 msgid "Show seat description on ticket (PDF/Designer)"
 msgstr "在票券（PDF／設計工具）上顯示座位說明"
 
-#: sasoEventtickets_Options.php:678
+#: sasoEventtickets_Options.php:711
 msgid ""
 "If active, the seat description will be displayed on the ticket PDF and "
 "ticket detail page."
 msgstr "如果啟用，座位描述將會顯示於票券 PDF 和票券詳細資料頁面上。"
 
-#: sasoEventtickets_Options.php:684
+#: sasoEventtickets_Options.php:717
 msgid "Show seat description in cart"
 msgstr "在購物車中顯示座位說明"
 
-#: sasoEventtickets_Options.php:685
+#: sasoEventtickets_Options.php:718
 msgid ""
 "If active, the seat description will be displayed in the cart and checkout."
 msgstr "如果啟用，座位描述將會顯示於購物車和結帳頁面。"
 
-#: sasoEventtickets_Options.php:691
+#: sasoEventtickets_Options.php:724
 msgid "Confirm seat selection automatically once complete"
 msgstr ""
 
-#: sasoEventtickets_Options.php:692
+#: sasoEventtickets_Options.php:725
 msgid ""
 "If active, the seat map confirms the selection as soon as the customer has "
 "picked the number of seats matching the product quantity - no need to tap "
@@ -4188,22 +4352,22 @@ msgid ""
 "are confirmed."
 msgstr ""
 
-#: sasoEventtickets_Options.php:698
+#: sasoEventtickets_Options.php:731
 msgid "Show seat description in seating plan chooser"
 msgstr "在座位圖選擇器中顯示座位說明"
 
-#: sasoEventtickets_Options.php:699
+#: sasoEventtickets_Options.php:732
 msgid ""
 "If active, the seat description will be displayed when hovering or selecting "
 "a seat in the seating plan on the product page."
 msgstr ""
 "如果啟用，在產品頁面將游標懸停或選擇座位時，座位描述將會顯示於座位圖中。"
 
-#: sasoEventtickets_Options.php:703
+#: sasoEventtickets_Options.php:736
 msgid "Ticket Designer"
 msgstr "票券設計工具"
 
-#: sasoEventtickets_Options.php:703
+#: sasoEventtickets_Options.php:736
 msgid ""
 "You can design your ticket look & feel. You are able to preview your ticket "
 "design within the second ticket design textarea. This template will be used "
@@ -4212,11 +4376,11 @@ msgstr ""
 "您可以設計票券的外觀與風格。您可以在第二個票券設計文字區中預覽您的票券設計。"
 "此範本將用於票券詳細檢視與票券 PDF。"
 
-#: sasoEventtickets_Options.php:704
+#: sasoEventtickets_Options.php:737
 msgid "Use the default template for the ticket"
 msgstr "使用票券的預設範本"
 
-#: sasoEventtickets_Options.php:704
+#: sasoEventtickets_Options.php:737
 msgid ""
 "If active, then the ticket template code will not be used. Best for "
 "beginners, who do not want to adjust the ticket template code. If the ticket "
@@ -4225,7 +4389,7 @@ msgstr ""
 "啟用後，將不會使用票券模板代碼。適合不想調整票券模板代碼的初學者使用。若票券"
 "模板代碼為空，則會使用預設的模板代碼。"
 
-#: sasoEventtickets_Options.php:705
+#: sasoEventtickets_Options.php:738
 msgid ""
 "The plugin is using the Twig template engine (3.22.0). This is a well "
 "documented tempklate engine that gives you a great freedom.<br><a "
@@ -4236,22 +4400,22 @@ msgstr ""
 "度。<br><a target=\"_blank\" href=\"https://twig.symfony.com/doc/3.x/\">開啟 "
 "Twig 說明文件</a>"
 
-#: sasoEventtickets_Options.php:706
+#: sasoEventtickets_Options.php:739
 msgid "Do not use padding within the PDF ticket"
 msgstr "不要在 PDF 票券中使用內距"
 
-#: sasoEventtickets_Options.php:706 sasoEventtickets_Options.php:716
+#: sasoEventtickets_Options.php:739 sasoEventtickets_Options.php:749
 msgid ""
 "If active, then the PDF content will start directly from the beginning of "
 "the paper. You need to add your own padding and margin within the template."
 msgstr ""
 "啟用後，PDF 內容將直接從紙張邊緣開始列印。您需要在模板內自行加入內距與邊界。"
 
-#: sasoEventtickets_Options.php:707
+#: sasoEventtickets_Options.php:740
 msgid "Full bleed mode (no margins at all)"
 msgstr "出血模式(完全不留邊距)"
 
-#: sasoEventtickets_Options.php:707
+#: sasoEventtickets_Options.php:740
 msgid ""
 "If active, removes ALL margins, paddings and cell spacings from the PDF. Use "
 "this for edge-to-edge background images. Requires 'Do not use padding' to be "
@@ -4260,11 +4424,11 @@ msgstr ""
 "如果啟用，將會從 PDF 中移除所有邊距、內距和儲存格間距。用於邊對邊的背景圖片。"
 "需要同時啟用「不使用內距」。警告：這可能會影響現有的票券設計！"
 
-#: sasoEventtickets_Options.php:708
+#: sasoEventtickets_Options.php:741
 msgid "Ticket background color"
 msgstr "票券背景顏色"
 
-#: sasoEventtickets_Options.php:708
+#: sasoEventtickets_Options.php:741
 msgid ""
 "This color will be used as the background color for the ticket PDF. Useful "
 "when you don't have a background image or as a fallback. Leave empty or "
@@ -4273,12 +4437,12 @@ msgstr ""
 "此顏色將作為票券 PDF 的背景顏色。當您沒有背景圖片或作為備用時非常實用。若不使"
 "用背景顏色,請留空或填入白色 (#FFFFFF)。"
 
-#: sasoEventtickets_Options.php:709 sasoEventtickets_Options.php:772
+#: sasoEventtickets_Options.php:742 sasoEventtickets_Options.php:805
 msgid "BETA Use RTL for PDF"
 msgstr "BETA 為 PDF 使用 RTL"
 
-#: sasoEventtickets_Options.php:709 sasoEventtickets_Options.php:719
-#: sasoEventtickets_Options.php:772
+#: sasoEventtickets_Options.php:742 sasoEventtickets_Options.php:752
+#: sasoEventtickets_Options.php:805
 msgid ""
 "This feature is in Beta. This means, good results are not guaranteed, still "
 "optimizing this. If active, the PDF will be generated with RTL option active."
@@ -4286,46 +4450,46 @@ msgstr ""
 "此功能為 Beta 版。這表示尚無法保證完美結果,仍在持續優化中。若啟用,PDF 將以 "
 "RTL 選項產生。"
 
-#: sasoEventtickets_Options.php:710 sasoEventtickets_Options.php:773
+#: sasoEventtickets_Options.php:743 sasoEventtickets_Options.php:806
 msgid "Size in mm for the width"
 msgstr "寬度大小(單位:mm)"
 
-#: sasoEventtickets_Options.php:710
+#: sasoEventtickets_Options.php:743
 msgid ""
 "Will be used to set the width of the PDF. If empty or zero or lower than 20, "
 "the default of 210 will be used."
 msgstr "用於設定 PDF 的寬度。若留空、為 0 或低於 20，將使用預設值 210。"
 
-#: sasoEventtickets_Options.php:711 sasoEventtickets_Options.php:774
+#: sasoEventtickets_Options.php:744 sasoEventtickets_Options.php:807
 msgid "Size in mm for the height"
 msgstr "高度大小(單位:mm)"
 
-#: sasoEventtickets_Options.php:711
+#: sasoEventtickets_Options.php:744
 msgid ""
 "Will be used to set the height of the PDF. If empty or zero or lower than "
 "20, the default of 297 will be used."
 msgstr "用於設定 PDF 的高度。若留空、為 0 或低於 20，將使用預設值 297。"
 
-#: sasoEventtickets_Options.php:712 sasoEventtickets_Options.php:775
+#: sasoEventtickets_Options.php:745 sasoEventtickets_Options.php:808
 msgid "Size for the QR code image on the PDF"
 msgstr "PDF 上 QR code 圖片的大小"
 
-#: sasoEventtickets_Options.php:712 sasoEventtickets_Options.php:722
-#: sasoEventtickets_Options.php:775
+#: sasoEventtickets_Options.php:745 sasoEventtickets_Options.php:755
+#: sasoEventtickets_Options.php:808
 msgid ""
 "Will be used to set the width and height of the QR code image on the PDF "
 "ticket. If empty or zero, the default of 50 will be used."
 msgstr ""
 "用於設定 PDF 票券上 QR Code 圖片的寬度與高度。若留空或為 0，將使用預設值 50。"
 
-#: sasoEventtickets_Options.php:713
+#: sasoEventtickets_Options.php:746
 msgid ""
 "The TWIG HTML value for the ticket. Use <b>{QRCODE_INLINE}</b> to place the "
 "QR-Code anywhere"
 msgstr ""
 "票券的 TWIG HTML 值。使用 <b>{QRCODE_INLINE}</b> 將 QR Code 放置於任何位置"
 
-#: sasoEventtickets_Options.php:713
+#: sasoEventtickets_Options.php:746
 msgid ""
 "If left empty, default will be used. Check out this additional information "
 "about how you could use it: <a href=\"https://vollstart.com/posts/events/"
@@ -4336,30 +4500,30 @@ msgstr ""
 "vollstart.com/posts/events/documentation/option-wcticketdesignertemplate/\" "
 "target=\"_blank\">選項說明文件</a>"
 
-#: sasoEventtickets_Options.php:713 backend.js:2811
+#: sasoEventtickets_Options.php:746 backend.js:2811
 msgid ""
 "Fields that another plugin collects at checkout can be printed on the "
 "ticket. Use them in the ticket template like this:"
 msgstr "其他外掛在結帳時收集的欄位可以列印在票券上。在票券範本中這樣使用："
 
-#: sasoEventtickets_Options.php:713 backend.js:2810
+#: sasoEventtickets_Options.php:746 backend.js:2810
 msgctxt "title"
 msgid "Checkout fields of other plugins"
 msgstr "其他外掛的結帳欄位"
 
-#: sasoEventtickets_Options.php:715
+#: sasoEventtickets_Options.php:748
 msgid "Ticket Designer Test"
 msgstr "票券設計工具測試"
 
-#: sasoEventtickets_Options.php:716
+#: sasoEventtickets_Options.php:749
 msgid "Do not use padding within the <b>test</b> PDF ticket"
 msgstr "不要在 <b>測試用</b> PDF 票券中使用內距"
 
-#: sasoEventtickets_Options.php:717
+#: sasoEventtickets_Options.php:750
 msgid "Full bleed mode for <b>test</b> (no margins at all)"
 msgstr "為 <b>test</b> 啟用出血模式(完全不留邊距)"
 
-#: sasoEventtickets_Options.php:717
+#: sasoEventtickets_Options.php:750
 msgid ""
 "If active, removes ALL margins, paddings and cell spacings from the test "
 "PDF. Use this for edge-to-edge background images."
@@ -4367,45 +4531,45 @@ msgstr ""
 "如果啟用，將會從測試 PDF 中移除所有邊距、內距和儲存格間距。用於邊對邊的背景圖"
 "片。"
 
-#: sasoEventtickets_Options.php:718
+#: sasoEventtickets_Options.php:751
 msgid "Ticket background color for <b>test</b>"
 msgstr "<b>測試用</b>票券背景顏色"
 
-#: sasoEventtickets_Options.php:718
+#: sasoEventtickets_Options.php:751
 msgid ""
 "This color will be used as the background color for the test ticket PDF. "
 "Useful when you don't have a background image."
 msgstr "此顏色將作為測試票券 PDF 的背景顏色。當您沒有背景圖片時非常實用。"
 
-#: sasoEventtickets_Options.php:719
+#: sasoEventtickets_Options.php:752
 msgid "BETA Use RTL for PDF <b>test</b>"
 msgstr "BETA 為 PDF 使用 RTL <b>測試</b>"
 
-#: sasoEventtickets_Options.php:720
+#: sasoEventtickets_Options.php:753
 msgid "Size in mm for the width of the <b>test</b>"
 msgstr "<b>測試</b>的寬度大小(單位:mm)"
 
-#: sasoEventtickets_Options.php:720
+#: sasoEventtickets_Options.php:753
 msgid ""
 "Will be used to set the width of the PDF. If empty or zero, the default of "
 "80 will be used."
 msgstr "用於設定 PDF 的寬度。若留空或為 0，將使用預設值 80。"
 
-#: sasoEventtickets_Options.php:721
+#: sasoEventtickets_Options.php:754
 msgid "Size in mm for the height of the <b>test</b>"
 msgstr "<b>測試</b>的高度大小(單位:mm)"
 
-#: sasoEventtickets_Options.php:721
+#: sasoEventtickets_Options.php:754
 msgid ""
 "Will be used to set the height of the PDF. If empty or zero, the default of "
 "120 will be used."
 msgstr "用於設定 PDF 的高度。若留空或為 0，將使用預設值 120。"
 
-#: sasoEventtickets_Options.php:722
+#: sasoEventtickets_Options.php:755
 msgid "Size for the QR code image on the <b>test PDF</b>"
 msgstr "測試 PDF 上 QR code 圖片的大小"
 
-#: sasoEventtickets_Options.php:723
+#: sasoEventtickets_Options.php:756
 msgid ""
 "The template screen <b>test code</b> - TWIG HTML value for the testing the "
 "ticket. Use <b>{QRCODE_INLINE}</b> to place the QR-Code anywhere"
@@ -4413,7 +4577,7 @@ msgstr ""
 "<b>測試代碼</b>的樣板畫面 - 用於測試票券的 TWIG HTML 值。使用 "
 "<b>{QRCODE_INLINE}</b> 將 QR Code 放置於任何位置"
 
-#: sasoEventtickets_Options.php:723
+#: sasoEventtickets_Options.php:756
 msgid ""
 "Only for administrator role. Within the admin ticket detail view, you can "
 "start the ticket detail page to view this template code. The easiest way is "
@@ -4426,212 +4590,212 @@ msgstr ""
 "程式碼。最簡單的方式是在另一個瀏覽器視窗中開啟預覽。每當您修改並點擊離開文字"
 "區後,即可重新載入票券預覽視窗以查看變更效果。若留空,則會使用預設範本。"
 
-#: sasoEventtickets_Options.php:728
+#: sasoEventtickets_Options.php:761
 msgid "Ticket Translations"
 msgstr "票券翻譯"
 
-#: sasoEventtickets_Options.php:733
+#: sasoEventtickets_Options.php:766
 msgid "Ticket title"
 msgstr "票券標題"
 
-#: sasoEventtickets_Options.php:733
+#: sasoEventtickets_Options.php:766
 msgid "This is the title of the ticket"
 msgstr "這是票券的標題"
 
-#: sasoEventtickets_Options.php:734
+#: sasoEventtickets_Options.php:767
 msgid "Label 'EXPIRED' on the event date"
 msgstr "活動日期上的「已過期」標籤"
 
-#: sasoEventtickets_Options.php:734
+#: sasoEventtickets_Options.php:767
 msgid "EXPIRED"
 msgstr "已過期"
 
-#: sasoEventtickets_Options.php:735
+#: sasoEventtickets_Options.php:768
 msgid "Label 'Location' heading on for the event location"
 msgstr "活動地點的「地點」標題標籤"
 
-#: sasoEventtickets_Options.php:736
+#: sasoEventtickets_Options.php:769
 msgid "Label 'Seat' heading for the seat information"
 msgstr "座位資訊的「座位」標題標籤"
 
-#: sasoEventtickets_Options.php:737
+#: sasoEventtickets_Options.php:770
 msgid "Label 'Customer' heading on the customer details"
 msgstr "客戶詳細資料中標題為「客戶」的標籤"
 
-#: sasoEventtickets_Options.php:738
+#: sasoEventtickets_Options.php:771
 msgid "Label 'Payment details' heading on the payment details"
 msgstr "付款詳細資料的「付款詳細資料」標題標籤"
 
-#: sasoEventtickets_Options.php:738
+#: sasoEventtickets_Options.php:771
 msgid "Payment details"
 msgstr "付款明細"
 
-#: sasoEventtickets_Options.php:739
+#: sasoEventtickets_Options.php:772
 msgid "Label 'Order paid at' on the payment details"
 msgstr "付款詳細資料上的「訂單付款於」標籤"
 
-#: sasoEventtickets_Options.php:739
+#: sasoEventtickets_Options.php:772
 msgid "Order paid at:"
 msgstr "付款時間："
 
-#: sasoEventtickets_Options.php:740
+#: sasoEventtickets_Options.php:773
 msgid "Label 'Order completed at' on the payment details"
 msgstr "付款詳細資料上的「訂單完成於」標籤"
 
-#: sasoEventtickets_Options.php:740
+#: sasoEventtickets_Options.php:773
 msgid "Order completed at:"
 msgstr "訂單完成於:"
 
-#: sasoEventtickets_Options.php:741
+#: sasoEventtickets_Options.php:774
 msgid "Label 'Paid via' on the payment details"
 msgstr "付款詳細資料上的「付款方式」標籤"
 
-#: sasoEventtickets_Options.php:741
+#: sasoEventtickets_Options.php:774
 msgid "Paid via:"
 msgstr "付款方式："
 
-#: sasoEventtickets_Options.php:742
+#: sasoEventtickets_Options.php:775
 msgid "Label 'Free ticket' on the payment details"
 msgstr "付款詳細資料上的「免費票券」標籤"
 
-#: sasoEventtickets_Options.php:742
+#: sasoEventtickets_Options.php:775
 msgid "Free ticket"
 msgstr "免費票券"
 
-#: sasoEventtickets_Options.php:743
+#: sasoEventtickets_Options.php:776
 msgid "Label 'Coupon used' on the payment details"
 msgstr "付款明細中的標籤「已使用的優惠券」"
 
-#: sasoEventtickets_Options.php:743
+#: sasoEventtickets_Options.php:776
 msgid "It will display which coupon was used."
 msgstr "將會顯示使用了哪一張優惠券。"
 
-#: sasoEventtickets_Options.php:743
+#: sasoEventtickets_Options.php:776
 msgid "Coupon used:"
 msgstr "已使用優惠券："
 
-#: sasoEventtickets_Options.php:744
+#: sasoEventtickets_Options.php:777
 msgid "Label 'Ticket' for the ticket number"
 msgstr "票券編號的「票券」標籤"
 
-#: sasoEventtickets_Options.php:744 ticket_scanner.js:1480
+#: sasoEventtickets_Options.php:777 ticket_scanner.js:1638
 msgid "Ticket:"
 msgstr "票券:"
 
-#: sasoEventtickets_Options.php:745
+#: sasoEventtickets_Options.php:778
 msgid "Label 'Price' for the paid price"
 msgstr "已付價格的「價格」標籤"
 
-#: sasoEventtickets_Options.php:745
+#: sasoEventtickets_Options.php:778
 msgid "Price:"
 msgstr "價格："
 
-#: sasoEventtickets_Options.php:746
+#: sasoEventtickets_Options.php:779
 msgid "Label 'Original price' for the ticket number"
 msgstr "票券編號的「原價」標籤"
 
-#: sasoEventtickets_Options.php:746
+#: sasoEventtickets_Options.php:779
 msgid "Original price:"
 msgstr "原價："
 
-#: sasoEventtickets_Options.php:747
+#: sasoEventtickets_Options.php:780
 msgid "Label 'Ticket redeemed' for the customer notice"
 msgstr "客戶通知的「票券已兌換」標籤"
 
-#: sasoEventtickets_Options.php:747
+#: sasoEventtickets_Options.php:780
 msgid "Ticket redeemed"
 msgstr "票券已兌換"
 
-#: sasoEventtickets_Options.php:748
+#: sasoEventtickets_Options.php:781
 msgid "Label 'Redeemed at' for the customer notice"
 msgstr "客戶通知的「兌換時間」標籤"
 
-#: sasoEventtickets_Options.php:748
+#: sasoEventtickets_Options.php:781
 msgid "Last Redeemed:"
 msgstr "最後兌換："
 
-#: sasoEventtickets_Options.php:749
+#: sasoEventtickets_Options.php:782
 msgid "Label 'Ticket valid' for the customer notice"
 msgstr "客戶通知的「票券有效」標籤"
 
-#: sasoEventtickets_Options.php:749
+#: sasoEventtickets_Options.php:782
 msgid "Ticket valid"
 msgstr "票券有效"
 
-#: sasoEventtickets_Options.php:750
+#: sasoEventtickets_Options.php:783
 msgid "Label 'Refresh page' for the button"
 msgstr "按鈕的「重新整理頁面」標籤"
 
-#: sasoEventtickets_Options.php:750
+#: sasoEventtickets_Options.php:783
 msgid "Refresh page"
 msgstr "重新整理頁面"
 
-#: sasoEventtickets_Options.php:751
+#: sasoEventtickets_Options.php:784
 msgid ""
 "Label 'Do you want to redeem the ticket?' for the question to your client"
 msgstr "向客戶詢問的問題標籤「您要兌換票券嗎？」"
 
-#: sasoEventtickets_Options.php:751
+#: sasoEventtickets_Options.php:784
 msgid ""
 "Do you want to redeem the ticket? Typically this is done at the entrance. "
 "This will mark this ticket as redeemed."
 msgstr "您要兌換此票券嗎？通常在入場時執行。這會將此票券標記為已兌換。"
 
 #. translators: %s: default value
-#: sasoEventtickets_Options.php:752
+#: sasoEventtickets_Options.php:785
 #, php-format
 msgid "Label '%s' for the button to your client"
 msgstr "給客戶按鈕的標籤「%s」"
 
 #. translators: %s: default value
-#: sasoEventtickets_Options.php:752 sasoEventtickets_Ticket.php:2860
-#: sasoEventtickets_Ticket.php:3005
+#: sasoEventtickets_Options.php:785 sasoEventtickets_Ticket.php:2865
+#: sasoEventtickets_Ticket.php:3010
 msgid "Redeem Ticket"
 msgstr "兌換票券"
 
 #. translators: %s: default value
-#: sasoEventtickets_Options.php:753
+#: sasoEventtickets_Options.php:786
 #, php-format
 msgid "Label Error '%s' for the customer notice"
 msgstr "客戶通知的錯誤標籤「%s」"
 
 #. translators: %s: default value
-#: sasoEventtickets_Options.php:753 sasoEventtickets_Options.php:881
+#: sasoEventtickets_Options.php:786 sasoEventtickets_Options.php:914
 msgid "Ticket expired"
 msgstr "票券已過期"
 
 #. translators: %s: default value
-#: sasoEventtickets_Options.php:754
+#: sasoEventtickets_Options.php:787
 msgid "Label Error 'Ticket is STOLEN' for the customer notice"
 msgstr "客戶通知的錯誤標籤「票券已遭盜用」"
 
 #. translators: %s: default value
-#: sasoEventtickets_Options.php:754
+#: sasoEventtickets_Options.php:787
 msgid "Ticket is STOLEN"
 msgstr "票券已被盜用"
 
-#: sasoEventtickets_Options.php:755
+#: sasoEventtickets_Options.php:788
 msgid "Label Error 'Ticket is not valid' for the customer notice"
 msgstr "客戶通知的錯誤標籤「票券無效」"
 
-#: sasoEventtickets_Options.php:755
+#: sasoEventtickets_Options.php:788
 msgid "Ticket is not valid"
 msgstr "票券無效"
 
-#: sasoEventtickets_Options.php:756
+#: sasoEventtickets_Options.php:789
 msgid "Label Error 'Ticket number is wrong' for the customer notice"
 msgstr "客戶通知的錯誤標籤「票券編號錯誤」"
 
-#: sasoEventtickets_Options.php:756
+#: sasoEventtickets_Options.php:789
 msgid "Ticket number is wrong"
 msgstr "票券編號錯誤"
 
-#: sasoEventtickets_Options.php:757
+#: sasoEventtickets_Options.php:790
 msgid "Text for max redeem amount for the customer notice on the PDF ticket"
 msgstr "PDF 票券上顧客通知中「最大兌換數量」的文字"
 
 #. translators: %s: max amount ticket redeem
-#: sasoEventtickets_Options.php:757
+#: sasoEventtickets_Options.php:790
 #, php-format
 msgid ""
 "This text will be added to the PDF ticket only if the ticket can be redeemed "
@@ -4641,18 +4805,18 @@ msgstr ""
 "次數。"
 
 #. translators: %s: max amount ticket redeem
-#: sasoEventtickets_Options.php:757
+#: sasoEventtickets_Options.php:790
 #, php-format
 msgid "You can redeem this ticket <b>%s times</b> within the valid period."
 msgstr "您可以在有效期間內兌換此票券 <b>%s 次</b>。"
 
 #. translators: %s: max amount ticket redeem
-#: sasoEventtickets_Options.php:758
+#: sasoEventtickets_Options.php:791
 msgid "Text for redeemed amount for the customer notice on the ticket"
 msgstr "票券上顧客通知中「已兌換數量」的文字"
 
 #. translators: 1: amount redeemed ticket 2: max amount ticket redeem
-#: sasoEventtickets_Options.php:758
+#: sasoEventtickets_Options.php:791
 #, php-format
 msgid ""
 "This text will be added to the ticket scanner and ticket detail page view. "
@@ -4663,50 +4827,50 @@ msgstr ""
 "示!請使用 %1$s 與 %2$s 預留位置來顯示數量。"
 
 #. translators: 1: amount redeemed ticket 2: max amount ticket redeem
-#: sasoEventtickets_Options.php:758
+#: sasoEventtickets_Options.php:791
 #, php-format
 msgid "You have used this ticket %1$s of %2$s."
 msgstr "您已使用此票券 %1$s / %2$s 次。"
 
 #. translators: 1: amount redeemed ticket 2: max amount ticket redeem
-#: sasoEventtickets_Options.php:759
+#: sasoEventtickets_Options.php:792
 msgid "Label Error 'Event did not started yet' for the customer notice"
 msgstr "客戶通知的錯誤標籤「活動尚未開始」"
 
 #. translators: 1: amount redeemed ticket 2: max amount ticket redeem
-#: sasoEventtickets_Options.php:759
+#: sasoEventtickets_Options.php:792
 msgid "Event did not started yet"
 msgstr "活動尚未開始"
 
-#: sasoEventtickets_Options.php:760
+#: sasoEventtickets_Options.php:793
 msgid "Label Error 'Too late. Event started already' for the ticket scanner"
 msgstr "票券掃描器的錯誤標籤「太遲了。活動已開始」"
 
-#: sasoEventtickets_Options.php:760
+#: sasoEventtickets_Options.php:793
 msgid "Too late. Event started already"
 msgstr "時間已過。活動已開始"
 
-#: sasoEventtickets_Options.php:761
+#: sasoEventtickets_Options.php:794
 msgid "Label Error 'Too late. Event ended already' for the ticket scanner"
 msgstr "票券掃描器的錯誤標籤「太遲了。活動已結束」"
 
-#: sasoEventtickets_Options.php:761
+#: sasoEventtickets_Options.php:794
 msgid "Too late. Event ended already"
 msgstr "時間已過。活動已結束"
 
-#: sasoEventtickets_Options.php:762
+#: sasoEventtickets_Options.php:795
 msgid "Label User registered value on the ticket"
 msgstr "票券上的使用者註冊值標籤"
 
-#: sasoEventtickets_Options.php:762
+#: sasoEventtickets_Options.php:795
 msgid "User value:"
 msgstr "使用者值："
 
-#: sasoEventtickets_Options.php:766
+#: sasoEventtickets_Options.php:799
 msgid "Ticket Badge"
 msgstr "票券標籤"
 
-#: sasoEventtickets_Options.php:766
+#: sasoEventtickets_Options.php:799
 msgid ""
 "You can download a badge for each ticket. This badge can be give to your "
 "customer so they can wear it as a name badge. You can download the badge PDF "
@@ -4715,103 +4879,103 @@ msgstr ""
 "您可以為每張票券下載名牌。這個名牌可以提供給您的客戶，讓他們作為姓名吊牌佩"
 "戴。您可以在票券詳細檢視中下載名牌 PDF。"
 
-#: sasoEventtickets_Options.php:767
+#: sasoEventtickets_Options.php:800
 msgid "Show ticket badge download button on ticket detail page"
 msgstr "在票券詳細頁面顯示票券徽章下載按鈕"
 
-#: sasoEventtickets_Options.php:767
+#: sasoEventtickets_Options.php:800
 msgid ""
 "If active, it will display the ticket badge file download button on the "
 "ticket detail view."
 msgstr "如果啟用，將會在票券詳細資料檢視上顯示票券標章檔案下載按鈕。"
 
-#: sasoEventtickets_Options.php:768
+#: sasoEventtickets_Options.php:801
 msgid "Text that will be added as the ticket badge file download label"
 msgstr "將作為票券名牌檔案下載標籤的文字"
 
 #. translators: %s: default value
-#: sasoEventtickets_Options.php:768 sasoEventtickets_Options.php:787
+#: sasoEventtickets_Options.php:801 sasoEventtickets_Options.php:820
 #, php-format
 msgid "If left empty, default will be \"%s\""
 msgstr "若留空，預設為「%s」"
 
 #. translators: %s: default value
-#: sasoEventtickets_Options.php:768
+#: sasoEventtickets_Options.php:801
 msgid "Download ticket badge"
 msgstr "下載門票徽章"
 
 #. translators: %s: default value
-#: sasoEventtickets_Options.php:769
+#: sasoEventtickets_Options.php:802
 msgid "Attach the ticket badge download link to the WooCommerce mails"
 msgstr "將票券標籤下載連結附加至 WooCommerce 郵件"
 
 #. translators: %s: default value
-#: sasoEventtickets_Options.php:769
+#: sasoEventtickets_Options.php:802
 msgid "If active, the ticket badge download link will be added to the mails."
 msgstr "如果啟用，票券標章下載連結將會加入郵件中。"
 
-#: sasoEventtickets_Options.php:770
+#: sasoEventtickets_Options.php:803
 msgid "Attach the ticket badge file to the WooCommerce mails"
 msgstr "將票券標籤檔附加至 WooCommerce 郵件"
 
-#: sasoEventtickets_Options.php:770
+#: sasoEventtickets_Options.php:803
 msgid ""
 "If active, the ticket badge file will be added as an attachment to the mails."
 msgstr "如果啟用，票券標章檔案將會作為附件加入郵件中。"
 
-#: sasoEventtickets_Options.php:771
+#: sasoEventtickets_Options.php:804
 msgid ""
 "Attach all ticket badges of an order to the WooCommerce mails as one PDF"
 msgstr "將訂單中所有票券標籤合併為單一 PDF 附加至 WooCommerce 郵件"
 
-#: sasoEventtickets_Options.php:771
+#: sasoEventtickets_Options.php:804
 msgid ""
 "If active, the ticket badge files are merged into one PDF and will be added "
 "as an attachment to the mails."
 msgstr "如果啟用，票券標章檔案將會合併為單一 PDF，並作為附件加入郵件中。"
 
-#: sasoEventtickets_Options.php:773
+#: sasoEventtickets_Options.php:806
 msgid ""
 "Will be used to set the width of the PDF for the badge. If empty or zero, "
 "the default of 80 will be used."
 msgstr "用於設定名牌 PDF 的寬度。若留空或為 0，將使用預設值 80。"
 
-#: sasoEventtickets_Options.php:774
+#: sasoEventtickets_Options.php:807
 msgid ""
 "Will be used to set the height of the PDF for the badge. If empty or zero, "
 "the default of 120 will be used."
 msgstr "用於設定名牌 PDF 的高度。若留空或為 0，將使用預設值 120。"
 
-#: sasoEventtickets_Options.php:776
+#: sasoEventtickets_Options.php:809
 msgid "Display a background image image at the center of the PDF."
 msgstr "在 PDF 中央顯示背景圖片。"
 
-#: sasoEventtickets_Options.php:776 sasoEventtickets_Options.php:832
+#: sasoEventtickets_Options.php:809 sasoEventtickets_Options.php:865
 msgid ""
 "If a media file is choosen, the image will be placed on the ticket flyer."
 msgstr "如果選擇了媒體檔案，圖片將會放置在票券傳單上。"
 
-#: sasoEventtickets_Options.php:778
+#: sasoEventtickets_Options.php:811
 msgid "Choose background image for the ticket badge"
 msgstr "選擇票券標籤的背景圖片"
 
-#: sasoEventtickets_Options.php:782
+#: sasoEventtickets_Options.php:815
 msgid "The HTML value for the PDF"
 msgstr "PDF 的 HTML 值"
 
-#: sasoEventtickets_Options.php:782
+#: sasoEventtickets_Options.php:815
 msgid "If left empty, default will be used."
 msgstr "若留空，將使用預設值。"
 
-#: sasoEventtickets_Options.php:783
+#: sasoEventtickets_Options.php:816
 msgid "Possible Tags"
 msgstr "可用的標籤"
 
-#: sasoEventtickets_Options.php:785
+#: sasoEventtickets_Options.php:818
 msgid "Calendar file (ICS)"
 msgstr "行事曆檔 (ICS)"
 
-#: sasoEventtickets_Options.php:785
+#: sasoEventtickets_Options.php:818
 msgid ""
 "The ICS calendar file will cointain the event info and date (if added). This "
 "allows your customer to add the event easily from within the email to their "
@@ -4820,11 +4984,11 @@ msgstr ""
 "ICS 行事曆檔案將包含活動資訊與日期(若有加入)。這能讓您的顧客從電子郵件中輕鬆"
 "將活動加入行事曆。適用於大多數郵件用戶端。"
 
-#: sasoEventtickets_Options.php:786
+#: sasoEventtickets_Options.php:819
 msgid "Hide the ICS calendar file download button on ticket detail page"
 msgstr "隱藏票券詳細頁面上的 ICS 行事曆檔下載按鈕"
 
-#: sasoEventtickets_Options.php:786
+#: sasoEventtickets_Options.php:819
 msgid ""
 "If active, it will not display the calendar file download button on the "
 "ticket detail view. It will be only shown if the ticket product has a "
@@ -4833,22 +4997,22 @@ msgstr ""
 "如果啟用，將不會在票券詳細資料檢視上顯示行事曆檔案下載按鈕。僅在票券產品有設"
 "定開始日期時才會顯示。"
 
-#: sasoEventtickets_Options.php:787
+#: sasoEventtickets_Options.php:820
 msgid "Text that will be added as the ICS calendar file download label"
 msgstr "將作為 ICS 行事曆檔案下載標籤的文字"
 
 #. translators: %s: default value
-#: sasoEventtickets_Options.php:787
+#: sasoEventtickets_Options.php:820
 msgid "Download calendar file"
 msgstr "下載行事曆檔案"
 
 #. translators: %s: default value
-#: sasoEventtickets_Options.php:788
+#: sasoEventtickets_Options.php:821
 msgid "Attach the ICS calendar file to the WooCommerce mails"
 msgstr "將 ICS 行事曆檔附加至 WooCommerce 郵件"
 
 #. translators: %s: default value
-#: sasoEventtickets_Options.php:788
+#: sasoEventtickets_Options.php:821
 msgid ""
 "If active, the ICS calendar file will be added as an attachment to the mails "
 "(order complete, customer note, customer invoice and processing order)"
@@ -4856,57 +5020,57 @@ msgstr ""
 "如果啟用，ICS 行事曆檔案將會作為附件加入郵件中（訂單完成、客戶備註、客戶發票"
 "和處理中的訂單）"
 
-#: sasoEventtickets_Options.php:789
+#: sasoEventtickets_Options.php:822
 msgid "Show the event date on purchase order email"
 msgstr "在訂購確認電子郵件中顯示活動日期"
 
-#: sasoEventtickets_Options.php:789
+#: sasoEventtickets_Options.php:822
 msgid ""
 "If active and a date is set on the product, then it will display the date of "
 "the event on the purchase email to the client."
 msgstr "如果啟用且產品已設定日期，則會在購買郵件中向客戶顯示活動日期。"
 
-#: sasoEventtickets_Options.php:790
+#: sasoEventtickets_Options.php:823
 msgid "Show the event date on the product detail page for your customer"
 msgstr "在商品詳細頁面為顧客顯示活動日期"
 
-#: sasoEventtickets_Options.php:790
+#: sasoEventtickets_Options.php:823
 msgid ""
 "If active and a date is set on the product, then it will display the date of "
 "the event on the product detail page to the client."
 msgstr "如果啟用且產品已設定日期，則會在產品詳細頁面上向客戶顯示活動日期。"
 
-#: sasoEventtickets_Options.php:791
+#: sasoEventtickets_Options.php:824
 msgid "Hide the event date on the ticket"
 msgstr "隱藏票券上的活動日期"
 
-#: sasoEventtickets_Options.php:791
+#: sasoEventtickets_Options.php:824
 msgid "If active the event date is not shown on the ticket."
 msgstr "如果啟用，票券上將不會顯示活動日期。"
 
-#: sasoEventtickets_Options.php:792
+#: sasoEventtickets_Options.php:825
 msgid "Hide the seat information on the ticket"
 msgstr "隱藏票券上的座位資訊"
 
-#: sasoEventtickets_Options.php:792
+#: sasoEventtickets_Options.php:825
 msgid "If active the seat information is not shown on the ticket."
 msgstr "如果啟用，票券上將不會顯示座位資訊。"
 
-#: sasoEventtickets_Options.php:793
+#: sasoEventtickets_Options.php:826
 msgid "Email address for organizer entry"
 msgstr "主辦人項目的電子郵件地址"
 
-#: sasoEventtickets_Options.php:793
+#: sasoEventtickets_Options.php:826
 msgid ""
 "If set then the organizer tag will be added to the ICS file. The organizer "
 "name will be your website name"
 msgstr "若設定，ICS 檔案中將會加入主辦單位標籤。主辦單位名稱將使用您的網站名稱"
 
-#: sasoEventtickets_Options.php:797
+#: sasoEventtickets_Options.php:830
 msgid "Ticket Redirect"
 msgstr "票券重新導向"
 
-#: sasoEventtickets_Options.php:798
+#: sasoEventtickets_Options.php:831
 msgid ""
 "If you customer redeem their own ticket, you can redirect them to another "
 "page. For this, the feature 'Do not show the redeem button on the ticket "
@@ -4917,20 +5081,20 @@ msgstr ""
 "戶的票券詳細頁面顯示兌換按鈕」功能必須<strong>未</strong>勾選。<br>若您同時使"
 "用使用者重新導向，則此選項會優先採用！"
 
-#: sasoEventtickets_Options.php:801
+#: sasoEventtickets_Options.php:834
 msgid "Activate redirect the user after redeeming their own ticket."
 msgstr "啟用「在兌換自己的票券後重新導向使用者」。"
 
-#: sasoEventtickets_Options.php:801 sasoEventtickets_Options.php:906
+#: sasoEventtickets_Options.php:834 sasoEventtickets_Options.php:939
 msgid "If active, the user will be redirected to the URL your provide below."
 msgstr "啟用後，使用者將被重新導向至您在下方提供的URL。"
 
-#: sasoEventtickets_Options.php:802
+#: sasoEventtickets_Options.php:835
 msgid "URL to redirect the user, if the ticket was redeemed."
 msgstr "票券已兌換時，用來重新導向使用者的網址。"
 
-#: sasoEventtickets_Options.php:802 sasoEventtickets_Options.php:908
-#: sasoEventtickets_Options.php:912
+#: sasoEventtickets_Options.php:835 sasoEventtickets_Options.php:941
+#: sasoEventtickets_Options.php:945
 msgid ""
 "The URL can be relative like '/page/' or absolute 'https//domain/url/'."
 "<br>You can use these placeholder for your URL:<ul><li><b>{USERID}</b>: Will "
@@ -4950,169 +5114,169 @@ msgstr ""
 "li><li><b>{LIST_DESC}</b>:所指派列表的描述</li><li><a "
 "href='#replacementtags'>更多標籤請見此處</a></li></ul>"
 
-#: sasoEventtickets_Options.php:806
+#: sasoEventtickets_Options.php:839
 msgid "Event Flyer"
 msgstr "活動宣傳單"
 
-#: sasoEventtickets_Options.php:807
+#: sasoEventtickets_Options.php:840
 msgid ""
 "You can download a PDF flyer for your event within the product detail view. "
 "Control the components to be displayed."
 msgstr "您可以在產品詳細檢視中下載活動的 PDF 傳單，並控制要顯示的元件。"
 
-#: sasoEventtickets_Options.php:810
+#: sasoEventtickets_Options.php:843
 msgid "Hide your wordpress name."
 msgstr "隱藏您的 WordPress 網站名稱。"
 
-#: sasoEventtickets_Options.php:811
+#: sasoEventtickets_Options.php:844
 msgid "Hide your wordpress description."
 msgstr "隱藏您的 WordPress 網站說明。"
 
-#: sasoEventtickets_Options.php:812
+#: sasoEventtickets_Options.php:845
 msgid "Hide your wordpress URL."
 msgstr "隱藏您的 WordPress 網址。"
 
-#: sasoEventtickets_Options.php:813
+#: sasoEventtickets_Options.php:846
 msgid "If active, the ticket price will not be displayed."
 msgstr "如果啟用，票券價格將不會顯示。"
 
-#: sasoEventtickets_Options.php:814
+#: sasoEventtickets_Options.php:847
 msgid "Display a small logo (max. 300x300px) at the bottom in the center."
 msgstr "在底部中央顯示小型標誌（最大 300x300 像素）。"
 
-#: sasoEventtickets_Options.php:814
+#: sasoEventtickets_Options.php:847
 msgid "If a media file is choosen, the logo will be placed on the flyer."
 msgstr "如果選擇了媒體檔案，標誌將會放置在傳單上。"
 
-#: sasoEventtickets_Options.php:817
+#: sasoEventtickets_Options.php:850
 msgid "Choose logo for the ticket flyer"
 msgstr "選擇票券宣傳單的標誌"
 
-#: sasoEventtickets_Options.php:819
+#: sasoEventtickets_Options.php:852
 msgid ""
 "Too big! Choose an image with smaller size. Max 300px width, otherwise it "
 "will look not good on your flyer."
 msgstr ""
 "太大了！請選擇尺寸較小的圖片。最大寬度 300px，否則在您的傳單上會顯示不佳。"
 
-#: sasoEventtickets_Options.php:823
+#: sasoEventtickets_Options.php:856
 msgid "Display a banner image at the top of the PDF."
 msgstr "在 PDF 頂端顯示橫幅圖片。"
 
-#: sasoEventtickets_Options.php:823
+#: sasoEventtickets_Options.php:856
 msgid "If a media file is choosen, the banner will be placed on the flyer."
 msgstr "若選擇了媒體檔案,橫幅圖片會放置在傳單上。"
 
-#: sasoEventtickets_Options.php:826
+#: sasoEventtickets_Options.php:859
 msgid "Choose banner image for the ticket flyer"
 msgstr "選擇票券宣傳單的橫幅圖片"
 
-#: sasoEventtickets_Options.php:828
+#: sasoEventtickets_Options.php:861
 msgid ""
 "Too small! Choose an image with bigger size. Min 600px width, otherwise it "
 "will look not good on your flyer."
 msgstr ""
 "太小了！請選擇尺寸較大的圖片。最小寬度 600px，否則在您的傳單上會顯示不佳。"
 
-#: sasoEventtickets_Options.php:832
+#: sasoEventtickets_Options.php:865
 msgid "Display a background image at the center of the PDF."
 msgstr "在 PDF 中央顯示背景圖片。"
 
-#: sasoEventtickets_Options.php:834
+#: sasoEventtickets_Options.php:867
 msgid "Choose background image for the ticket flyer"
 msgstr "選擇票券宣傳單的背景圖片"
 
-#: sasoEventtickets_Options.php:838
+#: sasoEventtickets_Options.php:871
 msgid "User profile"
 msgstr "使用者個人資料"
 
-#: sasoEventtickets_Options.php:839
+#: sasoEventtickets_Options.php:872
 msgid "Display registered ticket numbers within the user profile"
 msgstr "在使用者個人資料中顯示已註冊的票券編號"
 
-#: sasoEventtickets_Options.php:840
+#: sasoEventtickets_Options.php:873
 msgid "Display bought ticket numbers within the user profile"
 msgstr "在使用者個人資料中顯示已購買的票券編號"
 
-#: sasoEventtickets_Options.php:841
+#: sasoEventtickets_Options.php:874
 msgid "Display the ticket detail page URL"
 msgstr "顯示票券詳細資料頁面的網址"
 
-#: sasoEventtickets_Options.php:842
+#: sasoEventtickets_Options.php:875
 msgid "Display the redeem information for the ticket"
 msgstr "顯示票券的兌換資訊"
 
-#: sasoEventtickets_Options.php:847
+#: sasoEventtickets_Options.php:880
 msgid "Registration (RSVP)"
 msgstr "報名（RSVP）"
 
-#: sasoEventtickets_Options.php:847
+#: sasoEventtickets_Options.php:880
 msgid ""
 "Events can run in registration mode instead of selling tickets (set per "
 "event in the list dialog). These options govern the public registration form."
 msgstr ""
 
-#: sasoEventtickets_Options.php:848
+#: sasoEventtickets_Options.php:881
 msgid "RSVP: require terms & privacy consent before registering"
 msgstr "RSVP：報名前須同意條款與隱私權政策"
 
-#: sasoEventtickets_Options.php:848
+#: sasoEventtickets_Options.php:881
 msgid ""
 "If active, the registration form shows a consent checkbox (linked to the "
 "site's privacy policy page) and rejects registrations without it. Active by "
 "default; switch off only if you collect the consent elsewhere."
 msgstr ""
 
-#: sasoEventtickets_Options.php:868
+#: sasoEventtickets_Options.php:901
 msgid "Validator Form for ticket number check"
 msgstr "用於票券編號檢查的驗證表單"
 
-#: sasoEventtickets_Options.php:869
+#: sasoEventtickets_Options.php:902
 msgid "Your own check button label"
 msgstr "自訂檢查按鈕標籤"
 
-#: sasoEventtickets_Options.php:869
+#: sasoEventtickets_Options.php:902
 msgid "If left empty, default will be 'Check'"
 msgstr "留空則使用預設值「檢查」"
 
-#: sasoEventtickets_Options.php:870
+#: sasoEventtickets_Options.php:903
 msgid "Your own input field placeholder text"
 msgstr "自訂輸入欄位佔位符文字"
 
-#: sasoEventtickets_Options.php:870
+#: sasoEventtickets_Options.php:903
 msgid "If left empty, default will be 'XXYYYZZ'"
 msgstr "留空則使用預設值「XXYYYZZ」"
 
-#: sasoEventtickets_Options.php:870
+#: sasoEventtickets_Options.php:903
 msgid "XXYYYZZ"
 msgstr "XXYYYZZ"
 
-#: sasoEventtickets_Options.php:871
+#: sasoEventtickets_Options.php:904
 msgid "Your own background color of the button"
 msgstr "自訂按鈕背景顏色"
 
-#: sasoEventtickets_Options.php:871 sasoEventtickets_Options.php:872
+#: sasoEventtickets_Options.php:904 sasoEventtickets_Options.php:905
 msgid ""
 "If left empty, default will be <span style='color:#007bff;'>'#007bff'</span>"
 msgstr "留空則使用預設值 <span style='color:#007bff;'>'#007bff'</span>"
 
-#: sasoEventtickets_Options.php:872
+#: sasoEventtickets_Options.php:905
 msgid "Your own border color of the button"
 msgstr "自訂按鈕邊框顏色"
 
-#: sasoEventtickets_Options.php:873
+#: sasoEventtickets_Options.php:906
 msgid "Your own text color of the button"
 msgstr "自訂按鈕文字顏色"
 
-#: sasoEventtickets_Options.php:873
+#: sasoEventtickets_Options.php:906
 msgid "If left empty, default will be 'white'"
 msgstr "留空則使用預設值「white」"
 
-#: sasoEventtickets_Options.php:874
+#: sasoEventtickets_Options.php:907
 msgid "Enable QR code scanner on the validation form"
 msgstr "在驗證表單上啟用 QR Code 掃描器"
 
-#: sasoEventtickets_Options.php:874
+#: sasoEventtickets_Options.php:907
 msgid ""
 "If active, a camera icon will be displayed next to the input field, allowing "
 "users to scan QR codes with their device camera. Requires HTTPS."
@@ -5120,81 +5284,81 @@ msgstr ""
 "啟用後，輸入欄位旁會顯示相機圖示，允許使用者使用裝置相機掃描 QR Code。需要"
 "HTTPS。"
 
-#: sasoEventtickets_Options.php:877
+#: sasoEventtickets_Options.php:910
 msgid "Your own 'Ticket confirmed' message"
 msgstr "自訂「票券已確認」訊息"
 
-#: sasoEventtickets_Options.php:877
+#: sasoEventtickets_Options.php:910
 msgid "If left empty, default will be 'Ticket confirmed'"
 msgstr "若留空，預設為「票券已確認」"
 
-#: sasoEventtickets_Options.php:877
+#: sasoEventtickets_Options.php:910
 msgid "Ticket confirmed"
 msgstr "票券已確認"
 
-#: sasoEventtickets_Options.php:878
+#: sasoEventtickets_Options.php:911
 msgid "Your own 'Ticket not found' message"
 msgstr "自訂「找不到票券」訊息"
 
-#: sasoEventtickets_Options.php:878
+#: sasoEventtickets_Options.php:911
 msgid "If left empty, default will be 'Ticket not found'"
 msgstr "若留空，預設為「找不到票券」"
 
-#: sasoEventtickets_Options.php:878
+#: sasoEventtickets_Options.php:911
 msgid "Ticket not found"
 msgstr "找不到票券"
 
-#: sasoEventtickets_Options.php:879
+#: sasoEventtickets_Options.php:912
 msgid "Your own 'Ticket inactive' message"
 msgstr "自訂「票券未啟用」訊息"
 
-#: sasoEventtickets_Options.php:879
+#: sasoEventtickets_Options.php:912
 msgid ""
 "If left empty, default will be 'Please contact support for further "
 "investigation'"
 msgstr "留空則使用預設值「請聯繫支援人員進一步調查」"
 
-#: sasoEventtickets_Options.php:879
+#: sasoEventtickets_Options.php:912
 msgid "Please contact support for further investigation"
 msgstr "請聯繫支援人員進一步調查"
 
-#: sasoEventtickets_Options.php:880
+#: sasoEventtickets_Options.php:913
 msgid "Your own 'Ticket is already registered to a user' message"
 msgstr "自訂「票券已綁定其他使用者」訊息"
 
-#: sasoEventtickets_Options.php:880
+#: sasoEventtickets_Options.php:913
 msgid "If left empty, default will be 'Is registered to a user'"
 msgstr "留空則使用預設值「已註冊給使用者」"
 
-#: sasoEventtickets_Options.php:880
+#: sasoEventtickets_Options.php:913
 msgid "Is registered to a user"
 msgstr "已註冊給使用者"
 
-#: sasoEventtickets_Options.php:881
+#: sasoEventtickets_Options.php:914
 msgid "Your own 'Ticket expired' message"
 msgstr "自訂「票券已過期」訊息"
 
-#: sasoEventtickets_Options.php:881
+#: sasoEventtickets_Options.php:914
 msgid "If left empty, default will be 'Ticket expired'"
 msgstr "若留空，預設為「票券已過期」"
 
-#: sasoEventtickets_Options.php:882
+#: sasoEventtickets_Options.php:915
 msgid "Your own 'Ticket and CVV is not valid' message"
 msgstr "自訂「票券及 CVV 無效」訊息"
 
-#: sasoEventtickets_Options.php:882
+#: sasoEventtickets_Options.php:915
 msgid "If left empty, default will be 'Ticket and CVV is not valid'."
 msgstr "若留空，預設為「票券與 CVV 無效」。"
 
-#: sasoEventtickets_Options.php:882
+#: sasoEventtickets_Options.php:915
 msgid "Ticket and CVV is not valid"
 msgstr "票券與 CVV 無效"
 
-#: sasoEventtickets_Options.php:883
+#: sasoEventtickets_Options.php:916
 msgid "Your own 'Ticket stolen' message"
 msgstr "自訂「票券遭竊」訊息"
 
-#: sasoEventtickets_Options.php:883
+#: sasoEventtickets_Options.php:916
 msgid ""
 "If left empty, default will be 'Ticket stolen'. You could set it to be more "
 "precise e.g.: 'The Ticket is reported as stolen'"
@@ -5202,64 +5366,64 @@ msgstr ""
 "若留空，預設為「票券已被盜用」。您可以設定得更精確，例如：「該票券已被通報為"
 "被盜用」"
 
-#: sasoEventtickets_Options.php:883
+#: sasoEventtickets_Options.php:916
 msgid "Ticket is stolen"
 msgstr "票券被盜"
 
-#: sasoEventtickets_Options.php:884
+#: sasoEventtickets_Options.php:917
 msgid "Your own 'Ticket is redeemed' message"
 msgstr "自訂「票券已兌換」訊息"
 
-#: sasoEventtickets_Options.php:884
+#: sasoEventtickets_Options.php:917
 msgid "If left empty, default will be 'Ticket is redeemed'"
 msgstr "若留空，預設為「票券已兌換」"
 
-#: sasoEventtickets_Options.php:884
+#: sasoEventtickets_Options.php:917
 msgid "Ticket is redeemed"
 msgstr "票券已兌換"
 
-#: sasoEventtickets_Options.php:886
+#: sasoEventtickets_Options.php:919
 msgid "Logged in user only"
 msgstr "僅限已登入使用者"
 
-#: sasoEventtickets_Options.php:887
+#: sasoEventtickets_Options.php:920
 msgid ""
 "Allow only logged in wordpress user to enter a ticket number for validation"
 msgstr "僅允許已登入的 WordPress 使用者輸入票號進行驗證"
 
-#: sasoEventtickets_Options.php:887
+#: sasoEventtickets_Options.php:920
 msgid ""
 "If active and the user is not logged in, then the input fields will be "
 "disabled"
 msgstr "如果啟用且使用者未登入，則輸入欄位將會被停用"
 
-#: sasoEventtickets_Options.php:888
+#: sasoEventtickets_Options.php:921
 msgid "Your own 'Only for logged in user' message"
 msgstr "自訂「僅限已登入使用者」訊息"
 
-#: sasoEventtickets_Options.php:888
+#: sasoEventtickets_Options.php:921
 msgid ""
 "If left empty, default will be 'You need to log in to use the ticket "
 "validator'"
 msgstr "若留空，預設為「您必須登入才能使用票券驗證器」"
 
-#: sasoEventtickets_Options.php:888
+#: sasoEventtickets_Options.php:921
 msgid "You need to log in to use the ticket validator"
 msgstr "您需要登入才能使用票券驗證器"
 
-#: sasoEventtickets_Options.php:905
+#: sasoEventtickets_Options.php:938
 msgid "User redirection"
 msgstr "使用者重新導向"
 
-#: sasoEventtickets_Options.php:906
+#: sasoEventtickets_Options.php:939
 msgid "Activate redirect the user after a valid ticket was found."
 msgstr "啟用「在找到有效票券後重新導向使用者」。"
 
-#: sasoEventtickets_Options.php:907
+#: sasoEventtickets_Options.php:940
 msgid "Redirect already registered tickets and the user is the same."
 msgstr "重新導向已註冊的票券,且使用者相同。"
 
-#: sasoEventtickets_Options.php:907
+#: sasoEventtickets_Options.php:940
 msgid ""
 "If active, the user will be redirected to the URL your provide below, even "
 "if the ticket is registered already and user checking is the same user that "
@@ -5271,15 +5435,15 @@ msgstr ""
 "新導向至您在下方提供的 URL。如果啟用了「一次性使用限制」，則不會執行。使用者"
 "必須登入，系統才能識別該使用者。"
 
-#: sasoEventtickets_Options.php:908
+#: sasoEventtickets_Options.php:941
 msgid "URL to redirect the user, if the ticket is valid."
 msgstr "票券有效時，用來重新導向使用者的網址。"
 
-#: sasoEventtickets_Options.php:909
+#: sasoEventtickets_Options.php:942
 msgid "Button label to click for the user to be redirected"
 msgstr "供使用者點擊以重新導向的按鈕標籤"
 
-#: sasoEventtickets_Options.php:909
+#: sasoEventtickets_Options.php:942
 msgid ""
 "Only if filled out, the button will be displayed. If you left this field "
 "empty, then the user will be redirected immediately if the ticket is valid, "
@@ -5288,15 +5452,15 @@ msgstr ""
 "僅在填寫後才會顯示按鈕。若此欄位留空,則票券有效時使用者將立即被重新導向,而無"
 "需點擊按鈕。"
 
-#: sasoEventtickets_Options.php:911
+#: sasoEventtickets_Options.php:944
 msgid "Webhooks"
 msgstr "Webhooks"
 
-#: sasoEventtickets_Options.php:912
+#: sasoEventtickets_Options.php:945
 msgid "Activate webhooks to call a service with the validation check."
 msgstr "啟用Webhooks以在驗證檢查時呼叫服務。"
 
-#: sasoEventtickets_Options.php:912
+#: sasoEventtickets_Options.php:945
 msgid ""
 "If active, each validation request from a user will trigger an URL from the "
 "server side to another URL. Be carefull. This could slow down the validation "
@@ -5305,60 +5469,60 @@ msgstr ""
 "如果啟用，使用者的每次驗證請求都會從伺服器端觸發另一個 URL。請小心，這可能會"
 "降低驗證檢查的速度，具體取決於您的服務 URL 回應速度。"
 
-#: sasoEventtickets_Options.php:913
+#: sasoEventtickets_Options.php:946
 msgid "URL to your service if the checked ticket <b>is inactive</b>."
 msgstr "當被檢查的票券<b>處於未啟用狀態</b>時，呼叫您服務的網址。"
 
-#: sasoEventtickets_Options.php:913 sasoEventtickets_Options.php:914
-#: sasoEventtickets_Options.php:915 sasoEventtickets_Options.php:916
-#: sasoEventtickets_Options.php:917 sasoEventtickets_Options.php:918
-#: sasoEventtickets_Options.php:919 sasoEventtickets_Options.php:920
-#: sasoEventtickets_Options.php:924 sasoEventtickets_Options.php:925
-#: sasoEventtickets_Options.php:926 sasoEventtickets_Options.php:927
+#: sasoEventtickets_Options.php:946 sasoEventtickets_Options.php:947
+#: sasoEventtickets_Options.php:948 sasoEventtickets_Options.php:949
+#: sasoEventtickets_Options.php:950 sasoEventtickets_Options.php:951
+#: sasoEventtickets_Options.php:952 sasoEventtickets_Options.php:953
+#: sasoEventtickets_Options.php:957 sasoEventtickets_Options.php:958
+#: sasoEventtickets_Options.php:959 sasoEventtickets_Options.php:960
 msgid "Only triggered, if not empty."
 msgstr "僅在非空時觸發。"
 
-#: sasoEventtickets_Options.php:914
+#: sasoEventtickets_Options.php:947
 msgid "URL to your service if the checked ticket <b>is valid</b>."
 msgstr "當被檢查的票券<b>有效</b>時，呼叫您服務的網址。"
 
-#: sasoEventtickets_Options.php:915
+#: sasoEventtickets_Options.php:948
 msgid ""
 "URL to your service if the checked ticket <b>is invalid</b> (not found)."
 msgstr "當被檢查的票券<b>無效</b>（找不到）時，呼叫您服務的網址。"
 
-#: sasoEventtickets_Options.php:916
+#: sasoEventtickets_Options.php:949
 msgid "URL to your service if <b>someone register to this ticket</b>."
 msgstr "當<b>有人登記此票券</b>時，呼叫您服務的網址。"
 
-#: sasoEventtickets_Options.php:917
+#: sasoEventtickets_Options.php:950
 msgid ""
 "URL to your service if the checked ticket is already <b>registered to "
 "someone</b>."
 msgstr "當被檢查的票券已<b>登記給某人</b>時，呼叫您服務的網址。"
 
-#: sasoEventtickets_Options.php:918
+#: sasoEventtickets_Options.php:951
 msgid ""
 "URL to your service if the checked ticket is valid and is <b>marked to be "
 "used the first time</b>."
 msgstr "當被檢查的票券有效且<b>首次標記為使用</b>時，呼叫您服務的網址。"
 
-#: sasoEventtickets_Options.php:919
+#: sasoEventtickets_Options.php:952
 msgid ""
 "URL to your service if the checked ticket is already <b>marked as used and "
 "checked again</b>."
 msgstr "當被檢查的票券已<b>標記為已使用並再次被檢查</b>時，呼叫您服務的網址。"
 
-#: sasoEventtickets_Options.php:920
+#: sasoEventtickets_Options.php:953
 msgid ""
 "URL to your service if an order item is bought using a restriction code."
 msgstr "當使用限制序號購買訂單項目時的服務URL。"
 
-#: sasoEventtickets_Options.php:923
+#: sasoEventtickets_Options.php:956
 msgid "URL to your service if the WooCommerce ticket is sold."
 msgstr "當 WooCommerce 票券售出時，呼叫您服務的網址。"
 
-#: sasoEventtickets_Options.php:923
+#: sasoEventtickets_Options.php:956
 msgid ""
 "Only triggered, if not empty. This webhook is called for each ticket number "
 "within a purchase, if the ticket has an order assigned to it."
@@ -5366,31 +5530,31 @@ msgstr ""
 "僅在非空時觸發。對於購買中的每張票券號碼,只要該票券有指派的訂單,就會呼叫此 "
 "Webhook。"
 
-#: sasoEventtickets_Options.php:924
+#: sasoEventtickets_Options.php:957
 msgid ""
 "URL to your service if the WooCommerce ticket data is set for this ticket "
 "number."
 msgstr "當 WooCommerce 票券資料被設定到該票券編號時，呼叫您服務的網址。"
 
-#: sasoEventtickets_Options.php:925
+#: sasoEventtickets_Options.php:958
 msgid "URL to your service if the WooCommerce ticket is redeemed."
 msgstr "當 WooCommerce 票券被兌換時，呼叫您服務的網址。"
 
-#: sasoEventtickets_Options.php:926
+#: sasoEventtickets_Options.php:959
 msgid "URL to your service if the WooCommerce ticket is un-redeemed."
 msgstr "當 WooCommerce 票券被取消兌換時，呼叫您服務的網址。"
 
-#: sasoEventtickets_Options.php:927
+#: sasoEventtickets_Options.php:960
 msgid ""
 "URL to your service if the WooCommerce ticket data is removed from the "
 "ticket number."
 msgstr "當 WooCommerce 票券資料從票券編號中移除時，呼叫您服務的網址。"
 
-#: sasoEventtickets_Options.php:929
+#: sasoEventtickets_Options.php:962
 msgid "Woocommerce product ticket assignment"
 msgstr "Woocommerce 產品票券指派"
 
-#: sasoEventtickets_Options.php:931
+#: sasoEventtickets_Options.php:964
 msgid ""
 "Text that will be used, if you do not have <b>premium</b> and run out of "
 "free ticket amount. This text will be added to the WooCoomerce purchase "
@@ -5399,20 +5563,20 @@ msgstr ""
 "若您未使用 <b>premium</b> 且免費票券額度已用完,將使用此文字。此文字會取代票券"
 "編號,顯示於 WooCommerce 購買資訊中"
 
-#: sasoEventtickets_Options.php:931
+#: sasoEventtickets_Options.php:964
 msgid ""
 "If left empty, default will be 'Please contact our support for the ticket'"
 msgstr "若留空，預設為「請聯繫我們的客服取得票券」"
 
-#: sasoEventtickets_Options.php:931
+#: sasoEventtickets_Options.php:964
 msgid "Please contact our support for the ticket"
 msgstr "請聯絡我們的支援團隊以取得票券"
 
-#: sasoEventtickets_Options.php:933
+#: sasoEventtickets_Options.php:966
 msgid "Allow requiring a ticket or access code to purchase"
 msgstr ""
 
-#: sasoEventtickets_Options.php:933
+#: sasoEventtickets_Options.php:966
 msgid ""
 "Nothing changes until you pick a required event/code list on a product "
 "(Event Tickets tab of the product). Only then must buyers enter a valid, "
@@ -5423,61 +5587,61 @@ msgid ""
 "assigned."
 msgstr ""
 
-#: sasoEventtickets_Options.php:934
+#: sasoEventtickets_Options.php:967
 msgid "Cart label above the required code field"
 msgstr ""
 
-#: sasoEventtickets_Options.php:934
+#: sasoEventtickets_Options.php:967
 msgid ""
 "Shown in the cart above the input where the buyer enters the required ticket "
 "or access code."
 msgstr ""
 
-#: sasoEventtickets_Options.php:934
+#: sasoEventtickets_Options.php:967
 msgid "Please enter your ticket or access code for this product"
 msgstr ""
 
-#: sasoEventtickets_Options.php:935
+#: sasoEventtickets_Options.php:968
 msgid "Placeholder inside the required code field"
 msgstr ""
 
-#: sasoEventtickets_Options.php:935
+#: sasoEventtickets_Options.php:968
 msgid "Grey hint text inside the input field in the cart."
 msgstr ""
 
-#: sasoEventtickets_Options.php:935
+#: sasoEventtickets_Options.php:968
 msgid "Your ticket or access code"
 msgstr ""
 
-#: sasoEventtickets_Options.php:936
+#: sasoEventtickets_Options.php:969
 msgid "Label for the used code in orders and emails"
 msgstr ""
 
-#: sasoEventtickets_Options.php:936
+#: sasoEventtickets_Options.php:969
 msgid ""
 "Printed in front of the code the buyer used, in the order view, the emails "
 "and on the PDF."
 msgstr ""
 
-#: sasoEventtickets_Options.php:936
+#: sasoEventtickets_Options.php:969
 msgid "Used ticket / access code:"
 msgstr ""
 
-#: sasoEventtickets_Options.php:937
+#: sasoEventtickets_Options.php:970
 msgid "Do not print the used ticket / access code on the PDF"
 msgstr ""
 
-#: sasoEventtickets_Options.php:937
+#: sasoEventtickets_Options.php:970
 msgid ""
 "If active, the code the buyer used to unlock the purchase is left off the "
 "PDF ticket."
 msgstr ""
 
-#: sasoEventtickets_Options.php:938
+#: sasoEventtickets_Options.php:971
 msgid "Clear the ticket number if the order was deleted, canceled or refunded"
 msgstr "如果訂單被刪除、取消或退款，則清除票券號碼"
 
-#: sasoEventtickets_Options.php:938
+#: sasoEventtickets_Options.php:971
 msgid ""
 "If the order is deleted, cancelled or the status is set to 'refunded', then "
 "the WooCommerce order information is removed from the ticket number(s). If "
@@ -5487,11 +5651,11 @@ msgstr ""
 "若訂單被刪除、取消或狀態設為「已退款」，則 WooCommerce 訂單資訊將從票券編號中"
 "移除。若「一次性使用」選項啟用，則票券編號將被標記為未使用。"
 
-#: sasoEventtickets_Options.php:939
+#: sasoEventtickets_Options.php:972
 msgid "Clear the ticket number if the order item was partially refunded"
 msgstr "如果訂單項目被部分退款，則清除票券號碼"
 
-#: sasoEventtickets_Options.php:939
+#: sasoEventtickets_Options.php:972
 msgid ""
 "If the order item is refunded, then the ticket(s) will be removed. If the "
 "option 'one time usage' is active, then the ticket number will be unmarked "
@@ -5500,11 +5664,11 @@ msgstr ""
 "若訂單項目被退款，則該票券將被移除。若「一次性使用」選項啟用，則票券編號將被"
 "標記為未使用。"
 
-#: sasoEventtickets_Options.php:940
+#: sasoEventtickets_Options.php:973
 msgid "Extend the ticket on orders from subscriptions"
 msgstr "延長訂閱訂單上的門票效期"
 
-#: sasoEventtickets_Options.php:940
+#: sasoEventtickets_Options.php:973
 msgid ""
 "If active and the product is a subscription product then no new ticket will "
 "be issued, but the ticket from the first order is extended. This makes only "
@@ -5527,7 +5691,7 @@ msgstr ""
 "票券上的到期資訊將會被更新。訂閱的訂單編號會列於票券詳細資料檢視中（在後台檢"
 "視中點選票券旁的加號）。"
 
-#: sasoEventtickets_Options.php:941
+#: sasoEventtickets_Options.php:974
 msgid ""
 "Reuse ticket from the ticket list assigned to the woocommerce product, that "
 "are not already used by a woocommerce purchase."
@@ -5535,7 +5699,7 @@ msgstr ""
 "從指派給該 WooCommerce 產品的票券清單中,重複使用尚未被 WooCommerce 訂單使用的"
 "票券。"
 
-#: sasoEventtickets_Options.php:941
+#: sasoEventtickets_Options.php:974
 msgid ""
 "If active, the system will try to use an existing ticket from the ticket "
 "list that is free. If no free ticket number could be found, a new ticket "
@@ -5547,88 +5711,88 @@ msgid ""
 "additionally accepted plain number is affected."
 msgstr ""
 
-#: sasoEventtickets_Options.php:942
+#: sasoEventtickets_Options.php:975
 msgid "Do not print the ticket number CVV on the confirmation to the customer."
 msgstr "不要在傳送給客戶的確認訊息中列印票券編號的 CVV。"
 
-#: sasoEventtickets_Options.php:942
+#: sasoEventtickets_Options.php:975
 msgid "If active, the assigned CVV will not be printed on the email"
 msgstr "啟用後，指派的CVV將不會列印在電子郵件中"
 
-#: sasoEventtickets_Options.php:943
+#: sasoEventtickets_Options.php:976
 msgid ""
 "Do not print the ticket number CVV on the PDF invoice woocommerce purchase."
 msgstr "不要在 WooCommerce 購買的 PDF 發票上列印票券編號的 CVV。"
 
-#: sasoEventtickets_Options.php:943
+#: sasoEventtickets_Options.php:976
 msgid "If active, the assigned CVV will not be printed on the PDF"
 msgstr "啟用後，指派的CVV將不會列印在PDF上"
 
-#: sasoEventtickets_Options.php:944
+#: sasoEventtickets_Options.php:977
 msgid "Do not put the ticket in the emails to the customer"
 msgstr "不要將票券放入傳送給客戶的電子郵件中"
 
-#: sasoEventtickets_Options.php:944
+#: sasoEventtickets_Options.php:977
 msgid ""
 "If active, the assigned ticket number and other ticket related information "
 "will not be put in the email"
 msgstr "如果啟用，已指派的票券編號及其他票券相關資訊將不會放入郵件中"
 
-#: sasoEventtickets_Options.php:945
+#: sasoEventtickets_Options.php:978
 msgid "Do not print the ticket on the PDF invoice woocommerce purchase."
 msgstr "不要在 WooCommerce 購買的 PDF 發票上列印票券。"
 
-#: sasoEventtickets_Options.php:945
+#: sasoEventtickets_Options.php:978
 msgid "If active, the assigned ticket will not be printed on the PDF"
 msgstr "如果啟用，已指派的票券將不會列印於 PDF 上"
 
-#: sasoEventtickets_Options.php:946
+#: sasoEventtickets_Options.php:979
 msgid "Set the ticket number formatter pattern for new sales."
 msgstr "設定新銷售的票券編號格式化樣式。"
 
-#: sasoEventtickets_Options.php:946
+#: sasoEventtickets_Options.php:979
 msgid "If active, the a new ticket will generated using the following settings"
 msgstr "如果啟用，將會使用以下設定產生一張新票券"
 
-#: sasoEventtickets_Options.php:949
+#: sasoEventtickets_Options.php:982
 msgid "Display ticket number to your loggedin user"
 msgstr "為登入的使用者顯示票券編號"
 
 #. translators: %s: shortcode
-#: sasoEventtickets_Options.php:949
+#: sasoEventtickets_Options.php:982
 #, php-format
 msgid "You can display the tickets assigned to an user with this shortcode %s."
 msgstr "您可以使用此短代碼 %s 顯示指派給某位使用者的票券。"
 
 #. translators: %s: shortcode
-#: sasoEventtickets_Options.php:950
+#: sasoEventtickets_Options.php:983
 msgid ""
 "Text that will be added before the ticket number(s) for the user are "
 "displayed."
 msgstr "將在顯示使用者的票券編號前加入的文字。"
 
 #. translators: %s: shortcode
-#: sasoEventtickets_Options.php:950
+#: sasoEventtickets_Options.php:983
 msgid "Your ticket number(s):"
 msgstr "您的票券編號:"
 
-#: sasoEventtickets_Options.php:951
+#: sasoEventtickets_Options.php:984
 msgid "Display the prefix text always."
 msgstr "始終顯示前綴文字。"
 
-#: sasoEventtickets_Options.php:951
+#: sasoEventtickets_Options.php:984
 msgid ""
 "If active, your prefix text will be rendered always. Even if the user is not "
 "logged in or do not have any tickets assigned to her yet."
 msgstr ""
 "啟用後，您的前綴文字將會永遠顯示，即使使用者尚未登入或尚未被指派任何票券。"
 
-#: sasoEventtickets_Options.php:952
+#: sasoEventtickets_Options.php:985
 msgid ""
 "Text or letter to be used as a seperator for ticket numbers of the user."
 msgstr "用於分隔使用者票券編號的文字或字母。"
 
-#: sasoEventtickets_Options.php:952
+#: sasoEventtickets_Options.php:985
 msgid ""
 "If the user has more than one ticket number assigned to her, then this text "
 "will be used to seperate them for display the numbers. If left empty, then "
@@ -5637,19 +5801,19 @@ msgstr ""
 "若使用者被指派多張票券編號，則此文字將作為顯示時的區隔符號。若留空，預設為"
 "「, 」。"
 
-#: sasoEventtickets_Options.php:954
+#: sasoEventtickets_Options.php:987
 msgid "QR code"
 msgstr "QR Code"
 
-#: sasoEventtickets_Options.php:954
+#: sasoEventtickets_Options.php:987
 msgid "You can generate QR code images for your ticket numbers."
 msgstr "您可以為您的票券編號產生 QR Code 圖片。"
 
-#: sasoEventtickets_Options.php:955
+#: sasoEventtickets_Options.php:988
 msgid "Padding for your QR code on the PDF"
 msgstr "PDF 上 QR 碼的留白距離"
 
-#: sasoEventtickets_Options.php:955
+#: sasoEventtickets_Options.php:988
 msgid ""
 "For dark backgrounds it could be helpfull to add a white border to the QR "
 "code. The size lets you add a border. If you need one, then 4 is a good "
@@ -5658,11 +5822,11 @@ msgstr ""
 "若背景偏暗,為 QR code 加上白色邊框會比較清楚。邊框大小可於此設定。若需要,建議"
 "設定為 4。"
 
-#: sasoEventtickets_Options.php:956
+#: sasoEventtickets_Options.php:989
 msgid "URL for the QR image"
 msgstr "QR 圖片的網址"
 
-#: sasoEventtickets_Options.php:956
+#: sasoEventtickets_Options.php:989
 msgid ""
 "The URL should be absolute, if you like to provide the generated QR image to "
 "your customers. The image can be retrieved within the event ticket area. The "
@@ -5683,13 +5847,13 @@ msgstr ""
 "href='#replacementtags'>您可以使用更多標籤。</a>但由於 QR code 是在後台產生,"
 "因此並不建議這樣做。</li></ul>"
 
-#: sasoEventtickets_Options.php:957
+#: sasoEventtickets_Options.php:990
 msgid ""
 "Add to the ticket QR code the full URL to the ticket scanner with the public "
 "ticket id"
 msgstr "將票券 QR code 加上含公開票券 ID 的票券掃描器完整網址"
 
-#: sasoEventtickets_Options.php:957
+#: sasoEventtickets_Options.php:990
 msgid ""
 "If active, then the URL to your ticket scanner with the public ticket id "
 "will be used instead of only the public ticket id."
@@ -5697,11 +5861,11 @@ msgstr ""
 "啟用後，將使用指向您票券掃描器（帶有公開票券 ID）的完整 URL，而非僅使用公開票"
 "券 ID。"
 
-#: sasoEventtickets_Options.php:958
+#: sasoEventtickets_Options.php:991
 msgid "Use my QR content - I will use my own ticket scanner"
 msgstr "使用我自己的 QR 內容 - 我將使用自己的票券掃描器"
 
-#: sasoEventtickets_Options.php:958
+#: sasoEventtickets_Options.php:991
 msgid ""
 "If active, then the QR content will use the following content. You will not "
 "be able to scan the tickets with the ticket scanner, because the format "
@@ -5710,11 +5874,11 @@ msgstr ""
 "啟用後，QR Code 內容將使用下列內容。您將無法使用票券掃描器掃描票券，因為該格"
 "式無法被外掛的票券掃描器辨識。"
 
-#: sasoEventtickets_Options.php:959
+#: sasoEventtickets_Options.php:992
 msgid "My QR content"
 msgstr "我的 QR Code 內容"
 
-#: sasoEventtickets_Options.php:959
+#: sasoEventtickets_Options.php:992
 msgid ""
 "Please make sure that you do not enter too many information, the more you "
 "add the finer the QR reader need to be able to scan.<br>You can use these "
@@ -5733,47 +5897,47 @@ msgstr ""
 "的描述</li><li><a href='#replacementtags'>您可以使用更多標籤。</a> 但不建議這"
 "麼做，因為 QR 碼是在後台產生的。</li></ul>"
 
-#: sasoEventtickets_Options.php:960
+#: sasoEventtickets_Options.php:993
 msgid "Attach QR image to purchase email"
 msgstr "將 QR 圖片附加至購買確認信"
 
-#: sasoEventtickets_Options.php:960
+#: sasoEventtickets_Options.php:993
 msgid ""
 "If active, then the QR as an image will be attached to the purchase email. "
 "The settings are taken from the ticket settings for purchase email."
 msgstr ""
 "啟用後，將在購買郵件中以圖片方式附加 QR Code。設定將採用票券購買郵件的設定。"
 
-#: sasoEventtickets_Options.php:961
+#: sasoEventtickets_Options.php:994
 msgid "Attach QR pdf to purchase email"
 msgstr "將 QR PDF 附加至購買確認信"
 
-#: sasoEventtickets_Options.php:961
+#: sasoEventtickets_Options.php:994
 msgid ""
 "If active, then the QR as an pdf will be attached to the purchase email. The "
 "settings are taken from the ticket settings for purchase email."
 msgstr ""
 "啟用後，將在購買郵件中以 PDF 方式附加 QR Code。設定將採用票券購買郵件的設定。"
 
-#: sasoEventtickets_Options.php:962
+#: sasoEventtickets_Options.php:995
 msgid "Attach QR PDF to purchase email as one PDF instead of single PDFs"
 msgstr "將 QR PDF 以單一 PDF 形式附加至購買確認信,而非多張個別 PDF"
 
-#: sasoEventtickets_Options.php:962
+#: sasoEventtickets_Options.php:995
 msgid ""
 "If active, the ticket QR code files are merged into one PDF and will be "
 "added as an attachment to the mails."
 msgstr "如果啟用，票券 QR Code 檔案將會合併為單一 PDF，並作為附件加入郵件中。"
 
-#: sasoEventtickets_Options.php:964
+#: sasoEventtickets_Options.php:997
 msgid "Event Guide"
 msgstr ""
 
-#: sasoEventtickets_Options.php:967
+#: sasoEventtickets_Options.php:1000
 msgid "Default portal label"
 msgstr "預設入口標籤"
 
-#: sasoEventtickets_Options.php:968
+#: sasoEventtickets_Options.php:1001
 msgid ""
 "The generic name for the info portal when a portal has no own label set (e."
 "g. \"Infos\", \"Congress\", \"Opera\", \"Zoo\"). Shown in the wallet action "
@@ -5782,15 +5946,15 @@ msgstr ""
 "當資訊入口未設定專屬標籤時所使用的通用名稱（例如「資訊」、「議會」、「歌"
 "劇」、「動物園」）。顯示於錢包操作與訂單電子郵件中。"
 
-#: sasoEventtickets_Options.php:970
+#: sasoEventtickets_Options.php:1003
 msgid "Infos"
 msgstr "資訊"
 
-#: sasoEventtickets_Options.php:974
+#: sasoEventtickets_Options.php:1007
 msgid "Event Guide aktiv"
 msgstr ""
 
-#: sasoEventtickets_Options.php:975
+#: sasoEventtickets_Options.php:1008
 msgid ""
 "Shows the congress information page publicly to ticket holders. The page is "
 "only displayed when the ticket's product has a congress assigned to it. The "
@@ -5800,11 +5964,11 @@ msgstr ""
 "將大會資訊頁面公開顯示給票券持有人。僅當票券產品已指派大會時,才會顯示此頁面。"
 "無論此設定如何,大會後台 (大會選單) 皆可使用。"
 
-#: sasoEventtickets_Options.php:981
+#: sasoEventtickets_Options.php:1014
 msgid "Congress access — hours before event start"
 msgstr "大會存取 — 活動開始前可用的時數"
 
-#: sasoEventtickets_Options.php:982
+#: sasoEventtickets_Options.php:1015
 msgid ""
 "How many hours before a congress' event start the page becomes accessible. "
 "Only applies when the congress has an event start time set. 0 = no early "
@@ -5813,11 +5977,11 @@ msgstr ""
 "大會活動開始前幾小時,頁面即可開始存取。僅在設定活動開始時間時生效。0 = 無提前"
 "限制（立即可存取）。"
 
-#: sasoEventtickets_Options.php:989
+#: sasoEventtickets_Options.php:1022
 msgid "Congress access — days available after event end"
 msgstr "大會存取 — 活動結束後可用的天數"
 
-#: sasoEventtickets_Options.php:990
+#: sasoEventtickets_Options.php:1023
 msgid ""
 "How many days after a congress' event end the page stays available. Only "
 "applies when the congress has an event end time set. 0 = available forever "
@@ -5826,11 +5990,11 @@ msgstr ""
 "大會活動結束後,頁面仍可存取的天數。僅在設定活動結束時間時生效。0 = 永久可用"
 "（不會自動到期）。"
 
-#: sasoEventtickets_Options.php:997
+#: sasoEventtickets_Options.php:1030
 msgid "Add congress link to the order email"
 msgstr "將大會連結加入訂單電子郵件"
 
-#: sasoEventtickets_Options.php:998
+#: sasoEventtickets_Options.php:1031
 msgid ""
 "If active, a link to the congress page is added to the WooCommerce order "
 "email for every ticket whose product has a congress assigned."
@@ -5838,21 +6002,21 @@ msgstr ""
 "啟用後,每張指派了大會之商品的票券,其 WooCommerce 訂單電子郵件中都會加入大會頁"
 "面的連結。"
 
-#: sasoEventtickets_Options.php:1004
+#: sasoEventtickets_Options.php:1037
 msgid "Label for the congress link in the email"
 msgstr "電子郵件中大會連結的標籤"
 
-#: sasoEventtickets_Options.php:1005
+#: sasoEventtickets_Options.php:1038
 msgid ""
 "The clickable text for the congress link in the order email. If left empty, "
 "a default is used."
 msgstr "訂單電子郵件中大會連結的可點擊文字。若留空,將使用預設文字。"
 
-#: sasoEventtickets_Options.php:1011
+#: sasoEventtickets_Options.php:1044
 msgid "Show 'Add to Wallet' link on the congress page"
 msgstr "在大會頁面上顯示「加入錢包」連結"
 
-#: sasoEventtickets_Options.php:1012
+#: sasoEventtickets_Options.php:1045
 msgid ""
 "If active, the congress page offers the ticket holder a link to add/open the "
 "ticket in the Vollstart Wallet app."
@@ -5860,31 +6024,31 @@ msgstr ""
 "啟用後,大會頁面會為票券持有人提供一個連結,以便在 Vollstart Wallet 應用程式中"
 "加入/開啟票券。"
 
-#: sasoEventtickets_Options.php:1020
+#: sasoEventtickets_Options.php:1053
 msgid "Contact sharing (Premium only)"
 msgstr "聯絡人分享（僅限 Premium）"
 
-#: sasoEventtickets_Options.php:1021
+#: sasoEventtickets_Options.php:1054
 msgid ""
 "Let congress attendees enter and exchange contact details (badge scan). "
 "Available in the premium version."
 msgstr ""
 "讓議會參加者輸入並交換聯絡資訊（徽章掃描）。此功能僅於 Premium 版本提供。"
 
-#: sasoEventtickets_Options.php:1039
+#: sasoEventtickets_Options.php:1072
 msgid ""
 "Your subscription has expired. Please renew your license to continue using "
 "Premium features."
 msgstr "您的訂閱已到期,請續訂授權以繼續使用進階版功能。"
 
-#: sasoEventtickets_Options.php:1041
+#: sasoEventtickets_Options.php:1074
 msgid ""
 "Enter your Premium license key, then update to the latest Premium version "
 "within the Plugins page."
 msgstr ""
 "輸入您的 Premium 授權金鑰,然後在「外掛程式」頁面中更新至最新 Premium 版本。"
 
-#: sasoEventtickets_Options.php:1044
+#: sasoEventtickets_Options.php:1077
 msgid ""
 "Enter your Premium license key. After updating the Premium plugin to version "
 "1.6.0+, all premium features will be restored."
@@ -5892,7 +6056,7 @@ msgstr ""
 "輸入您的 Premium 授權金鑰。將 Premium 外掛更新至 1.6.0+ 版本後,所有 Premium "
 "功能將會恢復。"
 
-#: sasoEventtickets_Options.php:1049 backend.js:465
+#: sasoEventtickets_Options.php:1082 backend.js:465
 msgid "Premium License Key"
 msgstr "進階版授權金鑰"
 
@@ -6266,199 +6430,199 @@ msgstr ""
 msgid "Too many scanner requests. Please wait a minute and try again."
 msgstr "請求過多。請稍後再試。"
 
-#: sasoEventtickets_Ticket.php:598 sasoEventtickets_Ticket.php:716
+#: sasoEventtickets_Ticket.php:603 sasoEventtickets_Ticket.php:721
 msgid "offline scanning is not enabled"
 msgstr ""
 
-#: sasoEventtickets_Ticket.php:720
+#: sasoEventtickets_Ticket.php:725
 msgid "offline scanning is not enabled for this token"
 msgstr ""
 
-#: sasoEventtickets_Ticket.php:725
+#: sasoEventtickets_Ticket.php:730
 msgid "no events"
 msgstr ""
 
-#: sasoEventtickets_Ticket.php:897 sasoEventtickets_Ticket.php:1598
+#: sasoEventtickets_Ticket.php:902 sasoEventtickets_Ticket.php:1603
 msgid "code missing"
 msgstr "缺少代碼"
 
-#: sasoEventtickets_Ticket.php:1260 sasoEventtickets_Ticket.php:1933
+#: sasoEventtickets_Ticket.php:1265 sasoEventtickets_Ticket.php:1938
 msgid "Order item not found"
 msgstr "找不到訂單項目"
 
-#: sasoEventtickets_Ticket.php:1262 sasoEventtickets_Ticket.php:1935
+#: sasoEventtickets_Ticket.php:1267 sasoEventtickets_Ticket.php:1940
 msgid "product of the order and ticket not found!"
 msgstr "找不到訂單及票券的產品!"
 
-#: sasoEventtickets_Ticket.php:1279
+#: sasoEventtickets_Ticket.php:1284
 msgid "original product of the order and ticket not found!"
 msgstr "找不到訂單及票券的原始產品!"
 
-#: sasoEventtickets_Ticket.php:1545 sasoEventtickets_Ticket.php:4172
-#: sasoEventtickets_Ticket.php:4366
+#: sasoEventtickets_Ticket.php:1550 sasoEventtickets_Ticket.php:4177
+#: sasoEventtickets_Ticket.php:4371
 msgid "Ticket not valid on this date (excluded day)."
 msgstr "票券在該日期無效（排除日）。"
 
-#: sasoEventtickets_Ticket.php:1651
+#: sasoEventtickets_Ticket.php:1656
 msgid "Plan ID missing"
 msgstr "缺少方案 ID"
 
-#: sasoEventtickets_Ticket.php:1656
+#: sasoEventtickets_Ticket.php:1661
 msgid "Seating plan not found"
 msgstr "找不到座位圖"
 
 #. translators: %s: internal order status
-#: sasoEventtickets_Ticket.php:1952 sasoEventtickets_Ticket.php:2571
+#: sasoEventtickets_Ticket.php:1957 sasoEventtickets_Ticket.php:2576
 #, php-format
 msgid ""
 "The ticket was sold directly but its sale has not been confirmed as paid yet "
 "(sale status: %s)."
 msgstr ""
 
-#: sasoEventtickets_Ticket.php:1972
+#: sasoEventtickets_Ticket.php:1977
 msgid "#232 original product of the order and ticket not found!"
 msgstr "#232 找不到訂單與票券的原始商品！"
 
-#: sasoEventtickets_Ticket.php:2255 sasoEventtickets_Ticket.php:2277
-#: sasoEventtickets_Ticket.php:4424 ticket_scanner.js:2220
+#: sasoEventtickets_Ticket.php:2260 sasoEventtickets_Ticket.php:2282
+#: sasoEventtickets_Ticket.php:4429 ticket_scanner.js:2385
 msgid "Ticket Info"
 msgstr "票券資訊"
 
-#: sasoEventtickets_Ticket.php:2444
+#: sasoEventtickets_Ticket.php:2449
 msgid "No date available"
 msgstr "沒有可用的日期"
 
-#: sasoEventtickets_Ticket.php:2797
+#: sasoEventtickets_Ticket.php:2802
 msgid "TICKET NOT REDEEMED - see reason below"
 msgstr "票券未兌換 - 請參考下方原因"
 
-#: sasoEventtickets_Ticket.php:2799
+#: sasoEventtickets_Ticket.php:2804
 msgid "TICKET OK - Redeemed"
 msgstr "票券正常 - 已兌換"
 
-#: sasoEventtickets_Ticket.php:2825 sasoEventtickets_Ticket.php:2983
+#: sasoEventtickets_Ticket.php:2830 sasoEventtickets_Ticket.php:2988
 msgid "Successfully redeemed"
 msgstr "兌換成功"
 
-#: sasoEventtickets_Ticket.php:2827 sasoEventtickets_Ticket.php:2985
+#: sasoEventtickets_Ticket.php:2832 sasoEventtickets_Ticket.php:2990
 msgid "Failed to redeem"
 msgstr "兌換失敗"
 
-#: sasoEventtickets_Ticket.php:2858 sasoEventtickets_Ticket.php:3003
+#: sasoEventtickets_Ticket.php:2863 sasoEventtickets_Ticket.php:3008
 msgid "Reload Ticket"
 msgstr "重新載入票券"
 
-#: sasoEventtickets_Ticket.php:2892
+#: sasoEventtickets_Ticket.php:2897
 msgid "loading"
 msgstr "載入中"
 
-#: sasoEventtickets_Ticket.php:2922 sasoEventtickets_Ticket.php:3025
-#: ticket_scanner.js:626
+#: sasoEventtickets_Ticket.php:2927 sasoEventtickets_Ticket.php:3030
+#: ticket_scanner.js:722
 msgid "Scan and Redeem immediately"
 msgstr "立即掃描並兌換"
 
-#: sasoEventtickets_Ticket.php:2923 sasoEventtickets_Ticket.php:3029
-#: ticket_scanner.js:559
+#: sasoEventtickets_Ticket.php:2928 sasoEventtickets_Ticket.php:3034
+#: ticket_scanner.js:655
 msgid "Scan next Ticket"
 msgstr "掃描下一張票券"
 
-#: sasoEventtickets_Ticket.php:2931 sasoEventtickets_Ticket.php:3036
+#: sasoEventtickets_Ticket.php:2936 sasoEventtickets_Ticket.php:3041
 msgid "ticket redeemed already"
 msgstr "票券已兌換"
 
-#: sasoEventtickets_Ticket.php:2951
+#: sasoEventtickets_Ticket.php:2956
 msgid "Ticket Scanner"
 msgstr ""
 
-#: sasoEventtickets_Ticket.php:2956 ticket_scanner.js:1675
+#: sasoEventtickets_Ticket.php:2961 ticket_scanner.js:1840
 msgid "Ticket not redeemed"
 msgstr "票券未兌換"
 
-#: sasoEventtickets_Ticket.php:2956
+#: sasoEventtickets_Ticket.php:2961
 msgid "See reason below."
 msgstr ""
 
-#: sasoEventtickets_Ticket.php:2958
+#: sasoEventtickets_Ticket.php:2963
 msgid "TICKET OK — Redeemed"
 msgstr ""
 
-#: sasoEventtickets_Ticket.php:3079
+#: sasoEventtickets_Ticket.php:3084
 msgid ""
 "You are not allowed to download the ticket PDF. Please log in to your "
 "account."
 msgstr "您沒有下載票券 PDF 的權限。請登入您的帳號。"
 
-#: sasoEventtickets_Ticket.php:3223
+#: sasoEventtickets_Ticket.php:3228
 msgid "Order item not found for the PDF ticket"
 msgstr "找不到 PDF 票券的訂單項目"
 
-#: sasoEventtickets_Ticket.php:3262
+#: sasoEventtickets_Ticket.php:3267
 msgid "Product not found for the PDF ticket"
 msgstr "找不到 PDF 票券對應的產品"
 
-#: sasoEventtickets_Ticket.php:3523
+#: sasoEventtickets_Ticket.php:3528
 msgid "The ticket PDF could not be written to the temporary directory."
 msgstr ""
 
-#: sasoEventtickets_Ticket.php:3571
+#: sasoEventtickets_Ticket.php:3576
 msgid "Product ID not valid for ticket date string"
 msgstr "票券日期字串的產品 ID 無效"
 
-#: sasoEventtickets_Ticket.php:4092 sasoEventtickets_Ticket.php:4107
-#: sasoEventtickets_Ticket.php:4122
+#: sasoEventtickets_Ticket.php:4097 sasoEventtickets_Ticket.php:4112
+#: sasoEventtickets_Ticket.php:4127
 msgid "Can not find the product for this ticket."
 msgstr "找不到此票券對應的產品。"
 
-#: sasoEventtickets_Ticket.php:4218 sasoEventtickets_Ticket.php:4224
+#: sasoEventtickets_Ticket.php:4223 sasoEventtickets_Ticket.php:4229
 msgid "Too early. Ticket cannot be redeemed yet."
 msgstr "時間過早。票券尚無法兌換。"
 
-#: sasoEventtickets_Ticket.php:4233 sasoEventtickets_Ticket.php:4243
+#: sasoEventtickets_Ticket.php:4238 sasoEventtickets_Ticket.php:4248
 msgid "Too late, event finished. Ticket cannot be redeemed anymore."
 msgstr "時間已過，活動已結束。票券無法再兌換。"
 
-#: sasoEventtickets_Ticket.php:4237 sasoEventtickets_Ticket.php:4248
+#: sasoEventtickets_Ticket.php:4242 sasoEventtickets_Ticket.php:4253
 msgid "Too late, event started. Ticket cannot be redeemed anymore."
 msgstr "時間已過，活動已開始。票券無法再兌換。"
 
-#: sasoEventtickets_Ticket.php:4293
+#: sasoEventtickets_Ticket.php:4298
 msgid ""
 "Order is not paid. And the option is active to allow only paid ticket to be "
 "redeemed is active."
 msgstr "訂單尚未付款,且目前啟用了僅允許已付款票券兌換的選項。"
 
-#: sasoEventtickets_Ticket.php:4323
+#: sasoEventtickets_Ticket.php:4328
 msgid "Ticket number to redeem is missing"
 msgstr "缺少要兌換的票券編號"
 
-#: sasoEventtickets_Ticket.php:4354
+#: sasoEventtickets_Ticket.php:4359
 msgid "Redeem operation not yet possible."
 msgstr "尚未能執行兌換操作。"
 
-#: sasoEventtickets_Ticket.php:4360
+#: sasoEventtickets_Ticket.php:4365
 msgid "Redeem operation not possible. Too late."
 msgstr "無法執行兌換操作。已過期。"
 
-#: sasoEventtickets_Ticket.php:4395
+#: sasoEventtickets_Ticket.php:4400
 msgid "Order not marked as paid. Ticket not redeemed."
 msgstr "訂單未標示為已付款。票券尚未兌換。"
 
-#: sasoEventtickets_Ticket.php:4456
+#: sasoEventtickets_Ticket.php:4461
 msgid "This view has been deactivated."
 msgstr ""
 
-#: sasoEventtickets_Ticket.php:4592 sasoEventtickets_Ticket.php:4765
+#: sasoEventtickets_Ticket.php:4597 sasoEventtickets_Ticket.php:4770
 msgid "No WooCommerce Support Found"
 msgstr "未偵測到 WooCommerce 支援"
 
-#: sasoEventtickets_Ticket.php:4627 sasoEventtickets_Ticket.php:4629
-#: sasoEventtickets_Ticket.php:4692 sasoEventtickets_Ticket.php:4694
-#: sasoEventtickets_Ticket.php:4749 js/congress-admin.js:33
-#: js/congress-admin.js:34 ticket_scanner.js:1443
+#: sasoEventtickets_Ticket.php:4632 sasoEventtickets_Ticket.php:4634
+#: sasoEventtickets_Ticket.php:4697 sasoEventtickets_Ticket.php:4699
+#: sasoEventtickets_Ticket.php:4754 js/congress-admin.js:33
+#: js/congress-admin.js:34 ticket_scanner.js:1601
 msgid "Error"
 msgstr "錯誤"
 
-#: sasoEventtickets_Ticket.php:4766
+#: sasoEventtickets_Ticket.php:4771
 msgid "Please contact us for a solution."
 msgstr "請聯絡我們以取得解決方案。"
 
@@ -6550,97 +6714,97 @@ msgstr "錯誤:"
 msgid "Later"
 msgstr "稍後"
 
-#: backend.js:722 ticket_events.js:220 ticket_scanner.js:1068
+#: backend.js:722 ticket_events.js:220 ticket_scanner.js:1226
 msgctxt "cal"
 msgid "Sun"
 msgstr "日"
 
-#: backend.js:723 ticket_events.js:221 ticket_scanner.js:1069
+#: backend.js:723 ticket_events.js:221 ticket_scanner.js:1227
 msgctxt "cal"
 msgid "Mon"
 msgstr "週一"
 
-#: backend.js:724 ticket_events.js:222 ticket_scanner.js:1070
+#: backend.js:724 ticket_events.js:222 ticket_scanner.js:1228
 msgctxt "cal"
 msgid "Tue"
 msgstr "週二"
 
-#: backend.js:725 ticket_events.js:223 ticket_scanner.js:1071
+#: backend.js:725 ticket_events.js:223 ticket_scanner.js:1229
 msgctxt "cal"
 msgid "Wed"
 msgstr "週三"
 
-#: backend.js:726 ticket_events.js:224 ticket_scanner.js:1072
+#: backend.js:726 ticket_events.js:224 ticket_scanner.js:1230
 msgctxt "cal"
 msgid "Thu"
 msgstr "週四"
 
-#: backend.js:727 ticket_events.js:225 ticket_scanner.js:1073
+#: backend.js:727 ticket_events.js:225 ticket_scanner.js:1231
 msgctxt "cal"
 msgid "Fri"
 msgstr "週五"
 
-#: backend.js:728 ticket_events.js:226 ticket_scanner.js:1074
+#: backend.js:728 ticket_events.js:226 ticket_scanner.js:1232
 msgctxt "cal"
 msgid "Sat"
 msgstr "週六"
 
-#: backend.js:731 ticket_events.js:229 ticket_scanner.js:1077
+#: backend.js:731 ticket_events.js:229 ticket_scanner.js:1235
 msgctxt "cal"
 msgid "Jan"
 msgstr "一月"
 
-#: backend.js:732 ticket_events.js:230 ticket_scanner.js:1078
+#: backend.js:732 ticket_events.js:230 ticket_scanner.js:1236
 msgctxt "cal"
 msgid "Feb"
 msgstr "二月"
 
-#: backend.js:733 ticket_events.js:231 ticket_scanner.js:1079
+#: backend.js:733 ticket_events.js:231 ticket_scanner.js:1237
 msgctxt "cal"
 msgid "Mar"
 msgstr "三月"
 
-#: backend.js:734 ticket_events.js:232 ticket_scanner.js:1080
+#: backend.js:734 ticket_events.js:232 ticket_scanner.js:1238
 msgctxt "cal"
 msgid "Apr"
 msgstr "4 月"
 
-#: backend.js:735 ticket_events.js:233 ticket_scanner.js:1081
+#: backend.js:735 ticket_events.js:233 ticket_scanner.js:1239
 msgctxt "cal"
 msgid "May"
 msgstr "五月"
 
-#: backend.js:736 ticket_events.js:234 ticket_scanner.js:1082
+#: backend.js:736 ticket_events.js:234 ticket_scanner.js:1240
 msgctxt "cal"
 msgid "Jun"
 msgstr "六月"
 
-#: backend.js:737 ticket_events.js:235 ticket_scanner.js:1083
+#: backend.js:737 ticket_events.js:235 ticket_scanner.js:1241
 msgctxt "cal"
 msgid "Jul"
 msgstr "七月"
 
-#: backend.js:738 ticket_events.js:236 ticket_scanner.js:1084
+#: backend.js:738 ticket_events.js:236 ticket_scanner.js:1242
 msgctxt "cal"
 msgid "Aug"
 msgstr "八月"
 
-#: backend.js:739 ticket_events.js:237 ticket_scanner.js:1085
+#: backend.js:739 ticket_events.js:237 ticket_scanner.js:1243
 msgctxt "cal"
 msgid "Sep"
 msgstr "九月"
 
-#: backend.js:740 ticket_events.js:238 ticket_scanner.js:1086
+#: backend.js:740 ticket_events.js:238 ticket_scanner.js:1244
 msgctxt "cal"
 msgid "Oct"
 msgstr "10月"
 
-#: backend.js:741 ticket_events.js:239 ticket_scanner.js:1087
+#: backend.js:741 ticket_events.js:239 ticket_scanner.js:1245
 msgctxt "cal"
 msgid "Nov"
 msgstr "11月"
 
-#: backend.js:742 ticket_events.js:240 ticket_scanner.js:1088
+#: backend.js:742 ticket_events.js:240 ticket_scanner.js:1246
 msgctxt "cal"
 msgid "Dec"
 msgstr "12 月"
@@ -6686,7 +6850,7 @@ msgstr "新增授權權杖"
 
 #: backend.js:971 backend.js:2523 backend.js:6413 backend.js:6434
 #: backend.js:6437 backend.js:6463 backend.js:6553 backend.js:6824
-#: backend.js:7664 ticket_events.js:265 ticket_scanner.js:1109
+#: backend.js:7664 ticket_events.js:265 ticket_scanner.js:1267
 msgctxt "label"
 msgid "Ok"
 msgstr "確定"
@@ -6781,7 +6945,7 @@ msgid "is active"
 msgstr "已啟用"
 
 #: backend.js:1075 backend.js:2542 backend.js:6902 backend.js:7115
-#: backend.js:7538 ticket_scanner.js:1943
+#: backend.js:7538 ticket_scanner.js:2108
 msgctxt "label"
 msgid "Created"
 msgstr "已建立"
@@ -6912,8 +7076,8 @@ msgid "Cancel tickets"
 msgstr ""
 
 #: backend.js:1532 backend.js:1560 backend.js:1786 backend.js:2013
-#: backend.js:2525 backend.js:7212 backend.js:7217 ticket_scanner.js:2557
-#: ticket_scanner.js:2651
+#: backend.js:2525 backend.js:7212 backend.js:7217 ticket_scanner.js:2722
+#: ticket_scanner.js:2816
 msgctxt "label"
 msgid "Close"
 msgstr "關閉"
@@ -7719,7 +7883,7 @@ msgstr "%s 的票券"
 msgid "No details available."
 msgstr "沒有可用的詳細資訊。"
 
-#: backend.js:4236 ticket_scanner.js:293 ticket_scanner.js:1804
+#: backend.js:4236 ticket_scanner.js:371 ticket_scanner.js:1969
 #: wc_backend.js:395 wc_backend.js:608
 msgid "Redeemed"
 msgstr "已兌換"
@@ -9323,7 +9487,7 @@ msgctxt "label"
 msgid "Order line details"
 msgstr ""
 
-#: backend.js:7113 ticket_scanner.js:1982
+#: backend.js:7113 ticket_scanner.js:2147
 msgctxt "label"
 msgid "Ticket"
 msgstr "票券"
@@ -9873,7 +10037,7 @@ msgstr "建立"
 #: js/congress-admin.js:169 js/congress-admin.js:316 js/congress-admin.js:463
 #: js/congress-admin.js:538 js/congress-admin.js:1281 js/seating_admin.js:983
 #: js/seating_admin.js:1464 js/seating_admin.js:1570 js/seating_admin.js:1609
-#: js/seating_frontend.js:398 ticket_scanner.js:978
+#: js/seating_frontend.js:398 ticket_scanner.js:1136
 msgid "Cancel"
 msgstr "取消"
 
@@ -10825,415 +10989,423 @@ msgstr "票券"
 msgid "Order Ticket"
 msgstr "訂購票券"
 
-#: ticket_events.js:114 ticket_events.js:139 ticket_scanner.js:908
-#: ticket_scanner.js:940
+#: ticket_events.js:114 ticket_events.js:139 ticket_scanner.js:1066
+#: ticket_scanner.js:1098
 msgid "Access rights missing. Please login first."
 msgstr "缺少存取權限，請先登入。"
 
-#: ticket_scanner.js:230
+#: ticket_scanner.js:264
 msgid "Next ticket queued — finishing current scan…"
 msgstr ""
 
-#: ticket_scanner.js:257
+#: ticket_scanner.js:300
 msgid "Code read"
 msgstr ""
 
-#: ticket_scanner.js:257
+#: ticket_scanner.js:300
 msgid "sending to server, please wait…"
 msgstr ""
 
-#: ticket_scanner.js:293
+#: ticket_scanner.js:371
 msgid "This ticket was already redeemed by this scanner a moment ago"
 msgstr "此票券剛剛被此掃描器兌換過"
 
 #. translators: %s: ticket number
-#: ticket_scanner.js:318
+#: ticket_scanner.js:414
 msgid "found %s"
 msgstr "找到 %s"
 
-#: ticket_scanner.js:333
+#: ticket_scanner.js:429
 msgid "Auth Token Set"
 msgstr "授權權杖已設定"
 
-#: ticket_scanner.js:338 ticket_scanner.js:376
+#: ticket_scanner.js:434 ticket_scanner.js:472
 msgid "Scan error"
 msgstr "掃描錯誤"
 
-#: ticket_scanner.js:338
+#: ticket_scanner.js:434
 msgid ""
 "QR code content unknown. Can not extract data correctly. Please try a QR "
 "code of a ticket."
 msgstr "QR code 內容不明。無法正確擷取資料。請使用票券的 QR code 再試一次。"
 
-#: ticket_scanner.js:376
+#: ticket_scanner.js:472
 msgid ""
 "Cannot find the public ticket number in the QR code. Please try a QR code of "
 "a ticket."
 msgstr "無法在 QR code 中找到公開票券編號。請使用票券的 QR code 再試一次。"
 
-#: ticket_scanner.js:488
+#: ticket_scanner.js:563
+msgid "Stop Camera"
+msgstr "停止攝影機"
+
+#: ticket_scanner.js:584
 msgid "Start Camera"
 msgstr "開啟相機"
 
-#: ticket_scanner.js:571 ticket_scanner.js:2302
+#: ticket_scanner.js:667 ticket_scanner.js:2467
 msgctxt "label"
 msgid "Ticket Info"
 msgstr ""
 
-#: ticket_scanner.js:585
+#: ticket_scanner.js:681
 msgid "Stop camera"
 msgstr "關閉相機"
 
-#: ticket_scanner.js:601
+#: ticket_scanner.js:697
 msgid "Speak out loud redeem operation (BETA)"
 msgstr "大聲朗讀兌換操作(BETA)"
 
-#: ticket_scanner.js:608
+#: ticket_scanner.js:704
 msgid "Vibrate on scan result"
 msgstr "掃描結果時震動"
 
-#: ticket_scanner.js:619
+#: ticket_scanner.js:715
 msgid "Redeem button at the top"
 msgstr ""
 
-#: ticket_scanner.js:638
+#: ticket_scanner.js:734
 msgid "Hide ticket information"
 msgstr "隱藏票券資訊"
 
-#: ticket_scanner.js:650
+#: ticket_scanner.js:746
 msgid "Display short description if ticket information is hidden"
 msgstr "當票券資訊隱藏時顯示簡短描述"
 
-#: ticket_scanner.js:657
+#: ticket_scanner.js:753
 msgid "Start cam to scan next ticket immediately"
 msgstr "立即開啟相機以掃描下一張票券"
 
-#: ticket_scanner.js:665
+#: ticket_scanner.js:761
 msgid "Use old ticket scanner library - compatibility mode"
 msgstr "使用舊版票券掃描器程式庫 - 相容模式"
 
-#: ticket_scanner.js:674
+#: ticket_scanner.js:770
 msgid "Use classic layout"
 msgstr ""
 
-#: ticket_scanner.js:689 ticket_scanner.js:701
+#: ticket_scanner.js:785 ticket_scanner.js:797
 msgid "Fullscreen"
 msgstr "全螢幕"
 
-#: ticket_scanner.js:701
+#: ticket_scanner.js:797
 msgid "Exit Fullscreen"
 msgstr "離開全螢幕"
 
-#: ticket_scanner.js:959
+#: ticket_scanner.js:1117
 msgid ""
 "This scanner requires an access key. Enter the key the event organizer gave "
 "you."
 msgstr ""
 
-#: ticket_scanner.js:967
+#: ticket_scanner.js:1125
 msgid "Save and scan again"
 msgstr ""
 
-#: ticket_scanner.js:976
+#: ticket_scanner.js:1134
 msgid "Access key saved. Please scan the ticket again."
 msgstr ""
 
 #. translators: %s: confirmed check counter
-#: ticket_scanner.js:993
+#: ticket_scanner.js:1151
 msgid "Confirmed: <b>%s</b>"
 msgstr "已確認: <b>%s</b>"
 
 #. translators: %s: max redeem amount
-#: ticket_scanner.js:995
+#: ticket_scanner.js:1153
 msgid "Max Redeem Amount for this ticket: <b>%s</b>"
 msgstr "此票券的最大兌換次數：<b>%s</b>"
 
 #. translators: 1: redeemd tickets 2: max redeem
-#: ticket_scanner.js:1001
+#: ticket_scanner.js:1159
 msgid "Redeem usage: <b>%1$d</b> of <b>%2$d</b>"
 msgstr "兌換用量：<b>%1$d</b> / <b>%2$d</b>"
 
 #. translators: 1: redeems used today 2: max per day
-#: ticket_scanner.js:1003
+#: ticket_scanner.js:1161
 msgid "Redeems today: <b>%1$d</b> of <b>%2$d</b>"
 msgstr "今日兌換數：<b>%1$d</b> / <b>%2$d</b>"
 
-#: ticket_scanner.js:1192
+#: ticket_scanner.js:1350
 msgid "no code found"
 msgstr "找不到代碼"
 
-#: ticket_scanner.js:1306
+#: ticket_scanner.js:1464
 msgid "Proof of eligibility required"
 msgstr ""
 
-#: ticket_scanner.js:1307
+#: ticket_scanner.js:1465
 msgid ""
 "This ticket is discounted. Please check the eligibility (e.g. ID, student or "
 "retiree pass) before redeeming."
 msgstr ""
 
-#: ticket_scanner.js:1313
+#: ticket_scanner.js:1471
 msgid "Proof checked — redeem"
 msgstr ""
 
-#: ticket_scanner.js:1315
+#: ticket_scanner.js:1473
 msgid "Not eligible — do not redeem"
 msgstr ""
 
-#: ticket_scanner.js:1357
+#: ticket_scanner.js:1515
 msgid "Ticket not redeemed. Please ask for a regular ticket."
 msgstr ""
 
-#: ticket_scanner.js:1375 ticket_scanner.js:1987
+#: ticket_scanner.js:1533 ticket_scanner.js:2152
 msgid "Security code required"
 msgstr "需要安全碼"
 
-#: ticket_scanner.js:1376
+#: ticket_scanner.js:1534
 msgid ""
 "Please hand this device to the customer to enter the security code from "
 "their e-mail or profile."
 msgstr "請將此裝置交給顧客,讓其輸入電子郵件或個人檔案中的安全碼。"
 
-#: ticket_scanner.js:1389 ticket_scanner.js:1393
+#: ticket_scanner.js:1547 ticket_scanner.js:1551
 msgid "Show"
 msgstr "顯示"
 
-#: ticket_scanner.js:1393
+#: ticket_scanner.js:1551
 msgid "Hide"
 msgstr "隱藏"
 
-#: ticket_scanner.js:1399
+#: ticket_scanner.js:1557
 msgid "Confirm code"
 msgstr "確認代碼"
 
-#: ticket_scanner.js:1401 ticket_scanner.js:1999
+#: ticket_scanner.js:1559 ticket_scanner.js:2164
 msgid "Attempts remaining:"
 msgstr "剩餘嘗試次數："
 
-#: ticket_scanner.js:1456
+#: ticket_scanner.js:1614
 msgid "Code valid — please take back the device"
 msgstr "代碼有效 — 請取回裝置"
 
-#: ticket_scanner.js:1458
+#: ticket_scanner.js:1616
 msgid "Continue →"
 msgstr "繼續 →"
 
-#: ticket_scanner.js:1477 ticket_scanner.js:1984
+#: ticket_scanner.js:1635 ticket_scanner.js:2149
 msgid "Ticket locked"
 msgstr "票券已鎖定"
 
-#: ticket_scanner.js:1478
+#: ticket_scanner.js:1636
 msgid ""
 "Too many wrong security code attempts. Please ask the event admin to reset "
 "this ticket."
 msgstr "安全碼錯誤嘗試次數過多。請聯絡活動管理員重設此票券。"
 
-#: ticket_scanner.js:1582
+#: ticket_scanner.js:1740
 msgid "Ticket without a shop order - handed out directly."
 msgstr ""
 
-#: ticket_scanner.js:1663
+#: ticket_scanner.js:1826
 msgid "Ticket paid"
 msgstr "票券已付款"
 
-#: ticket_scanner.js:1665
+#: ticket_scanner.js:1830
 msgid "Ticket NOT paid"
 msgstr "票券尚未付款"
 
-#: ticket_scanner.js:1673
+#: ticket_scanner.js:1838
 msgid "Ticket is already redeemed"
 msgstr "票券已被兌換"
 
 #. translators: %s: date
-#: ticket_scanner.js:1682
+#: ticket_scanner.js:1847
 msgid "Redeemable from %s"
 msgstr "可兌換時間：%s 起"
 
 #. translators: %s: date
-#: ticket_scanner.js:1686
+#: ticket_scanner.js:1851
 msgid "Redeemable until %s"
 msgstr "可兌換至 %s"
 
 #. translators: %s: date
-#: ticket_scanner.js:1690
+#: ticket_scanner.js:1855
 msgid "Bought at %s"
 msgstr "購買於 %s"
 
 #. translators: %s: date
-#: ticket_scanner.js:1696
+#: ticket_scanner.js:1861
 msgid "Expiration at %s"
 msgstr "於 %s 到期"
 
 #. translators: 1: days 2: date
-#: ticket_scanner.js:1700
+#: ticket_scanner.js:1865
 msgid "Expires after %1$d days (%2$s)"
 msgstr "%1$d 天後到期(%2$s)"
 
-#: ticket_scanner.js:1710
+#: ticket_scanner.js:1875
 msgid "<b>Product information</b>"
 msgstr "<b>商品資訊</b>"
 
-#: ticket_scanner.js:1711
+#: ticket_scanner.js:1876
 msgid "#%s - %s"
 msgstr "#%s - %s"
 
-#: ticket_scanner.js:1713
+#: ticket_scanner.js:1878
 msgid "SKU: %s"
 msgstr "SKU：%s"
 
-#: ticket_scanner.js:1808 ticket_scanner.js:1856
+#: ticket_scanner.js:1973 ticket_scanner.js:2021
 msgid "NOT REDEEMED - see reason below"
 msgstr "尚未兌換 - 請參閱下方原因"
 
-#: ticket_scanner.js:1854
+#: ticket_scanner.js:2019
 msgid "ERRORS - see reason below"
 msgstr "錯誤 — 請查看下方原因"
 
-#: ticket_scanner.js:1858
+#: ticket_scanner.js:2023
 msgid "Order Redeemed"
 msgstr "訂單已兌換"
 
-#: ticket_scanner.js:1939
+#: ticket_scanner.js:2104
 msgctxt "label"
 msgid "Order Ticket"
 msgstr "訂購票券"
 
-#: ticket_scanner.js:1941
+#: ticket_scanner.js:2106
 msgctxt "label"
 msgid "Includes"
 msgstr "包含"
 
-#: ticket_scanner.js:1941
+#: ticket_scanner.js:2106
 msgid "%s Products, %s Tickets"
 msgstr "%s 個商品、%s 張票券"
 
-#: ticket_scanner.js:1942
+#: ticket_scanner.js:2107
 msgctxt "label"
 msgid "Order ID"
 msgstr "訂單編號"
 
-#: ticket_scanner.js:1944
+#: ticket_scanner.js:2109
 msgctxt "label"
 msgid "Completed"
 msgstr "已完成"
 
-#: ticket_scanner.js:1945
+#: ticket_scanner.js:2110
 msgctxt "label"
 msgid "Paid"
 msgstr "已付款"
 
-#: ticket_scanner.js:1946
+#: ticket_scanner.js:2111
 msgctxt "label"
 msgid "Redeem Complete Order"
 msgstr "兌換整筆訂單"
 
-#: ticket_scanner.js:2038
+#: ticket_scanner.js:2203
 msgctxt "label"
 msgid "Confirm codes"
 msgstr "確認代碼"
 
 #. translators: %s: order status
-#: ticket_scanner.js:2295
+#: ticket_scanner.js:2460
 msgid "Ticket is NOT paid (%s)."
 msgstr "票券尚未付款(%s)。"
 
-#: ticket_scanner.js:2297
+#: ticket_scanner.js:2462
 msgctxt "label"
 msgid "Reload"
 msgstr "重新載入"
 
-#: ticket_scanner.js:2308 ticket_scanner.js:2311
+#: ticket_scanner.js:2473 ticket_scanner.js:2476
 msgctxt "label"
 msgid "PDF"
 msgstr "PDF"
 
-#: ticket_scanner.js:2319 ticket_scanner.js:2322
+#: ticket_scanner.js:2484 ticket_scanner.js:2487
 msgctxt "label"
 msgid "Badge"
 msgstr "標籤"
 
-#: ticket_scanner.js:2337
+#: ticket_scanner.js:2502
 msgctxt "label"
 msgid "Venue Image"
 msgstr "場地圖片"
 
-#: ticket_scanner.js:2344 ticket_scanner.js:2605
+#: ticket_scanner.js:2509 ticket_scanner.js:2770
 msgctxt "label"
 msgid "Seating Plan"
 msgstr "座位圖"
 
-#: ticket_scanner.js:2365
+#: ticket_scanner.js:2530
 msgctxt "label"
 msgid "Redeem again"
 msgstr ""
 
-#: ticket_scanner.js:2366
+#: ticket_scanner.js:2531
 msgctxt "label"
 msgid "Redeem Ticket"
 msgstr "兌換票券"
 
-#: ticket_scanner.js:2524
+#: ticket_scanner.js:2689
 msgctxt "label"
 msgid "Venue"
 msgstr "場地"
 
-#: ticket_scanner.js:2537 ticket_scanner.js:2618
+#: ticket_scanner.js:2702 ticket_scanner.js:2783
 msgctxt "label"
 msgid "Seat"
 msgstr "座位"
 
-#: ticket_scanner.js:2571
+#: ticket_scanner.js:2736
 msgid "Loading seating plan..."
 msgstr "正在載入座位圖……"
 
-#: ticket_scanner.js:2581
+#: ticket_scanner.js:2746
 msgctxt "label"
 msgid "Failed to load seating plan"
 msgstr "無法載入座位圖"
 
-#: ticket_scanner.js:2585
+#: ticket_scanner.js:2750
 msgctxt "label"
 msgid "Error loading seating plan"
 msgstr "載入座位圖時發生錯誤"
 
-#: ticket_scanner.js:2591
+#: ticket_scanner.js:2756
 msgctxt "label"
 msgid "Seating plan data not available"
 msgstr "座位圖資料無法取得"
 
-#: ticket_scanner.js:2643
+#: ticket_scanner.js:2808
 msgctxt "label"
 msgid "No seating plan visualization available."
 msgstr "沒有可用的座位表視覺化。"
 
 #. translators: %d: amount redeemed tickets
-#: ticket_scanner.js:2664
+#: ticket_scanner.js:2829
 msgid "%d tickets of this event (product) redeemed already by stats"
 msgstr "本活動（商品）依統計已有 %d 張票券兌換"
 
 #. translators: %d: amount redeemed tickets
-#: ticket_scanner.js:2668
+#: ticket_scanner.js:2833
 msgid "%d tickets of this event (product) redeemed already"
 msgstr "本活動（商品）已有 %d 張票券兌換"
 
 #. translators: %d: amount redeemed tickets
-#: ticket_scanner.js:2672
+#: ticket_scanner.js:2837
 msgid "%d tickets of this event (product) not redeemed yet"
 msgstr "本活動（商品）尚有 %d 張票券未兌換"
 
 #. translators: %s: time of last scan
-#: ticket_scanner.js:2700 ticket_scanner.js:2703
+#: ticket_scanner.js:2865 ticket_scanner.js:2868
 msgid "Last scan: %s"
 msgstr "最後掃描：%s"
 
-#: ticket_scanner.js:2752
+#: ticket_scanner.js:2917
 msgid "For QR code barcode scanner"
 msgstr "用於 QR code 條碼掃描器"
 
-#: ticket_scanner.js:2754
+#: ticket_scanner.js:2919
 msgctxt "attr"
 msgid "Type in the ticket number and hit ENTER (optional to scanning)"
 msgstr "輸入票券編號後按 ENTER（可取代掃描）"
+
+#: ticket_scanner.js:2960
+msgid "Clear the stored cam device"
+msgstr "清除已儲存的攝影機裝置"
 
 #: validator.js:220
 msgid "Scan QR Code"
@@ -11278,53 +11450,6 @@ msgstr ""
 #: wc_frontend.js:176
 msgid "This code is not valid for this product."
 msgstr ""
-
-#: sasoEventtickets_Options.php:362
-msgid "Green — calm confirmation until the next scan (default)"
-msgstr "綠色 — 平靜確認，直到下次掃描（預設）"
-
-#: sasoEventtickets_Options.php:363
-msgid "Red — show the echo like a normal \"already redeemed\" ticket"
-msgstr "紅色 — 將回顯顯示為一般「已兌換」票券"
-
-#: sasoEventtickets_Options.php:364
-msgid "Orange — show the echo as an orange warning"
-msgstr "橙色 — 將回顯顯示為橙色警告"
-
-#: sasoEventtickets_Options.php:365
-msgid ""
-"Off — no calm echo, a re-scan shows the normal \"already redeemed\" message"
-msgstr "關閉 — 無平靜回顯，重新掃描時顯示一般「已兌換」訊息"
-
-#: sasoEventtickets_Options.php:367
-msgid ""
-"Scanner: behavior when this scanner re-scans a ticket it redeemed itself "
-"(calm echo)"
-msgstr "掃描器：當此掃描器重新掃描自己兌換過的票券時的行為（平靜回顯）"
-
-#: sasoEventtickets_Options.php:367
-msgid ""
-"After a scan & redeem, the scanner shows a calm confirmation instead of the "
-"red \"already redeemed\" error when the same ticket is scanned again on the "
-"same device. Choose how that confirmation looks: Green (default, current "
-"behavior — shown until the next scan), Red or Orange to display it as a "
-"visible warning, or Off — then the re-scan is handled like any other ticket "
-"and shows the normal red \"already redeemed\" message. This is a global "
-"setting for the site owner, not a personal scanner setting."
-msgstr "掃描並兌換後，若同一張票券在同一裝置上被再次掃描，掃描器會顯示平靜確認，而不是紅色的「已兌換」錯誤。請選擇此確認的顯示方式：綠色（預設，目前行為 — 一直顯示到下次掃描）、紅色或橙色（以醒目警告顯示），或關閉 — 此時重新掃描將像其他票券一樣處理，並顯示一般的紅色「已兌換」訊息。這是網站擁有者的全域設定，並非掃描器的個人設定。"
-
-#: sasoEventtickets_Options.php:368
-msgid "Scanner: show the calm echo only for this many seconds"
-msgstr "掃描器：平靜回顯僅顯示此秒數"
-
-#: sasoEventtickets_Options.php:368
-msgid ""
-"Time window for the calm echo (see the option above). Enter 0 to keep the "
-"current behavior: the echo stays until the next scan. Enter a number of "
-"seconds (for example 5) to make the echo disappear automatically after this "
-"time and to treat a later re-scan of the same ticket like any foreign "
-"\"already redeemed\" ticket (red). Default is 0."
-msgstr "平靜回顯的時間窗口（見上方選項）。輸入 0 可保持目前行為：回顯會保留到下次掃描。輸入秒數（例如 5）可讓回顯在該時間後自動消失，且之後對同一票券的重新掃描將按外來「已兌換」票券處理（紅色）。預設值為 0。"
 
 #~ msgid "soon"
 #~ msgstr "即將"

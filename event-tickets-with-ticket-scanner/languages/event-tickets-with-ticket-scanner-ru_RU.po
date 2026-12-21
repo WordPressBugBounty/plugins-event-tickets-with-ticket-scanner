@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: Serial Codes Generator and Validator 2.9.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/event-tickets-"
 "with-ticket-scanner\n"
-"POT-Creation-Date: 2026-12-16T16:44:25+00:00\n"
+"POT-Creation-Date: 2026-12-21T09:28:28+00:00\n"
 "PO-Revision-Date: 2026-03-24 18:00+0100\n"
 "Last-Translator: \n"
 "Language-Team: Russian\n"
@@ -15,6 +15,14 @@ msgstr ""
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
 #. Plugin Name of the plugin
+#: sasoEventtickets_Options.php:293
+msgid "If a role is chosen, then the users with this role can create, rename and delete ticket lists in the event ticket admin area, without the administrator rights. A ticket list is a name and its own message texts - it contains no buyer data, no ticket code and no scanner token. Off by default: only the administrator can manage ticket lists."
+msgstr "Если выбрана роль, то пользователи с этой ролью смогут создавать, переименовывать и удалять списки билетов в разделе администрирования билетов на мероприятие, без прав администратора. Список билетов — это название и собственные тексты сообщений: он не содержит данных покупателей, кодов билетов и токенов сканера. По умолчанию отключено: управлять списками билетов может только администратор."
+
+#: sasoEventtickets_Options.php:293
+msgid "Allow the specific role to manage ticket lists"
+msgstr "Разрешить этой роли управлять списками билетов"
+
 #: index.php
 msgid "Event Tickets with Ticket Scanner"
 msgstr "Event Tickets with Ticket Scanner"
@@ -86,7 +94,7 @@ msgstr "Загрузка…"
 #: includes/congress/class-template-variables.php:16
 #: includes/congress/class-template-variables.php:17
 #: includes/congress/class-template-variables.php:18
-#: sasoEventtickets_AdminSettings.php:5774 sasoEventtickets_Options.php:733
+#: sasoEventtickets_AdminSettings.php:5774 sasoEventtickets_Options.php:766
 #: backend.js:4226 wc_backend.js:387 wc_backend.js:584
 msgid "Ticket"
 msgstr "Билет"
@@ -108,7 +116,7 @@ msgid "Start time"
 msgstr "Время начала"
 
 #: includes/congress/class-template-variables.php:16
-#: sasoEventtickets_Options.php:735
+#: sasoEventtickets_Options.php:768
 msgid "Location"
 msgstr "Место проведения"
 
@@ -141,7 +149,7 @@ msgstr "Заказ оплачен:"
 #: includes/congress/class-template-variables.php:21
 #: includes/congress/class-template-variables.php:22
 #: includes/congress/class-template-variables.php:23
-#: sasoEventtickets_AdminSettings.php:5759 sasoEventtickets_Options.php:737
+#: sasoEventtickets_AdminSettings.php:5759 sasoEventtickets_Options.php:770
 msgid "Customer"
 msgstr "Клиент"
 
@@ -512,12 +520,12 @@ msgid "Open seating plan and publish"
 msgstr ""
 
 #. translators: %s = portal label, e.g. "Infos", "Opera"
-#: includes/wallet/class-wallet-rest.php:276
+#: includes/wallet/class-wallet-rest.php:275
 #, php-format
 msgid "Open %s"
 msgstr "Открыть %s"
 
-#: includes/woocommerce/class-email.php:443 sasoEventtickets_Options.php:1007
+#: includes/woocommerce/class-email.php:443 sasoEventtickets_Options.php:1040
 msgid "Open your congress page"
 msgstr "Открыть страницу конгресса"
 
@@ -704,8 +712,8 @@ msgstr "День(дней) на билет"
 
 #: includes/woocommerce/class-order.php:1009
 #: includes/woocommerce/class-order.php:1015
-#: includes/woocommerce/class-order.php:1260 sasoEventtickets_Options.php:736
-#: sasoEventtickets_Ticket.php:1464 backend.js:8019 js/seating_admin.js:1582
+#: includes/woocommerce/class-order.php:1260 sasoEventtickets_Options.php:769
+#: sasoEventtickets_Ticket.php:1469 backend.js:8019 js/seating_admin.js:1582
 msgid "Seat"
 msgstr "Место"
 
@@ -1375,65 +1383,65 @@ msgstr "неверный product_id"
 msgid "invalid date format — expected Y-m-d"
 msgstr "неверный формат даты — ожидается Y-m-d"
 
-#: index.php:148 backend.js:7538
+#: index.php:147 backend.js:7538
 msgid "is active"
 msgstr "активен"
 
-#: index.php:782 index.php:910 index.php:915
+#: index.php:781 index.php:909 index.php:914
 msgid "Add to Vollstart Wallet"
 msgstr "Добавить в Vollstart Wallet"
 
 #. translators: %s: name of the shop
-#: index.php:813
+#: index.php:812
 #, php-format
 msgid "Ticket for %s"
 msgstr ""
 
-#: index.php:817
+#: index.php:816
 msgid "Send to phone"
 msgstr ""
 
-#: index.php:818
+#: index.php:817
 msgid ""
 "Only send it to the person who is coming — whoever has the link can show the "
 "QR code."
 msgstr ""
 
-#: index.php:917
+#: index.php:916
 msgid "Add to Wallet"
 msgstr "Добавить в Wallet"
 
-#: index.php:1191
+#: index.php:1190
 msgid "Event Tickets is active."
 msgstr ""
 
-#: index.php:1192
+#: index.php:1191
 msgid ""
 "Two steps and your shop can sell and check tickets: connect a product with a "
 "ticket list, and give your door team access to the scanner."
 msgstr ""
 
-#: index.php:1195
+#: index.php:1194
 msgid "Set up now"
 msgstr ""
 
-#: index.php:1217
+#: index.php:1216
 msgid "Event Tickets"
 msgstr "Event Tickets"
 
-#: index.php:1226
+#: index.php:1225
 msgid "You do not have sufficient permissions to access this page."
 msgstr "У вас недостаточно прав для доступа к этой странице."
 
-#: index.php:1325 index.php:1372
+#: index.php:1324 index.php:1371
 msgid "Version"
 msgstr "Версия"
 
-#: index.php:1348
+#: index.php:1347
 msgid "Click here, to visit the documentation of this plugin."
 msgstr "Нажмите здесь, чтобы перейти к документации этого плагина."
 
-#: index.php:1349
+#: index.php:1348
 msgid ""
 "You can use this plugin to sell tickets and even redeem them. Check out the "
 "documentation for"
@@ -1441,46 +1449,46 @@ msgstr ""
 "Этот плагин можно использовать для продажи билетов и их погашения. "
 "Дополнительную информацию см. в документации"
 
-#: index.php:1349
+#: index.php:1348
 msgid "more details here"
 msgstr "подробнее здесь"
 
-#: index.php:1354
+#: index.php:1353
 msgid "Plugin Rating"
 msgstr "Оценка плагина"
 
-#: index.php:1356
+#: index.php:1355
 msgid "If you like our plugin, then please give us a"
 msgstr "Если вам нравится наш плагин, пожалуйста, поставьте нам"
 
-#: index.php:1361
+#: index.php:1360
 msgid "Premium Homepage"
 msgstr "Главная страница премиум-версии"
 
-#: index.php:1363
+#: index.php:1362
 msgid "You can find more details about the"
 msgstr "Подробнее можно узнать в"
 
-#: index.php:1363
+#: index.php:1362
 msgid "premium version here"
 msgstr "премиум-версия здесь"
 
-#: index.php:1369
+#: index.php:1368
 msgid "Maintenance &amp; Support"
 msgstr ""
 
 #. translators: %s: date of the last plugin update
-#: index.php:1377
+#: index.php:1376
 #, php-format
 msgid "last updated %s"
 msgstr ""
 
-#: index.php:1381
+#: index.php:1380
 msgid "See what changed in each release"
 msgstr ""
 
 #. translators: %d: average number of hours until support replies
-#: index.php:1385
+#: index.php:1384
 #, php-format
 msgid "Support replies in %d hour on average."
 msgid_plural "Support replies in %d hours on average."
@@ -1488,119 +1496,119 @@ msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
 
-#: index.php:1388
+#: index.php:1387
 msgid "Ask a question"
 msgstr ""
 
-#: index.php:1395
+#: index.php:1394
 msgid "Shortcodes"
 msgstr "Шорткоды"
 
-#: index.php:1405
+#: index.php:1404
 msgid "Event calendar form"
 msgstr ""
 
-#: index.php:1406
+#: index.php:1405
 msgid "Displays the event calendar. Supports parameters below."
 msgstr ""
 
-#: index.php:1408
+#: index.php:1407
 msgid "Number of months to display (higher than 0). Default: 3"
 msgstr ""
 
-#: index.php:1414
+#: index.php:1413
 msgid "Assigned tickets and codes"
 msgstr ""
 
-#: index.php:1415
+#: index.php:1414
 msgid "Displays tickets assigned to the current user or a specific order."
 msgstr ""
 
-#: index.php:1417
+#: index.php:1416
 msgid "Show tickets from a specific order (user must own it)"
 msgstr ""
 
-#: index.php:1418
+#: index.php:1417
 msgid "Output format. Values: json"
 msgstr "Формат вывода. Значения: json"
 
-#: index.php:1419
+#: index.php:1418
 msgid ""
 "Fields to show: codes, validation, user, used, confirmedCount, woocommerce, "
 "wc_rp, wc_ticket"
 msgstr ""
 
-#: index.php:1420
+#: index.php:1419
 msgid "Show download button for all tickets as PDF. Values: true/false"
 msgstr ""
 
-#: index.php:1425 sasoEventtickets_Options.php:294
-#: sasoEventtickets_Ticket.php:2794
+#: index.php:1424 sasoEventtickets_Options.php:294
+#: sasoEventtickets_Ticket.php:2799
 msgid "Ticket scanner"
 msgstr "Сканер билетов"
 
-#: index.php:1426
+#: index.php:1425
 msgid ""
 "Embeds the browser-based scanner in a page. Useful when the standalone "
 "scanner URL has security restrictions."
 msgstr ""
 
-#: index.php:1431
+#: index.php:1430
 msgid "Ticket detail view"
 msgstr ""
 
-#: index.php:1432
+#: index.php:1431
 msgid ""
 "Shows the ticket detail page within a page. Useful when /ticket/ URL "
 "rewriting fails."
 msgstr ""
 
-#: index.php:1434
+#: index.php:1433
 msgid "Read ?ticket=CODE from URL (default behaviour)"
 msgstr ""
 
-#: index.php:1435
+#: index.php:1434
 msgid "Show details for a specific code directly"
 msgstr ""
 
-#: index.php:1440
+#: index.php:1439
 msgid "Shop catalog"
 msgstr ""
 
-#: index.php:1441
+#: index.php:1440
 msgid ""
 "Public shop catalog: lists marked \"show in shop\" appear with their active "
 "products, grouped by category."
 msgstr ""
 
-#: index.php:1443
+#: index.php:1442
 msgid "Comma-separated list ids to limit the catalog to (optional)"
 msgstr ""
 
-#: index.php:1449
+#: index.php:1448
 msgid "Event detail page"
 msgstr ""
 
-#: index.php:1450
+#: index.php:1449
 msgid ""
 "Public detail page of one \"show in shop\" list: event date, time and "
 "location with its buyable products. Buy buttons open the event's online shop "
 "page (premium) with the ticket type preselected."
 msgstr ""
 
-#: index.php:1452
+#: index.php:1451
 msgid "Show details for this list id directly"
 msgstr ""
 
-#: index.php:1453
+#: index.php:1452
 msgid "Read ?event=LISTID from URL (default behaviour)"
 msgstr ""
 
-#: index.php:1459
+#: index.php:1458
 msgid "Ticket buy button"
 msgstr ""
 
-#: index.php:1460
+#: index.php:1459
 msgid ""
 "Buy button for a ticket list or a concrete ticket on any post: links the "
 "event shop page (premium) with the ticket type preselected, else the linked "
@@ -1608,60 +1616,60 @@ msgid ""
 "included."
 msgstr ""
 
-#: index.php:1462
+#: index.php:1461
 msgid ""
 "Code list name, or a numeric list / product / ticket id (at least one of "
 "ticket / type is required)"
 msgstr ""
 
-#: index.php:1463
+#: index.php:1462
 msgid "Ticket type (product name) inside the list to preselect"
 msgstr ""
 
-#: index.php:1464
+#: index.php:1463
 msgid ""
 "Show \"X of Y available\" when a contingent limit is set. Values: 1/0. "
 "Default: 1"
 msgstr ""
 
-#: index.php:1465
+#: index.php:1464
 msgid ""
 "Scarcity hint shown when only few tickets are left (your text; English "
 "default when empty)"
 msgstr ""
 
-#: index.php:1466
+#: index.php:1465
 msgid "Button label. Default: \"Buy tickets\""
 msgstr ""
 
-#: index.php:1474
+#: index.php:1473
 msgid "Shortcode"
 msgstr ""
 
-#: index.php:1475 js/seating_admin.js:1542
+#: index.php:1474 js/seating_admin.js:1542
 msgid "Description"
 msgstr "Описание"
 
-#: index.php:1501
+#: index.php:1500
 msgid "PHP Filters"
 msgstr "PHP-фильтры"
 
-#: index.php:1502
+#: index.php:1501
 msgid ""
 "You can use PHP code to register your filter functions for the validation "
 "check."
 msgstr ""
 "Для регистрации функций-фильтров проверки вы можете использовать PHP-код."
 
-#: index.php:1503
+#: index.php:1502
 msgid "Click here for more help about the functions"
 msgstr "Нажмите здесь для подробной справки о функциях"
 
-#: index.php:1512
+#: index.php:1511
 msgid "For plugin developers: show your checkout fields on the ticket"
 msgstr "Разработчикам плагинов: покажите свои поля заказа на билете"
 
-#: index.php:1513
+#: index.php:1512
 msgid ""
 "Does your plugin add fields to the checkout or to the order? Register them "
 "here and they are listed where our users write their ticket template, so "
@@ -1675,7 +1683,7 @@ msgstr ""
 "самих значений мы не нужны: шаблон билета читает любую мета заказа через "
 "ORDER.get_meta(\"ваш_ключ\")."
 
-#: index.php:1517
+#: index.php:1516
 msgid ""
 "Your function receives an array and returns it with your fields added. Two "
 "keys per field are enough:"
@@ -1683,15 +1691,15 @@ msgstr ""
 "Ваша функция получает массив и возвращает его с добавленными полями. Двух "
 "ключей на поле достаточно:"
 
-#: index.php:1519
+#: index.php:1518
 msgid "the order meta key, exactly as you store it"
 msgstr "мета-ключ заказа ровно в том виде, в каком вы его сохраняете"
 
-#: index.php:1520
+#: index.php:1519
 msgid "what the field is called for the shop owner"
 msgstr "как поле называется для владельца магазина"
 
-#: index.php:1522
+#: index.php:1521
 msgid ""
 "The heading above your fields is the name of your plugin - we take it from "
 "the plugin the callback lives in, you do not have to send it. Want a "
@@ -1701,143 +1709,143 @@ msgstr ""
 "плагина, в котором находится обработчик, присылать его не нужно. Хотите "
 "другой заголовок? Укажите его один раз как ключ массива:"
 
-#: index.php:1699
+#: index.php:1698
 msgid "Connected"
 msgstr ""
 
-#: index.php:1700
+#: index.php:1699
 msgid "Offline — scans are validated locally and queued"
 msgstr ""
 
 #. translators: %s: number of preloaded tickets
-#: index.php:1702
+#: index.php:1701
 #, php-format
 msgid "Preloaded tickets: %s"
 msgstr ""
 
 #. translators: %s: number of tickets waiting for sync
-#: index.php:1704
+#: index.php:1703
 #, php-format
 msgid "Waiting for sync: %s"
 msgstr ""
 
 #. translators: %s: number of conflicts after the last sync
-#: index.php:1706
+#: index.php:1705
 #, php-format
 msgid "Conflicts after last sync: %s"
 msgstr ""
 
-#: index.php:1707
+#: index.php:1706
 msgid "Sync now"
 msgstr ""
 
-#: index.php:1708
+#: index.php:1707
 msgid "Offline scanner"
 msgstr ""
 
-#: index.php:1709
+#: index.php:1708
 msgid "Pack too large — restrict the offline lists on the auth token"
 msgstr ""
 
-#: index.php:1710
+#: index.php:1709
 msgid "Sync failed — will retry"
 msgstr ""
 
-#: index.php:1711
+#: index.php:1710
 msgid "Unknown ticket (offline)"
 msgstr ""
 
-#: index.php:1712
+#: index.php:1711
 msgid "CVV-protected ticket — an online connection is required"
 msgstr ""
 
-#: index.php:1713
+#: index.php:1712
 msgid "Already redeemed (offline state)"
 msgstr ""
 
-#: index.php:1714
+#: index.php:1713
 msgid "Valid — saved, queued for sync"
 msgstr ""
 
-#: index.php:1715
+#: index.php:1714
 msgid "Offline scanning?"
 msgstr ""
 
-#: index.php:1716
+#: index.php:1715
 msgid ""
 "Preload the tickets onto this device so scanning keeps working when the "
 "connection drops?"
 msgstr ""
 
-#: index.php:1717
+#: index.php:1716
 msgid "Load tickets — from today onwards"
 msgstr ""
 
-#: index.php:1718
+#: index.php:1717
 msgid "Load tickets — today only"
 msgstr ""
 
-#: index.php:1719
+#: index.php:1718
 msgid "No, stay online"
 msgstr ""
 
-#: index.php:1720
+#: index.php:1719
 msgid "Offline…"
 msgstr ""
 
-#: index.php:1721
+#: index.php:1720
 msgid "Loading tickets…"
 msgstr ""
 
-#: index.php:1797
+#: index.php:1808
 msgid "No ticket code provided. Use ?ticket=YOUR-CODE in the URL."
 msgstr "Код билета не указан. Используйте ?ticket=ВАШ-КОД в URL."
 
-#: index.php:1886
+#: index.php:1897
 msgid "Download All Tickets as PDF"
 msgstr "Скачать все билеты в формате PDF"
 
 #. translators: %d: maximum number of tickets
-#: index.php:1892
+#: index.php:1903
 #, php-format
 msgid ""
 "Too many tickets (%1$d). Maximum %2$d tickets can be downloaded at once."
 msgstr ""
 "Слишком много билетов (%1$d). За раз можно скачать не более %2$d билетов."
 
-#: index.php:1924
+#: index.php:1935
 msgid "You must be logged in to download tickets."
 msgstr "Для скачивания билетов необходимо войти в систему."
 
-#: index.php:1930
+#: index.php:1941
 msgid "Security check failed. Please refresh the page and try again."
 msgstr ""
 "Проверка безопасности не пройдена. Обновите страницу и попробуйте снова."
 
-#: index.php:1937 wc_backend.js:339
+#: index.php:1948 wc_backend.js:339
 msgid "No tickets found."
 msgstr "Билеты не найдены."
 
 #. translators: %d: maximum number of tickets
-#: index.php:1946
+#: index.php:1957
 #, php-format
 msgid "Too many tickets. Maximum %d tickets can be downloaded at once."
 msgstr "Слишком много билетов. За раз можно скачать не более %d билетов."
 
-#: index.php:1965
+#: index.php:1976
 msgid "Error generating PDF. Please try again later."
 msgstr "Ошибка создания PDF. Пожалуйста, попробуйте позже."
 
-#: index.php:2051
+#: index.php:2062
 msgid "You do not have permission to view tickets for this order."
 msgstr "У вас нет прав на просмотр билетов для этого заказа."
 
-#: index.php:2276 index.php:2915 ticket_scanner.js:321
+#: index.php:2287 index.php:2926 ticket_scanner.js:417
 msgid "...loading..."
 msgstr "...загрузка..."
 
 #. translators: 1: number of tickets still available, 2: total contingent of the list/product
-#: index.php:2368
+#: index.php:2379
 #, php-format
 msgid "%1$d of %2$d ticket available"
 msgid_plural "%1$d of %2$d tickets available"
@@ -1845,34 +1853,34 @@ msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
 
-#: index.php:2377
+#: index.php:2388
 msgid "Only a few tickets left!"
 msgstr ""
 
-#: index.php:2388
+#: index.php:2399
 msgid "Buy tickets"
 msgstr ""
 
 #. translators: %s: tax rate percentage
-#: index.php:2747
+#: index.php:2758
 #, php-format
 msgid "incl. %s %% VAT"
 msgstr ""
 
-#: index.php:2755
+#: index.php:2766
 msgid "included"
 msgstr ""
 
-#: index.php:2757
+#: index.php:2768
 msgid "Add-on"
 msgstr ""
 
-#: index.php:2761
+#: index.php:2772
 msgid "Buy"
 msgstr "Купить"
 
 #. translators: %1$s: expiration date, %2$s: renewal URL
-#: index.php:2983
+#: index.php:2994
 #, php-format
 msgid ""
 "Your Event-Tickets Premium subscription expires on %1$s. %2$sRenew now%3$s "
@@ -1882,7 +1890,7 @@ msgstr ""
 "сейчас%3$s, чтобы сохранить все функции."
 
 #. translators: %1$d: days remaining in grace period, %2$s: renewal URL
-#: index.php:3000
+#: index.php:3011
 #, php-format
 msgid ""
 "Your Premium subscription has expired. You have %1$d days remaining before "
@@ -1892,7 +1900,7 @@ msgstr ""
 "%2$sАктивировать снова%3$s"
 
 #. translators: %1$s: renewal URL
-#: index.php:3008
+#: index.php:3019
 #, php-format
 msgid ""
 "Your Premium subscription has expired. Premium features are now limited. "
@@ -1902,26 +1910,26 @@ msgstr ""
 "%1$sАктивировать снова%2$s"
 
 #. translators: %d: number of missed features
-#: index.php:3066
+#: index.php:3077
 #, php-format
 msgid "You're missing %d new premium features!"
 msgstr "Вам не хватает %d новых премиум-функций!"
 
 #. translators: %d: number of additional features not listed
-#: index.php:3076
+#: index.php:3087
 #, php-format
 msgid "...and %d more"
 msgstr "...и ещё %d"
 
-#: index.php:3080
+#: index.php:3091
 msgid "Renew now"
 msgstr "Продлить сейчас"
 
-#: index.php:3123
+#: index.php:3134
 msgid "unknown"
 msgstr "неизвестно"
 
-#: index.php:3137
+#: index.php:3148
 msgid ""
 "Event Tickets: Your Premium subscription has expired. Please renew your "
 "license to continue using Premium features."
@@ -1929,7 +1937,7 @@ msgstr ""
 "Event Tickets: срок вашей подписки Premium истёк. Пожалуйста, продлите "
 "лицензию, чтобы продолжить пользоваться премиум-функциями."
 
-#: index.php:3141
+#: index.php:3152
 msgid ""
 "Event Tickets: The Starter plugin is installed. Please update to the latest "
 "Premium version within the Plugins page."
@@ -1938,7 +1946,7 @@ msgstr ""
 "последней версии Premium на странице Плагины."
 
 #. translators: %s: installed Premium plugin version
-#: index.php:3147
+#: index.php:3158
 #, php-format
 msgid ""
 "Event Tickets: Your Premium plugin (v%s) is outdated and not compatible with "
@@ -1946,67 +1954,67 @@ msgid ""
 msgstr ""
 "Event Tickets: ваш плагин Premium (v%s) устарел и несовместим с этой версией."
 
-#: index.php:3162
+#: index.php:3173
 msgid "Solution: Renew Your Premium License"
 msgstr "Решение: продлите премиум-лицензию"
 
-#: index.php:3164
+#: index.php:3175
 msgid "Renew your license"
 msgstr "Продлите вашу лицензию"
 
-#: index.php:3166
+#: index.php:3177
 msgid "Update your license key in Event Tickets settings"
 msgstr "Обновите ваш лицензионный ключ в настройках Event Tickets"
 
-#: index.php:3168 index.php:3211
+#: index.php:3179 index.php:3222
 msgid "Enter your license key in Event Tickets settings"
 msgstr "Введите ваш лицензионный ключ в настройках Event Tickets"
 
-#: index.php:3170
+#: index.php:3181
 msgid "Click \"Check License\" to verify your new subscription"
 msgstr "Нажмите «Check License», чтобы проверить вашу новую подписку"
 
-#: index.php:3171
+#: index.php:3182
 msgid "Update the Premium plugin via Plugins > Updates"
 msgstr "Обновите Премиум-плагин через Плагины > Обновления"
 
-#: index.php:3176
+#: index.php:3187
 msgid "Renew License"
 msgstr "Продлить лицензию"
 
-#: index.php:3179
+#: index.php:3190
 msgid ""
 "Contact support via support@vollstart.com if you think this is not correct."
 msgstr ""
 "Свяжитесь с поддержкой по адресу support@vollstart.com, если вы считаете, "
 "что это неверно."
 
-#: index.php:3191
+#: index.php:3202
 msgid "Solution: Update to Premium via Plugins Page"
 msgstr "Решение: обновитесь до Премиум через страницу плагинов"
 
 #. translators: %s: plugin folder name
-#: index.php:3196
+#: index.php:3207
 #, php-format
 msgid ""
 "It looks like the full Premium plugin is ALREADY installed (%s) next to the "
 "Starter — the Starter only needs to be removed:"
 msgstr ""
 
-#: index.php:3201
+#: index.php:3212
 msgid "Go to Plugins > Installed Plugins"
 msgstr ""
 
-#: index.php:3202
+#: index.php:3213
 msgid "Deactivate and DELETE the entry labeled \"Starter\" (version 1.5.x)"
 msgstr ""
 
-#: index.php:3203
+#: index.php:3214
 msgid ""
 "This warning disappears immediately — your Premium license keeps working"
 msgstr ""
 
-#: index.php:3207
+#: index.php:3218
 msgid ""
 "The Starter plugin needs to be updated to Premium. Please update within the "
 "Plugins page:"
@@ -2014,27 +2022,27 @@ msgstr ""
 "Стартовый плагин необходимо обновить до Премиум. Пожалуйста, обновите на "
 "странице Плагины:"
 
-#: index.php:3213 index.php:3246
+#: index.php:3224 index.php:3257
 msgid "Go to Plugins > Add New > Upload Plugin"
 msgstr "Перейдите в Плагины > Добавить новый > Загрузить плагин"
 
-#: index.php:3214
+#: index.php:3225
 msgid "Upload the Premium ZIP file"
 msgstr "Загрузите ZIP-файл Премиум"
 
-#: index.php:3215
+#: index.php:3226
 msgid "WordPress will replace the Starter plugin with Premium"
 msgstr "WordPress заменит Starter плагин на Premium"
 
-#: index.php:3216
+#: index.php:3227
 msgid "Click \"Replace current with uploaded\" and activate"
 msgstr "Нажмите «Replace current with uploaded» и активируйте"
 
-#: index.php:3225
+#: index.php:3236
 msgid "Solution: Update Premium Plugin"
 msgstr "Решение: обновите премиум-плагин"
 
-#: index.php:3227
+#: index.php:3238
 msgid ""
 "Your current Premium plugin is outdated and incompatible. Premium features "
 "have been temporarily disabled to prevent errors. Your tickets and data are "
@@ -2045,34 +2053,34 @@ msgstr ""
 "безопасности."
 
 #. translators: %s: installed Premium plugin version
-#: index.php:3232
+#: index.php:3243
 #, php-format
 msgid "Required version: 1.6.0 or higher. You have: %s"
 msgstr "Требуемая версия: 1.6.0 или выше. У вас: %s"
 
-#: index.php:3237
+#: index.php:3248
 msgid "To restore premium features:"
 msgstr "Чтобы восстановить премиум-функции:"
 
 #. translators: %s: URL to account
-#: index.php:3242
+#: index.php:3253
 #, php-format
 msgid "Download the latest Premium from your %1$saccount%2$s"
 msgstr "Скачайте последнюю версию Premium из вашего %1$sаккаунта%2$s"
 
-#: index.php:3247
+#: index.php:3258
 msgid "Upload the new Premium ZIP file"
 msgstr "Загрузите новый ZIP-файл Премиум"
 
-#: index.php:3248
+#: index.php:3259
 msgid "WordPress will ask to replace - confirm to update"
 msgstr "WordPress попросит подтвердить замену — подтвердите, чтобы обновить"
 
-#: index.php:3253
+#: index.php:3264
 msgid "Contact Support"
 msgstr "Связаться с поддержкой"
 
-#: index.php:3261
+#: index.php:3272
 msgid ""
 "Your tickets, orders, and data are completely safe. You can continue using "
 "the basic features while updating."
@@ -2081,7 +2089,7 @@ msgstr ""
 "пользоваться базовыми функциями во время обновления."
 
 #. translators: 1: link opener, 2: link closer
-#: index.php:3268
+#: index.php:3279
 #, php-format
 msgid ""
 "Alternatively, your old Premium plugin still works with basic plugin "
@@ -2091,7 +2099,7 @@ msgstr ""
 "версиями плагина ниже 2.8.0. Вы можете %1$sоткатить базовый плагин здесь%2$s."
 
 #. translators: 1: current PHP version 2: required PHP version
-#: index.php:3292
+#: index.php:3303
 #, php-format
 msgid ""
 "Your server is running PHP %1$s. This plugin requires PHP %2$s or higher. "
@@ -2100,17 +2108,17 @@ msgstr ""
 "Ваш сервер работает на PHP %1$s. Для этого плагина требуется PHP %2$s или "
 "выше. Обновите PHP для обеспечения полной совместимости."
 
-#: index.php:3347
+#: index.php:3358
 msgid "Options migration to custom database table is incomplete."
 msgstr ""
 "Миграция параметров в пользовательскую таблицу базы данных не завершена."
 
-#: index.php:3349
+#: index.php:3360
 msgid "Migrate Options"
 msgstr "Перенести настройки"
 
 #. translators: 1: list name, 2: attempts, 3: clear URL
-#: index.php:3385
+#: index.php:3396
 #, php-format
 msgid ""
 "⚠️ CRITICAL: Ticket format for \"%1$s\" is exhausted! It took %2$d attempts "
@@ -2122,7 +2130,7 @@ msgstr ""
 "неудачей. %3$sРедактировать список%4$s | %5$sЗакрыть%4$s"
 
 #. translators: 1: list name, 2: attempts, 3: clear URL
-#: index.php:3403
+#: index.php:3414
 #, php-format
 msgid ""
 "⚠️ WARNING: Ticket format for \"%1$s\" is running out of combinations. It "
@@ -2711,7 +2719,7 @@ msgstr ""
 "Если опция активна, сканировать билет могут только авторизованные "
 "пользователи. Также проверяется, является ли пользователь администратором."
 
-#: sasoEventtickets_Options.php:315 ticket_scanner.js:963
+#: sasoEventtickets_Options.php:315 ticket_scanner.js:1121
 msgid "Scanner access key"
 msgstr ""
 
@@ -3065,6 +3073,31 @@ msgstr ""
 "без заказа из магазина, не подсвечиваются."
 
 #: sasoEventtickets_Options.php:354
+msgid "Scanner: stop the camera when no scanner preview is shown"
+msgstr "Сканер: отключать камеру, если нет предпросмотра сканера"
+
+#: sasoEventtickets_Options.php:354
+msgid ""
+"If active, the camera is switched off as soon as the scanner shows the "
+"ticket information instead of the camera preview. The camera light goes "
+"out and the device saves battery — the scanning staff is not standing at "
+"the entrance with the camera light burning. The \"Scan next Ticket\" "
+"button switches the camera back on. This applies when the preset \"Start "
+"cam to scan next ticket immediately\" is OFF, because that preset shows "
+"the preview right away anyway. Off by default: the camera keeps running "
+"during the ticket information, as it always did."
+msgstr ""
+"Если параметр включён, камера выключается, как только сканер показывает "
+"сведения о билете вместо предпросмотра камеры. Индикатор камеры гаснет, и "
+"устройство экономит заряд аккумулятора — сотрудник на входе не стоит с "
+"постоянно горящим индикатором камеры. Кнопка \"Сканировать следующий "
+"билет\" снова включает камеру. Это действует, когда пресет \"Включать "
+"камеру для сканирования следующего билета сразу\" выключен, поскольку этот "
+"пресет всё равно сразу показывает предпросмотр. По умолчанию выключено: "
+"камера продолжает работать во время отображения сведений о билете, как и "
+"раньше."
+
+#: sasoEventtickets_Options.php:354
 msgid "Preset: Show redeem button at the top on ticket scanner"
 msgstr ""
 
@@ -3092,15 +3125,164 @@ msgid ""
 "seconds."
 msgstr ""
 
-#: sasoEventtickets_Options.php:356
+#: sasoEventtickets_Options.php:362
+msgid "Green — calm confirmation until the next scan (default)"
+msgstr ""
+"Зелёный — спокойное подтверждение до следующего сканирования (по умолчанию)"
+
+#: sasoEventtickets_Options.php:363
+msgid "Red — show the echo like a normal \"already redeemed\" ticket"
+msgstr "Красный — показывать эхо как обычный «уже погашенный» билет"
+
+#: sasoEventtickets_Options.php:364
+msgid "Orange — show the echo as an orange warning"
+msgstr "Оранжевый — показывать эхо как оранжевое предупреждение"
+
+#: sasoEventtickets_Options.php:365
+msgid ""
+"Off — no calm echo, a re-scan shows the normal \"already redeemed\" message"
+msgstr ""
+"Выключено — без спокойного эха, повторное сканирование показывает обычное "
+"сообщение «уже погашен»"
+
+#: sasoEventtickets_Options.php:367
+msgid ""
+"Scanner: behavior when this scanner re-scans a ticket it redeemed itself "
+"(calm echo)"
+msgstr ""
+"Сканер: поведение, когда этот сканер повторно сканирует билет, который он "
+"сам погасил (спокойное эхо)"
+
+#: sasoEventtickets_Options.php:367
+msgid ""
+"After a scan & redeem, the scanner shows a calm confirmation instead of the "
+"red \"already redeemed\" error when the same ticket is scanned again on the "
+"same device. Choose how that confirmation looks: Green (default, current "
+"behavior — shown until the next scan), Red or Orange to display it as a "
+"visible warning, or Off — then the re-scan is handled like any other ticket "
+"and shows the normal red \"already redeemed\" message. This is a global "
+"setting for the site owner, not a personal scanner setting."
+msgstr ""
+"После сканирования и погашения, когда тот же билет повторно сканируется на "
+"том же устройстве, сканер показывает спокойное подтверждение вместо красной "
+"ошибки «уже погашен». Выберите, как выглядит это подтверждение: Зелёный (по "
+"умолчанию, текущее поведение — отображается до следующего сканирования), "
+"Красный или Оранжевый, чтобы показать его как видимое предупреждение, или "
+"Выключено — тогда повторное сканирование обрабатывается как любой другой "
+"билет и показывает обычное красное сообщение «уже погашен». Это глобальная "
+"настройка для владельца сайта, а не личная настройка сканера."
+
+#: sasoEventtickets_Options.php:368
+msgid "Scanner: show the calm echo only for this many seconds"
+msgstr "Сканер: показывать спокойное эхо только это количество секунд"
+
+#: sasoEventtickets_Options.php:368
+msgid ""
+"Time window for the calm echo (see the option above). Enter 0 to keep the "
+"current behavior: the echo stays until the next scan. Enter a number of "
+"seconds (for example 5) to make the echo disappear automatically after this "
+"time and to treat a later re-scan of the same ticket like any foreign "
+"\"already redeemed\" ticket (red). Default is 0."
+msgstr ""
+"Временное окно для спокойного эха (см. параметр выше). Введите 0, чтобы "
+"сохранить текущее поведение: эхо остаётся до следующего сканирования. "
+"Введите количество секунд (например, 5), чтобы эхо автоматически исчезало по "
+"истечении этого времени, а последующее повторное сканирование того же билета "
+"обрабатывалось как чужой «уже погашенный» билет (красный). По умолчанию — 0."
+
+#: sasoEventtickets_Options.php:375
+msgid "Green"
+msgstr "Зелёный"
+
+#: sasoEventtickets_Options.php:376
+msgid "Red"
+msgstr "Красный"
+
+#: sasoEventtickets_Options.php:377
+msgid "Orange"
+msgstr "Оранжевый"
+
+#: sasoEventtickets_Options.php:378
+msgid "White (no full-screen colour)"
+msgstr "Белый (без цвета на весь экран)"
+
+#: sasoEventtickets_Options.php:381
+msgid "White"
+msgstr "Белый"
+
+#: sasoEventtickets_Options.php:382
+msgid "Black"
+msgstr "Чёрный"
+
+#: sasoEventtickets_Options.php:383
+msgid "Auto (white on dark colours, black on light ones)"
+msgstr "Авто (белый на тёмных цветах, чёрный на светлых)"
+
+#: sasoEventtickets_Options.php:385
+msgid "Scanner: colour for a successfully redeemed ticket"
+msgstr "Сканер: цвет при успешном погашении билета"
+
+#: sasoEventtickets_Options.php:385
+msgid ""
+"Choose the colour the ticket scanner paints when a ticket is successfully "
+"redeemed: the full screen takes this colour, and the Redeemed heading and "
+"the check icon follow it. Green is the default and keeps the current "
+"behavior. Choose White to show a successful redeem without a full-screen "
+"colour, in the normal look. This is a global setting for the site owner, not "
+"a personal scanner setting."
+msgstr "Выберите цвет, которым заливается экран сканера при успешном погашении билета: весь экран получает этот цвет, заголовок «Погашен» и галочка следуют ему. Зелёный — цвет по умолчанию, он сохраняет текущее поведение. Выберите Белый, чтобы показывать успешное погашение без цвета на весь экран, в обычном виде. Это глобальная настройка для владельца сайта, а не личная настройка сканера."
+
+#: sasoEventtickets_Options.php:386
+msgid "Scanner: colour when the ticket is not redeemed"
+msgstr "Сканер: цвет, когда билет не погашен"
+
+#: sasoEventtickets_Options.php:386
+msgid ""
+"Choose the colour the ticket scanner paints when a ticket is rejected "
+"(unknown code, already used, expired, not paid): the full screen takes this "
+"colour, and the \"NOT REDEEMED\" heading and the X icon follow it. Red is "
+"the default and keeps the current behavior. Choose White to show rejections "
+"without a full-screen colour, in the normal look. This is a global setting "
+"for the site owner, not a personal scanner setting."
+msgstr "Выберите цвет, которым заливается экран сканера при отклонении билета (неизвестный код, уже использован, просрочен, не оплачен): весь экран получает этот цвет, заголовок «НЕ ПОГАШЕН» и значок X следуют ему. Красный — цвет по умолчанию, он сохраняет текущее поведение. Выберите Белый, чтобы показывать отклонение без цвета на весь экран, в обычном виде. Это глобальная настройка для владельца сайта, а не личная настройка сканера."
+
+#: sasoEventtickets_Options.php:387
+msgid "Scanner: colour when the ticket was only scanned (no redeem)"
+msgstr "Сканер: цвет, когда билет только отсканирован (без погашения)"
+
+#: sasoEventtickets_Options.php:387
+msgid ""
+"Choose the colour for a scan that only validates a ticket without redeeming "
+"it (the ticket info and \"Code valid\" views). White (default) keeps the "
+"normal screen without a full-screen colour. Green, Red or Orange paint the "
+"full screen for these views as well — the ticket information stays readable "
+"on top. This is a global setting for the site owner, not a personal scanner "
+"setting."
+msgstr "Выберите цвет для сканирования, которое только проверяет билет, но не погашает его (экраны с информацией о билете и «Код действителен»). Белый (по умолчанию) сохраняет обычный экран без цвета на весь экран. Зелёный, Красный или Оранжевый заливают весь экран и для этих экранов — информация о билете остаётся читаемой поверх. Это глобальная настройка для владельца сайта, а не личная настройка сканера."
+
+#: sasoEventtickets_Options.php:388
+msgid "Scanner: text colour on the full-screen feedback"
+msgstr "Сканер: цвет текста при полноэкранной обратной связи"
+
+#: sasoEventtickets_Options.php:388
+msgid ""
+"Text colour for the scanner content while a full-screen feedback colour is "
+"shown, so the text stays readable on the colour (for example white on red "
+"instead of red on red). White (default) is readable on the dark feedback "
+"colours green and red, Black on light ones, Auto picks per colour: white on "
+"green/red, black on orange. This is a global setting for the site owner, not "
+"a personal scanner setting."
+msgstr "Цвет текста содержимого сканера при показе полноэкранного цвета обратной связи, чтобы текст оставался читаемым на этом цвете (например, белый на красном вместо красного на красном). Белый (по умолчанию) читаем на тёмных цветах обратной связи — зелёном и красном, Чёрный — на светлых, Авто выбирает по цвету: белый на зелёном/красном, чёрный на оранжевом. Это глобальная настройка для владельца сайта, а не личная настройка сканера."
+
+#: sasoEventtickets_Options.php:389
 msgid "Do not change the order status"
 msgstr "Не менять статус заказа"
 
-#: sasoEventtickets_Options.php:362
+#: sasoEventtickets_Options.php:395
 msgid "Choose the new order status if you redeem successfully a ticket"
 msgstr "Выберите новый статус заказа при успешном использовании билета"
 
-#: sasoEventtickets_Options.php:363
+#: sasoEventtickets_Options.php:396
 msgid ""
 "In doubt, do not play with it. :) If an order status is choosen and the "
 "ticket is redeemed successfully, then the order status will be set to your "
@@ -3110,7 +3292,7 @@ msgstr ""
 "успешно погашен, статус заказа будет установлен на ваш выбор. Если ничего не "
 "выбрано, со статусом заказа ничего не произойдёт."
 
-#: sasoEventtickets_Options.php:370
+#: sasoEventtickets_Options.php:403
 msgid ""
 "Choose the new order status if your customer view the ticket details and/or "
 "download the PDF ticket"
@@ -3118,7 +3300,7 @@ msgstr ""
 "Выберите новый статус заказа, когда клиент просматривает детали билета и/или "
 "скачивает PDF-билет"
 
-#: sasoEventtickets_Options.php:371
+#: sasoEventtickets_Options.php:404
 msgid ""
 "In doubt, do not play with it. :) If an order status is choosen and the "
 "ticket is viewed online or the PDF is downloaded, then the order status will "
@@ -3139,11 +3321,11 @@ msgstr ""
 "клиент скачивал PDF-билет! Для почти всех сценариев использования эта опция "
 "не имеет смысла — она нужна только для нескольких особых случаев."
 
-#: sasoEventtickets_Options.php:376
+#: sasoEventtickets_Options.php:409
 msgid "Display server and ticket times on the ticket scannner"
 msgstr "Показывать время сервера и билета в окне сканера билетов"
 
-#: sasoEventtickets_Options.php:376
+#: sasoEventtickets_Options.php:409
 msgid ""
 "If active, then the server time, time zone and ticket times are displayed "
 "additional to the ticket scanner info. Ticket times, only if available."
@@ -3151,11 +3333,11 @@ msgstr ""
 "Если активно, помимо информации сканера билетов будут отображаться время "
 "сервера, часовой пояс и время билета. Время билета — только если доступно."
 
-#: sasoEventtickets_Options.php:380
+#: sasoEventtickets_Options.php:413
 msgid "Compatibility Mode"
 msgstr "Режим совместимости"
 
-#: sasoEventtickets_Options.php:381
+#: sasoEventtickets_Options.php:414
 msgid ""
 "These settings can help to make it work, in case you adjusted your server "
 "and/or Wordpress settings."
@@ -3163,11 +3345,11 @@ msgstr ""
 "Эти настройки могут помочь, если вы изменили настройки сервера и/или "
 "WordPress."
 
-#: sasoEventtickets_Options.php:384
+#: sasoEventtickets_Options.php:417
 msgid "Ticket detail URL path"
 msgstr "Путь URL деталей билета"
 
-#: sasoEventtickets_Options.php:384
+#: sasoEventtickets_Options.php:417
 msgid ""
 "If left empty, default will be using the default ticket detail page from "
 "within the plugin folder. On some installations this leads to a 403 problem. "
@@ -3185,11 +3367,11 @@ msgstr ""
 "пути: 'event-tickets/myticket' или 'event-tickets/ticket-details/'. "
 "Начальные и конечные слеши '/' будут проигнорированы."
 
-#: sasoEventtickets_Options.php:385
+#: sasoEventtickets_Options.php:418
 msgid "Compatibility mode for ticket URL"
 msgstr ""
 
-#: sasoEventtickets_Options.php:385
+#: sasoEventtickets_Options.php:418
 msgid ""
 "If your theme is showing the 404 title or the ticket is not rendered at all, "
 "then you can try to use this compatibility mode. If active, then the URL /"
@@ -3197,11 +3379,11 @@ msgid ""
 "and ticket PDF page. Some themes causing issues with the normal mode."
 msgstr ""
 
-#: sasoEventtickets_Options.php:386
+#: sasoEventtickets_Options.php:419
 msgid "Compatibility mode for ticket images using URL instead of file location"
 msgstr ""
 
-#: sasoEventtickets_Options.php:386
+#: sasoEventtickets_Options.php:419
 msgid ""
 "If your images on the PDF are not shown then this option trigger not to use "
 "the file location but an URL to your image. <b>Note:</b> Your firewall need "
@@ -3209,11 +3391,11 @@ msgid ""
 "added to the PDF."
 msgstr ""
 
-#: sasoEventtickets_Options.php:387
+#: sasoEventtickets_Options.php:420
 msgid "Activate ob_end_flush"
 msgstr ""
 
-#: sasoEventtickets_Options.php:387
+#: sasoEventtickets_Options.php:420
 msgid ""
 "Some plugins and/or themes are injecting a ob (caching) operation and this "
 "can harm the PDF generation. If you experience, that your PDF ticket is not "
@@ -3221,11 +3403,11 @@ msgid ""
 "your wordpress installation!"
 msgstr ""
 
-#: sasoEventtickets_Options.php:388
+#: sasoEventtickets_Options.php:421
 msgid "Rest Service URL path"
 msgstr "URL-путь REST-сервиса"
 
-#: sasoEventtickets_Options.php:388
+#: sasoEventtickets_Options.php:421
 msgid ""
 "In case your ticket scanner cannot call the Rest service, because your setup "
 "is using a different location for the wordpress system, then you can add "
@@ -3240,15 +3422,15 @@ msgstr ""
 "полное доменное имя, например 'https://вашдомен'. Оно будет объединено с /wp-"
 "json/..."
 
-#: sasoEventtickets_Options.php:392
+#: sasoEventtickets_Options.php:425
 msgid "Digital Wallets"
 msgstr "Цифровые кошельки"
 
-#: sasoEventtickets_Options.php:393
+#: sasoEventtickets_Options.php:426
 msgid "Allow your customers to add tickets to digital wallets."
 msgstr "Разрешите покупателям добавлять билеты в цифровые кошельки."
 
-#: sasoEventtickets_Options.php:396
+#: sasoEventtickets_Options.php:429
 msgid ""
 "If active, customers can add their tickets to the Vollstart Wallet app "
 "(wallet.vollstart.com). A button will appear on the ticket detail page and "
@@ -3265,11 +3447,11 @@ msgstr ""
 "магазина в браузер покупателя. Vollstart никогда не получает и не хранит "
 "данные билетов."
 
-#: sasoEventtickets_Options.php:396
+#: sasoEventtickets_Options.php:429
 msgid "Learn more about security & privacy"
 msgstr "Подробнее о безопасности и конфиденциальности"
 
-#: sasoEventtickets_Options.php:398
+#: sasoEventtickets_Options.php:431
 msgid ""
 "Warning: The WordPress REST API appears to be disabled. The Vollstart Wallet "
 "requires the REST API to function."
@@ -3277,15 +3459,15 @@ msgstr ""
 "Внимание: REST API WordPress отключён. Для работы Vollstart Wallet требуется "
 "REST API."
 
-#: sasoEventtickets_Options.php:400
+#: sasoEventtickets_Options.php:433
 msgid "Enable Vollstart Wallet"
 msgstr "Включить Vollstart Wallet"
 
-#: sasoEventtickets_Options.php:404
+#: sasoEventtickets_Options.php:437
 msgid "Let customers send their ticket on"
 msgstr ""
 
-#: sasoEventtickets_Options.php:405
+#: sasoEventtickets_Options.php:438
 msgid ""
 "If active, the ticket page offers to pass the ticket along: on a phone the "
 "usual share sheet opens (WhatsApp, Telegram, Signal, mail, whatever is "
@@ -3295,11 +3477,11 @@ msgid ""
 "receives the link can show the QR code."
 msgstr ""
 
-#: sasoEventtickets_Options.php:417
+#: sasoEventtickets_Options.php:450
 msgid "Direct sales (no WooCommerce order)"
 msgstr ""
 
-#: sasoEventtickets_Options.php:418
+#: sasoEventtickets_Options.php:451
 msgid ""
 "For tickets you sell or hand out without a shop order — at the door, by "
 "invoice, or as printed cards. Create the numbers in a ticket list, switch "
@@ -3307,11 +3489,11 @@ msgid ""
 "in the list's settings does the same for a single list."
 msgstr ""
 
-#: sasoEventtickets_Options.php:421
+#: sasoEventtickets_Options.php:454
 msgid "Allow tickets without a WooCommerce order"
 msgstr ""
 
-#: sasoEventtickets_Options.php:421
+#: sasoEventtickets_Options.php:454
 msgid ""
 "Off by default. If active, tickets that belong to no order — for example "
 "numbers you generated yourself to sell at the door, by invoice or as printed "
@@ -3324,11 +3506,11 @@ msgid ""
 "settings."
 msgstr ""
 
-#: sasoEventtickets_Options.php:426
+#: sasoEventtickets_Options.php:459
 msgid "Show the Kasse area in the admin menu"
 msgstr ""
 
-#: sasoEventtickets_Options.php:426
+#: sasoEventtickets_Options.php:459
 msgid ""
 "On by default. If turned off, the Kasse tab (sell tickets directly from a "
 "list, manage internal sales) is hidden completely. Useful as a safety stop "
@@ -3336,52 +3518,52 @@ msgid ""
 "separate handheld."
 msgstr ""
 
-#: sasoEventtickets_Options.php:427
+#: sasoEventtickets_Options.php:460
 msgid "Show the ticket lists overview in the Kasse area"
 msgstr ""
 
-#: sasoEventtickets_Options.php:427
+#: sasoEventtickets_Options.php:460
 msgid ""
 "On by default. If turned off, the Kasse area skips the list-of-lists tile "
 "view and opens the sale popup directly (useful on small touch screens where "
 "one ticket list is sold at a time)."
 msgstr ""
 
-#: sasoEventtickets_Options.php:430
+#: sasoEventtickets_Options.php:463
 msgid "Receipt: business name (seller line)"
 msgstr ""
 
-#: sasoEventtickets_Options.php:430
+#: sasoEventtickets_Options.php:463
 msgid ""
 "Printed as the header of every Kasse receipt (Beleg) — your business or "
 "venue name. Left empty, the receipt starts with the order details."
 msgstr ""
 
-#: sasoEventtickets_Options.php:431
+#: sasoEventtickets_Options.php:464
 msgid "Receipt: VAT ID (USt-IdNr.)"
 msgstr ""
 
-#: sasoEventtickets_Options.php:431
+#: sasoEventtickets_Options.php:464
 msgid ""
 "Printed under the business name on the Kasse receipt. Left empty, the line "
 "is omitted."
 msgstr ""
 
-#: sasoEventtickets_Options.php:432
+#: sasoEventtickets_Options.php:465
 msgid "Receipt: number prefix"
 msgstr ""
 
-#: sasoEventtickets_Options.php:432
+#: sasoEventtickets_Options.php:465
 msgid ""
 "Prefix of the sequential receipt number, e.g. \"B-\" for B-000001. Left "
 "empty, the number is plain (000001)."
 msgstr ""
 
-#: sasoEventtickets_Options.php:436
+#: sasoEventtickets_Options.php:469
 msgid "Woocommerce ticket sale"
 msgstr "Продажа билетов WooCommerce"
 
-#: sasoEventtickets_Options.php:437
+#: sasoEventtickets_Options.php:470
 msgid ""
 "You can assign a list to a product and this will generate or re-use a ticket "
 "from this list as a ticket number. It will be printed on the purchase "
@@ -3391,22 +3573,22 @@ msgstr ""
 "сгенерирован или повторно использован в качестве номера билета. Он будет "
 "напечатан в информации о покупке для покупателя."
 
-#: sasoEventtickets_Options.php:441
+#: sasoEventtickets_Options.php:474
 msgid "Show the redeem button on the ticket detail view for the client"
 msgstr "Показывать кнопку погашения в подробном виде билета для клиента"
 
-#: sasoEventtickets_Options.php:441
+#: sasoEventtickets_Options.php:474
 msgid ""
 "If active, it will add the self-redeem button on the ticket detail view."
 msgstr ""
 "Если опция активна, на странице с деталями билета будет добавлена кнопка "
 "самостоятельного погашения."
 
-#: sasoEventtickets_Options.php:442
+#: sasoEventtickets_Options.php:475
 msgid "Show the input fields on the checkout page"
 msgstr "Показывать поля ввода на странице оформления заказа"
 
-#: sasoEventtickets_Options.php:442
+#: sasoEventtickets_Options.php:475
 msgid ""
 "If active, it will add the input fields to ask for values configured on the "
 "product. Eg. name, date picker."
@@ -3414,7 +3596,7 @@ msgstr ""
 "Если опция активна, будут добавлены поля ввода для запроса значений, "
 "настроенных в товаре. Например, имя, выбор даты."
 
-#: sasoEventtickets_Options.php:443
+#: sasoEventtickets_Options.php:476
 msgid ""
 "Text that will be added before the ticket number on the PDF invoice, order "
 "table and order details"
@@ -3422,19 +3604,19 @@ msgstr ""
 "Текст, который будет добавлен перед номером билета в PDF-счёте, таблице "
 "заказа и деталях заказа"
 
-#: sasoEventtickets_Options.php:443
+#: sasoEventtickets_Options.php:476
 msgid "If left empty, default will be 'Ticket number:'"
 msgstr "Если поле пустое, по умолчанию будет «Номер билета:»"
 
-#: sasoEventtickets_Options.php:443
+#: sasoEventtickets_Options.php:476
 msgid "Ticket number:"
 msgstr "Номер билета:"
 
-#: sasoEventtickets_Options.php:444
+#: sasoEventtickets_Options.php:477
 msgid "Hide the PDF download button on ticket detail page"
 msgstr "Скрыть кнопку загрузки PDF на странице билета"
 
-#: sasoEventtickets_Options.php:444
+#: sasoEventtickets_Options.php:477
 msgid ""
 "If active, it will not display the PDF download button on the ticket detail "
 "view. But the PDF can still be generated with the URL."
@@ -3442,11 +3624,11 @@ msgstr ""
 "Если опция активна, кнопка скачивания PDF не будет отображаться на странице "
 "с деталями билета. Но PDF всё ещё можно сформировать по URL."
 
-#: sasoEventtickets_Options.php:450 sasoEventtickets_Options.php:451
+#: sasoEventtickets_Options.php:483 sasoEventtickets_Options.php:484
 msgid "View access (security)"
 msgstr ""
 
-#: sasoEventtickets_Options.php:450 sasoEventtickets_Options.php:451
+#: sasoEventtickets_Options.php:483 sasoEventtickets_Options.php:484
 msgid ""
 "Each output reachable through the ticket link can be switched off "
 "individually. When off, the view is no longer rendered and a short "
@@ -3456,11 +3638,11 @@ msgid ""
 "you already sent (e.g. in emails) to a disabled view will stop working."
 msgstr ""
 
-#: sasoEventtickets_Options.php:452
+#: sasoEventtickets_Options.php:485
 msgid "Trust proxy IP headers (X-Forwarded-For)"
 msgstr ""
 
-#: sasoEventtickets_Options.php:452
+#: sasoEventtickets_Options.php:485
 msgid ""
 "Only enable this if your site runs behind a reverse proxy or CDN (e.g. "
 "Cloudflare, Loadbalancer). The X-Forwarded-For / Client-IP headers are "
@@ -3469,71 +3651,71 @@ msgid ""
 "cannot be bypassed by header forgery."
 msgstr ""
 
-#: sasoEventtickets_Options.php:453
+#: sasoEventtickets_Options.php:486
 msgid "Show the ticket detail view"
 msgstr ""
 
-#: sasoEventtickets_Options.php:453
+#: sasoEventtickets_Options.php:486
 msgid ""
 "If off, the HTML ticket detail page is no longer rendered and a "
 "\"deactivated\" notice is shown instead."
 msgstr ""
 
-#: sasoEventtickets_Options.php:454
+#: sasoEventtickets_Options.php:487
 msgid "Show the PDF ticket view"
 msgstr ""
 
-#: sasoEventtickets_Options.php:454
+#: sasoEventtickets_Options.php:487
 msgid ""
 "If off, the ticket PDF can no longer be generated through the ticket link "
 "(403)."
 msgstr ""
 
-#: sasoEventtickets_Options.php:455
+#: sasoEventtickets_Options.php:488
 msgid "Show the calendar (ICS) file"
 msgstr ""
 
-#: sasoEventtickets_Options.php:455
+#: sasoEventtickets_Options.php:488
 msgid ""
 "If off, the ICS calendar file can no longer be downloaded through the ticket "
 "link (403)."
 msgstr ""
 
-#: sasoEventtickets_Options.php:456
+#: sasoEventtickets_Options.php:489
 msgid "Show the badge PDF"
 msgstr ""
 
-#: sasoEventtickets_Options.php:456
+#: sasoEventtickets_Options.php:489
 msgid ""
 "If off, the badge PDF can no longer be downloaded through the ticket link "
 "(403)."
 msgstr ""
 
-#: sasoEventtickets_Options.php:457
+#: sasoEventtickets_Options.php:490
 msgid "Show the \"all tickets in one PDF\" view"
 msgstr ""
 
-#: sasoEventtickets_Options.php:457
+#: sasoEventtickets_Options.php:490
 msgid ""
 "If off, the combined \"all tickets of an order as one PDF\" download is no "
 "longer generated through the order link (403)."
 msgstr ""
 
-#: sasoEventtickets_Options.php:458
+#: sasoEventtickets_Options.php:491
 msgid "Show the Event Guide"
 msgstr ""
 
-#: sasoEventtickets_Options.php:458
+#: sasoEventtickets_Options.php:491
 msgid ""
 "If off, the congress / event-portal page reachable through the ticket link "
 "is no longer rendered and a \"deactivated\" notice is shown instead."
 msgstr ""
 
-#: sasoEventtickets_Options.php:459
+#: sasoEventtickets_Options.php:492
 msgid "Allow redemption by plain ticket number"
 msgstr ""
 
-#: sasoEventtickets_Options.php:459
+#: sasoEventtickets_Options.php:492
 msgid ""
 "Off by default. If active, a ticket can <b>additionally</b> be redeemed "
 "using only the plain ticket number printed on the card. The full public "
@@ -3544,7 +3726,7 @@ msgid ""
 "<code>wcassignmentReuseNotusedCodes</code>)."
 msgstr ""
 
-#: sasoEventtickets_Options.php:460
+#: sasoEventtickets_Options.php:493
 msgid ""
 "Display the order detail view link with all tickets in one page in the "
 "purchase order email"
@@ -3552,7 +3734,7 @@ msgstr ""
 "Показывать ссылку на детали заказа со всеми билетами на одной странице в "
 "email заказа"
 
-#: sasoEventtickets_Options.php:460
+#: sasoEventtickets_Options.php:493
 msgid ""
 "If active, a link to see all tickets QR codes within the purchase email to "
 "the client. This speeds up the entrance for groups and family ticket "
@@ -3563,7 +3745,7 @@ msgstr ""
 "приобретении билетов. Ссылка будет расположена под таблицей сведений о "
 "заказе."
 
-#: sasoEventtickets_Options.php:461
+#: sasoEventtickets_Options.php:494
 msgid ""
 "Display the order detail view link with all tickets in one page on the "
 "checkout page"
@@ -3571,7 +3753,7 @@ msgstr ""
 "Показывать ссылку на детали заказа со всеми билетами на одной странице на "
 "странице оформления заказа"
 
-#: sasoEventtickets_Options.php:461
+#: sasoEventtickets_Options.php:494
 msgid ""
 "If active, a link to see all tickets QR codes within the checkout page will "
 "be placed. Only if the purchase has tickets. This speeds up the entrance for "
@@ -3582,13 +3764,13 @@ msgstr ""
 "ускоряет вход при групповом и семейном приобретении билетов. Ссылка будет "
 "расположена над таблицей сведений о заказе."
 
-#: sasoEventtickets_Options.php:462
+#: sasoEventtickets_Options.php:495
 msgid ""
 "Display all tickets in one PDF download button/link on purchase order email"
 msgstr ""
 "Показывать все билеты одной кнопкой/ссылкой скачивания PDF в email заказа"
 
-#: sasoEventtickets_Options.php:462
+#: sasoEventtickets_Options.php:495
 msgid ""
 "If active, a link to download all tickets as one PDF within the purchase "
 "email to the client. It will be below the order details table."
@@ -3597,14 +3779,14 @@ msgstr ""
 "скачивания всех билетов в одном PDF. Ссылка будет расположена под таблицей "
 "сведений о заказе."
 
-#: sasoEventtickets_Options.php:463
+#: sasoEventtickets_Options.php:496
 msgid ""
 "Display all tickets in one PDF download button/link on the checkout page"
 msgstr ""
 "Показывать все билеты одной кнопкой/ссылкой скачивания PDF на странице "
 "оформления заказа"
 
-#: sasoEventtickets_Options.php:463
+#: sasoEventtickets_Options.php:496
 msgid ""
 "If active, a link to download all tickets as one PDF on the checkout page "
 "above the order details will be placed. Only if the purchase has tickets."
@@ -3613,13 +3795,13 @@ msgstr ""
 "будет размещена ссылка для скачивания всех билетов в одном PDF. Только если "
 "в покупке есть билеты."
 
-#: sasoEventtickets_Options.php:464
+#: sasoEventtickets_Options.php:497
 msgid ""
 "Display all tickets in one PDF download button/link on the order detail view"
 msgstr ""
 "Показывать все билеты одной кнопкой/ссылкой скачивания PDF в деталях заказа"
 
-#: sasoEventtickets_Options.php:464
+#: sasoEventtickets_Options.php:497
 msgid ""
 "If active, a link to download all tickets as one PDF on the order detail "
 "page below the tickets will be placed. Only if the purchase has tickets."
@@ -3628,11 +3810,11 @@ msgstr ""
 "размещена ссылка для скачивания всех билетов в одном PDF. Только если в "
 "покупке есть билеты."
 
-#: sasoEventtickets_Options.php:465
+#: sasoEventtickets_Options.php:498
 msgid "Hide the PDF download button/link on purchase order email"
 msgstr "Скрыть кнопку/ссылку загрузки PDF в письме о заказе"
 
-#: sasoEventtickets_Options.php:465
+#: sasoEventtickets_Options.php:498
 msgid ""
 "If active, it will not display the PDF download option for a single ticket "
 "on the purchase email to the client. But the PDF can still be generated with "
@@ -3642,11 +3824,11 @@ msgstr ""
 "скачивания PDF для отдельного билета. Но PDF всё ещё можно сформировать по "
 "URL."
 
-#: sasoEventtickets_Options.php:466
+#: sasoEventtickets_Options.php:499
 msgid "Hide the ticket detail page link on purchase order email"
 msgstr "Скрыть ссылку на страницу билета в письме о заказе"
 
-#: sasoEventtickets_Options.php:466
+#: sasoEventtickets_Options.php:499
 msgid ""
 "If active, it will not display the URWeL to the ticket detail page on the "
 "purchase email to the client."
@@ -3654,11 +3836,11 @@ msgstr ""
 "Если опция активна, на странице с деталями билета в письме клиенту о покупке "
 "не будет отображаться URWeL."
 
-#: sasoEventtickets_Options.php:467
+#: sasoEventtickets_Options.php:500
 msgid "Heading for the Ticket Download section within the purchase order email"
 msgstr "Заголовок раздела загрузки билета в письме о заказе"
 
-#: sasoEventtickets_Options.php:467
+#: sasoEventtickets_Options.php:500
 msgid ""
 "If left empty, default will be 'Download Tickets' as the heading for the "
 "section below the order details table."
@@ -3666,15 +3848,15 @@ msgstr ""
 "Если поле пустое, по умолчанию заголовком раздела под таблицей деталей "
 "заказа будет «Скачать билеты»."
 
-#: sasoEventtickets_Options.php:467
+#: sasoEventtickets_Options.php:500
 msgid "Download Tickets"
 msgstr "Скачать билеты"
 
-#: sasoEventtickets_Options.php:468
+#: sasoEventtickets_Options.php:501
 msgid "Text that will be added as the PDF Ticket download label"
 msgstr "Текст, который будет добавлен как метка загрузки PDF-билета"
 
-#: sasoEventtickets_Options.php:468
+#: sasoEventtickets_Options.php:501
 msgid ""
 "If left empty, default will be 'Download PDF Ticket' on the button and on "
 "the link within the purchase email."
@@ -3682,16 +3864,16 @@ msgstr ""
 "Если поле пустое, по умолчанию на кнопке и в ссылке в письме о покупке будет "
 "«Скачать PDF-билет»."
 
-#: sasoEventtickets_Options.php:468
+#: sasoEventtickets_Options.php:501
 msgid "Download PDF Ticket"
 msgstr "Скачать билет в формате PDF"
 
-#: sasoEventtickets_Options.php:469
+#: sasoEventtickets_Options.php:502
 msgid "Text that will be added as the Order Ticket detail view label"
 msgstr ""
 "Текст, который будет добавлен как метка просмотра деталей заказа билета"
 
-#: sasoEventtickets_Options.php:469
+#: sasoEventtickets_Options.php:502
 msgid ""
 "If left empty, default will be 'Open Tickets' on the link within the "
 "purchase email."
@@ -3699,11 +3881,11 @@ msgstr ""
 "Если поле пустое, по умолчанию в ссылке в письме о покупке будет «Открыть "
 "билеты»."
 
-#: sasoEventtickets_Options.php:469
+#: sasoEventtickets_Options.php:502
 msgid "Open Tickets"
 msgstr "Открыть билеты"
 
-#: sasoEventtickets_Options.php:470
+#: sasoEventtickets_Options.php:503
 msgid ""
 "Set the order automatically to completed, if all purchased products are "
 "tickets"
@@ -3711,7 +3893,7 @@ msgstr ""
 "Автоматически устанавливать статус заказа «Выполнен», если все купленные "
 "товары являются билетами"
 
-#: sasoEventtickets_Options.php:470
+#: sasoEventtickets_Options.php:503
 msgid ""
 "If active and all items of the order are tickets, then it will set the order "
 "status to completed if the order status is 'processing' and all purchased "
@@ -3721,11 +3903,11 @@ msgstr ""
 "будет установлен в «завершён», если статус заказа — «в обработке» и все "
 "купленные товары в заказе являются билетами."
 
-#: sasoEventtickets_Options.php:471
+#: sasoEventtickets_Options.php:504
 msgid "Hide ticket product after the event"
 msgstr "Скрыть товар-билет после мероприятия"
 
-#: sasoEventtickets_Options.php:471
+#: sasoEventtickets_Options.php:504
 msgid ""
 "If active, then the plugin will search, once per day at 0:05, all ticket "
 "products that are public. Checks if the event date is set and expireed, and "
@@ -3740,11 +3922,11 @@ msgstr ""
 "клиент сам выбирает дату события! Система будет использовать дату окончания "
 "из значения конечной даты, чтобы скрыть товар.</b>"
 
-#: sasoEventtickets_Options.php:472
+#: sasoEventtickets_Options.php:505
 msgid "Stop online sales before the event starts"
 msgstr ""
 
-#: sasoEventtickets_Options.php:472
+#: sasoEventtickets_Options.php:505
 msgid ""
 "If active, ticket products can no longer be bought once the event start is "
 "closer than the number of hours below. Useful if you also sell at the box "
@@ -3753,50 +3935,50 @@ msgid ""
 "picked is used."
 msgstr ""
 
-#: sasoEventtickets_Options.php:473
+#: sasoEventtickets_Options.php:506
 msgid "How many hours before the event should online sales stop?"
 msgstr ""
 
-#: sasoEventtickets_Options.php:473
+#: sasoEventtickets_Options.php:506
 msgid ""
 "Only used if the option above is active. 0 means sales stop exactly at the "
 "event start. If the product has a date but no start time, the end of that "
 "day (23:59:59) counts as the start."
 msgstr ""
 
-#: sasoEventtickets_Options.php:474
+#: sasoEventtickets_Options.php:507
 msgid "Message added when tickets are still available at the box office"
 msgstr ""
 
-#: sasoEventtickets_Options.php:474
+#: sasoEventtickets_Options.php:507
 msgid ""
 "Appended to the 'sales closed' message for products where the box office is "
 "switched on (premium, per product)."
 msgstr ""
 
-#: sasoEventtickets_Options.php:474
+#: sasoEventtickets_Options.php:507
 msgid "Tickets are still available at the box office."
 msgstr ""
 
-#: sasoEventtickets_Options.php:475
+#: sasoEventtickets_Options.php:508
 msgid "Message when online sales are closed"
 msgstr ""
 
-#: sasoEventtickets_Options.php:475
+#: sasoEventtickets_Options.php:508
 msgid ""
 "You can use the placeholder {PRODUCT_NAME} for the product name. Shown in "
 "the cart and when the product is added to the cart."
 msgstr ""
 
-#: sasoEventtickets_Options.php:475
+#: sasoEventtickets_Options.php:508
 msgid "Online sales for \"{PRODUCT_NAME}\" have closed."
 msgstr ""
 
-#: sasoEventtickets_Options.php:476
+#: sasoEventtickets_Options.php:509
 msgid "Message when a closed ticket is dropped from the cart"
 msgstr ""
 
-#: sasoEventtickets_Options.php:476
+#: sasoEventtickets_Options.php:509
 msgid ""
 "WooCommerce removes a ticket from the cart as soon as it can no longer be "
 "bought — this happens when the buyer leaves the cart open past the sales "
@@ -3804,17 +3986,17 @@ msgid ""
 "default text."
 msgstr ""
 
-#: sasoEventtickets_Options.php:476
+#: sasoEventtickets_Options.php:509
 msgid ""
 "Online sales for \"{PRODUCT_NAME}\" have closed, so it was removed from your "
 "cart."
 msgstr ""
 
-#: sasoEventtickets_Options.php:477
+#: sasoEventtickets_Options.php:510
 msgid "Label for error message on cart for missing text value"
 msgstr "Текст сообщения об ошибке в корзине при отсутствии текстового значения"
 
-#: sasoEventtickets_Options.php:477
+#: sasoEventtickets_Options.php:510
 msgid ""
 "You can use the placeholder {PRODUCT_NAME} for the product name. If left "
 "empty, default will be 'The product {PRODUCT_NAME} requires a value for "
@@ -3824,16 +4006,16 @@ msgstr ""
 "оставить пустым, по умолчанию будет использоваться сообщение об ошибке в "
 "корзине: «Товар {PRODUCT_NAME} требует значение для оформления»."
 
-#: sasoEventtickets_Options.php:477
+#: sasoEventtickets_Options.php:510
 msgid "The product \"{PRODUCT_NAME}\" requires a value for checkout."
 msgstr "Товар «{PRODUCT_NAME}» требует значение для оформления заказа."
 
-#: sasoEventtickets_Options.php:478
+#: sasoEventtickets_Options.php:511
 msgid "Label for error message on cart for not choosen dropdown value"
 msgstr ""
 "Текст сообщения об ошибке в корзине, если значение из списка не выбрано"
 
-#: sasoEventtickets_Options.php:478
+#: sasoEventtickets_Options.php:511
 msgid ""
 "You can use the placeholder {PRODUCT_NAME} for the product name. If left "
 "empty, default will be 'The product {PRODUCT_NAME} requires a value from the "
@@ -3844,7 +4026,7 @@ msgstr ""
 "корзине: «Товар {PRODUCT_NAME} требует выбора значения из выпадающего списка "
 "для оформления»."
 
-#: sasoEventtickets_Options.php:478
+#: sasoEventtickets_Options.php:511
 msgid ""
 "The product \"{PRODUCT_NAME}\" requires a value from the dropdown for "
 "checkout."
@@ -3852,11 +4034,11 @@ msgstr ""
 "Товар «{PRODUCT_NAME}» требует значение из выпадающего списка для оформления "
 "заказа."
 
-#: sasoEventtickets_Options.php:479
+#: sasoEventtickets_Options.php:512
 msgid "Label for error message on cart for not choosen a date"
 msgstr "Текст сообщения об ошибке в корзине, если дата не выбрана"
 
-#: sasoEventtickets_Options.php:479
+#: sasoEventtickets_Options.php:512
 msgid ""
 "You can use the placeholder {PRODUCT_NAME} and {count} for the product name. "
 "If left empty, default will be 'The product {PRODUCT_NAME} requires a value "
@@ -3867,15 +4049,15 @@ msgstr ""
 "в корзине: «Товар {PRODUCT_NAME} требует выбора значения из выпадающего "
 "списка для оформления»."
 
-#: sasoEventtickets_Options.php:479 sasoEventtickets_Options.php:480
+#: sasoEventtickets_Options.php:512 sasoEventtickets_Options.php:513
 msgid "The product \"{PRODUCT_NAME}\" requires a valid date."
 msgstr "Товар «{PRODUCT_NAME}» требует действительную дату."
 
-#: sasoEventtickets_Options.php:480
+#: sasoEventtickets_Options.php:513
 msgid "Label for error message on cart for wrong date"
 msgstr "Текст сообщения об ошибке в корзине при неверной дате"
 
-#: sasoEventtickets_Options.php:480
+#: sasoEventtickets_Options.php:513
 msgid ""
 "You can use the placeholder {PRODUCT_NAME} and {count} for the product name. "
 "If left empty, default will be 'The product {PRODUCT_NAME} requires a valid "
@@ -3885,11 +4067,11 @@ msgstr ""
 "Если оставить пустым, по умолчанию будет использоваться сообщение об ошибке "
 "в корзине: «Товар {PRODUCT_NAME} требует корректную дату»."
 
-#: sasoEventtickets_Options.php:481
+#: sasoEventtickets_Options.php:514
 msgid "Label for error message on cart if the date is in the past"
 msgstr "Текст сообщения об ошибке в корзине, если дата в прошлом"
 
-#: sasoEventtickets_Options.php:481
+#: sasoEventtickets_Options.php:514
 msgid ""
 "You can use the placeholder {PRODUCT_NAME} and {count} for the product name. "
 "If left empty, default will be 'The product {PRODUCT_NAME} requires a date "
@@ -3899,35 +4081,35 @@ msgstr ""
 "Если оставить пустым, по умолчанию будет использоваться сообщение об ошибке "
 "в корзине: «Товар {PRODUCT_NAME} требует дату не ранее сегодняшнего дня»."
 
-#: sasoEventtickets_Options.php:481
+#: sasoEventtickets_Options.php:514
 msgid "The product {PRODUCT_NAME} requires a date from today or in the future."
 msgstr "Товар {PRODUCT_NAME} требует дату с сегодняшнего дня или из будущего."
 
-#: sasoEventtickets_Options.php:485
+#: sasoEventtickets_Options.php:518
 msgid "Ticket PDF settings"
 msgstr "Настройки PDF билета"
 
-#: sasoEventtickets_Options.php:489
+#: sasoEventtickets_Options.php:522
 msgid "Font size for text on the ticket PDF"
 msgstr "Размер шрифта для текста в PDF билета"
 
-#: sasoEventtickets_Options.php:489
+#: sasoEventtickets_Options.php:522
 msgid "Please choose a font size between 6pt and 16pt."
 msgstr "Пожалуйста, выберите размер шрифта от 6pt до 16pt."
 
-#: sasoEventtickets_Options.php:506
+#: sasoEventtickets_Options.php:539
 msgid "Font family for text on the ticket PDF"
 msgstr "Семейство шрифтов для текста в PDF билета"
 
-#: sasoEventtickets_Options.php:506
+#: sasoEventtickets_Options.php:539
 msgid "If you need special characters you might change the font."
 msgstr "Если вам нужны специальные символы, вы можете сменить шрифт."
 
-#: sasoEventtickets_Options.php:507
+#: sasoEventtickets_Options.php:540
 msgid "Strip HTML from text"
 msgstr "Удалять HTML из текста"
 
-#: sasoEventtickets_Options.php:507
+#: sasoEventtickets_Options.php:540
 msgid ""
 "If you experience issues with the rendered PDF, then you can change the "
 "settings here to strip some not garanteed supported elements or choose even "
@@ -3937,23 +4119,23 @@ msgstr ""
 "настройки, чтобы убрать некоторые не гарантированно поддерживаемые элементы, "
 "или даже вывести HTML-код (помогает для отладки)."
 
-#: sasoEventtickets_Options.php:507
+#: sasoEventtickets_Options.php:540
 msgid "No HTML strip"
 msgstr "Без удаления HTML"
 
-#: sasoEventtickets_Options.php:507
+#: sasoEventtickets_Options.php:540
 msgid "Remove unsupported HTML (default)"
 msgstr "Удалить неподдерживаемый HTML (по умолчанию)"
 
-#: sasoEventtickets_Options.php:507
+#: sasoEventtickets_Options.php:540
 msgid "Show HTML Tags as text (Debugging)"
 msgstr "Показывать HTML-теги как текст (отладка)"
 
-#: sasoEventtickets_Options.php:508
+#: sasoEventtickets_Options.php:541
 msgid "Display product variant name"
 msgstr "Показывать название варианта товара"
 
-#: sasoEventtickets_Options.php:508
+#: sasoEventtickets_Options.php:541
 msgid ""
 "If active, the variant name(s) will be display below the title without its "
 "variant id. Just the variant value. If more than one variant is choosen, "
@@ -3963,25 +4145,25 @@ msgstr ""
 "их идентификаторов. Только значение варианта. Если выбрано более одного "
 "варианта, в качестве разделителя будет использоваться пробел."
 
-#: sasoEventtickets_Options.php:509
+#: sasoEventtickets_Options.php:542
 msgid "Display the short description of the product on the ticket"
 msgstr "Показывать краткое описание товара на билете"
 
-#: sasoEventtickets_Options.php:509 sasoEventtickets_Options.php:510
+#: sasoEventtickets_Options.php:542 sasoEventtickets_Options.php:543
 msgid "If active, it will be printed on the ticket detail view."
 msgstr ""
 "Если опция активна, информация будет напечатана на странице с деталями "
 "билета."
 
-#: sasoEventtickets_Options.php:510
+#: sasoEventtickets_Options.php:543
 msgid "Display the customer note of the order on the ticket"
 msgstr "Показывать примечание клиента из заказа на билете"
 
-#: sasoEventtickets_Options.php:511
+#: sasoEventtickets_Options.php:544
 msgid "Hide the customer name and address on the ticket"
 msgstr "Скрыть имя и адрес клиента на билете"
 
-#: sasoEventtickets_Options.php:511
+#: sasoEventtickets_Options.php:544
 msgid ""
 "If active, it will not print the customer information on the ticket detail "
 "view."
@@ -3989,22 +4171,22 @@ msgstr ""
 "Если опция активна, информация о покупателе не будет напечатана на странице "
 "с деталями билета."
 
-#: sasoEventtickets_Options.php:512
+#: sasoEventtickets_Options.php:545
 msgid "Hide the payment method on the ticket"
 msgstr "Скрыть способ оплаты на билете"
 
-#: sasoEventtickets_Options.php:512
+#: sasoEventtickets_Options.php:545
 msgid ""
 "If active, it will not print the payment details on the ticket detail view."
 msgstr ""
 "Если опция активна, платёжные данные не будут напечатаны на странице с "
 "деталями билета."
 
-#: sasoEventtickets_Options.php:513 sasoEventtickets_Options.php:813
+#: sasoEventtickets_Options.php:546 sasoEventtickets_Options.php:846
 msgid "Hide your ticket price."
 msgstr "Скрыть стоимость билета."
 
-#: sasoEventtickets_Options.php:513
+#: sasoEventtickets_Options.php:546
 msgid ""
 "If active, the ticket price will not be displayed on the ticket and the PDF "
 "ticket. The ticket scanner will still display the price."
@@ -4012,11 +4194,11 @@ msgstr ""
 "Если опция активна, цена билета не будет отображаться на билете и в PDF-"
 "билете. Сканер билетов по-прежнему будет показывать цену."
 
-#: sasoEventtickets_Options.php:515
+#: sasoEventtickets_Options.php:548
 msgid "Display the add ons of the purchased items of the order on the ticket"
 msgstr "Показывать дополнения купленных товаров заказа на билете"
 
-#: sasoEventtickets_Options.php:515
+#: sasoEventtickets_Options.php:548
 msgid ""
 "If active, it will print all the add on products of the order on the ticket. "
 "You can use the woocommerce (from another plugin) function "
@@ -4028,11 +4210,11 @@ msgstr ""
 "«wc_product_addons_get_product_addons», если она существует; иначе шаблон по "
 "умолчанию переберет мета-свойство «_product_addons»."
 
-#: sasoEventtickets_Options.php:516
+#: sasoEventtickets_Options.php:549
 msgid "Display the purchased items of the order on the ticket"
 msgstr "Показывать купленные товары заказа на билете"
 
-#: sasoEventtickets_Options.php:516
+#: sasoEventtickets_Options.php:549
 msgid ""
 "If active, it will print all the products of the order on the ticket. The "
 "ticket product will be excluded from the list."
@@ -4040,35 +4222,35 @@ msgstr ""
 "Если опция активна, на билете будут напечатаны все товары заказа. Товар-"
 "билет будет исключён из списка."
 
-#: sasoEventtickets_Options.php:517
+#: sasoEventtickets_Options.php:550
 msgid "Display the quantity of the purchased item on the ticket."
 msgstr "Показывать количество купленного товара на билете."
 
-#: sasoEventtickets_Options.php:517
+#: sasoEventtickets_Options.php:550
 msgid ""
 "If active, it will print the amount of the purchased tickets on the ticket."
 msgstr ""
 "Если опция активна, на билете будет напечатано количество купленных билетов."
 
-#: sasoEventtickets_Options.php:518
+#: sasoEventtickets_Options.php:551
 msgid "Display the ticket list name on the ticket."
 msgstr "Показывать название списка билетов на билете."
 
-#: sasoEventtickets_Options.php:518
+#: sasoEventtickets_Options.php:551
 msgid "If active, it will print the name of the ticket list."
 msgstr "Если опция активна, будет напечатано название списка билетов."
 
-#: sasoEventtickets_Options.php:519
+#: sasoEventtickets_Options.php:552
 msgid "Display the ticket list description on the ticket."
 msgstr "Показывать описание списка билетов на билете."
 
-#: sasoEventtickets_Options.php:519
+#: sasoEventtickets_Options.php:552
 msgid ""
 "If active, it will print the description of the ticket list on the ticket."
 msgstr ""
 "Если опция активна, на билете будет напечатано описание списка билетов."
 
-#: sasoEventtickets_Options.php:520
+#: sasoEventtickets_Options.php:553
 msgid ""
 "Text that will be added to the PDF if the option <b>'Display the quantity of "
 "the purchased tickets'</b> is activated."
@@ -4076,7 +4258,7 @@ msgstr ""
 "Текст, который будет использован в PDF, если активирована опция "
 "<b>«Отображать количество купленных билетов»</b>."
 
-#: sasoEventtickets_Options.php:520
+#: sasoEventtickets_Options.php:553
 msgid ""
 "If left empty, default will be '{TICKET_POSITION} of {TICKET_TOTAL_AMOUNT} "
 "Tickets'. {TICKET_POSITION} will be replaced with the position within the "
@@ -4088,15 +4270,15 @@ msgstr ""
 "в количестве купленных билетов. {TICKET_TOTAL_AMOUNT} будет заменено на "
 "количество купленных билетов в заказе."
 
-#: sasoEventtickets_Options.php:520
+#: sasoEventtickets_Options.php:553
 msgid "{TICKET_POSITION} of {TICKET_TOTAL_AMOUNT} Tickets"
 msgstr "Билет {TICKET_POSITION} из {TICKET_TOTAL_AMOUNT}"
 
-#: sasoEventtickets_Options.php:521
+#: sasoEventtickets_Options.php:554
 msgid "Display the registered user value on the ticket."
 msgstr "Показывать значение зарегистрированного пользователя на билете."
 
-#: sasoEventtickets_Options.php:521
+#: sasoEventtickets_Options.php:554
 msgid ""
 "If active, it will print the registered user value on the ticket. The value "
 "and the label for it are only displayed, if the registered user value is not "
@@ -4106,35 +4288,35 @@ msgstr ""
 "пользователя. Значение и его метка отображаются только в том случае, если "
 "значение зарегистрированного пользователя не пустое."
 
-#: sasoEventtickets_Options.php:522
+#: sasoEventtickets_Options.php:555
 msgid "Hide your wordpress name"
 msgstr "Скрыть название вашего WordPress"
 
-#: sasoEventtickets_Options.php:522 sasoEventtickets_Options.php:810
+#: sasoEventtickets_Options.php:555 sasoEventtickets_Options.php:843
 msgid "If active, it will not display the wordpress name."
 msgstr "Если опция активна, название WordPress не будет отображаться."
 
-#: sasoEventtickets_Options.php:523
+#: sasoEventtickets_Options.php:556
 msgid "Hide your blog description"
 msgstr "Скрыть описание блога"
 
-#: sasoEventtickets_Options.php:523 sasoEventtickets_Options.php:811
+#: sasoEventtickets_Options.php:556 sasoEventtickets_Options.php:844
 msgid "If active, it will not display the wordpress description."
 msgstr "Если опция активна, описание WordPress не будет отображаться."
 
-#: sasoEventtickets_Options.php:524
+#: sasoEventtickets_Options.php:557
 msgid "Hide your wordpress URL"
 msgstr "Скрыть URL вашего WordPress"
 
-#: sasoEventtickets_Options.php:524 sasoEventtickets_Options.php:812
+#: sasoEventtickets_Options.php:557 sasoEventtickets_Options.php:845
 msgid "If active, it will not display the wordpress URL."
 msgstr "Если опция активна, URL WordPress не будет отображаться."
 
-#: sasoEventtickets_Options.php:525
+#: sasoEventtickets_Options.php:558
 msgid "You can display additional text on the PDF ticket"
 msgstr "На PDF-билете можно вывести дополнительный текст"
 
-#: sasoEventtickets_Options.php:525
+#: sasoEventtickets_Options.php:558
 msgid ""
 "If you enter text here, then it will be added to the PDF ticket at the "
 "bottom part. You can add some corporate details if needed."
@@ -4142,19 +4324,19 @@ msgstr ""
 "Если вы введёте здесь текст, он будет добавлен в PDF-билет в нижней части. "
 "При необходимости вы можете добавить корпоративные реквизиты."
 
-#: sasoEventtickets_Options.php:526
+#: sasoEventtickets_Options.php:559
 msgid "Display a small logo (max. 300x300px) at the bottom in the center"
 msgstr "Показывать небольшой логотип (макс. 300x300px) внизу по центру"
 
-#: sasoEventtickets_Options.php:526
+#: sasoEventtickets_Options.php:559
 msgid "If a media file is chosen, the logo will be placed on the ticket PDF."
 msgstr "Если выбран медиафайл, логотип будет размещён в PDF билета."
 
-#: sasoEventtickets_Options.php:529
+#: sasoEventtickets_Options.php:562
 msgid "Choose logo for the ticket PDF"
 msgstr "Выберите логотип для PDF билета"
 
-#: sasoEventtickets_Options.php:531
+#: sasoEventtickets_Options.php:564
 msgid ""
 "Too big! Choose an image with smaller size. Max 300px width, otherwise it "
 "will look not good on your ticket."
@@ -4162,19 +4344,19 @@ msgstr ""
 "Слишком большое! Выберите изображение меньшего размера. Максимум 300px по "
 "ширине, иначе оно будет плохо смотреться на вашем билете."
 
-#: sasoEventtickets_Options.php:535
+#: sasoEventtickets_Options.php:568
 msgid "Display a banner image at the top of the PDF"
 msgstr "Показывать изображение баннера вверху PDF"
 
-#: sasoEventtickets_Options.php:535
+#: sasoEventtickets_Options.php:568
 msgid "If a media file is chosen, the banner will be placed on the ticket PDF."
 msgstr "Если выбран медиафайл, баннер будет размещён в PDF билета."
 
-#: sasoEventtickets_Options.php:538
+#: sasoEventtickets_Options.php:571
 msgid "Choose banner image for the ticket PDF"
 msgstr "Выберите изображение баннера для PDF билета"
 
-#: sasoEventtickets_Options.php:540
+#: sasoEventtickets_Options.php:573
 msgid ""
 "Too small! Choose an image with bigger size. Min 600px width, otherwise it "
 "will look not good on your ticket."
@@ -4182,39 +4364,39 @@ msgstr ""
 "Слишком маленькое! Выберите изображение большего размера. Минимум 600px по "
 "ширине, иначе оно будет плохо смотреться на вашем билете."
 
-#: sasoEventtickets_Options.php:545
+#: sasoEventtickets_Options.php:578
 msgid "Display a background image at the center of the PDF"
 msgstr "Показывать фоновое изображение по центру PDF"
 
-#: sasoEventtickets_Options.php:545
+#: sasoEventtickets_Options.php:578
 msgid "If a media file is chosen, the image will be placed on the ticket PDF."
 msgstr "Если выбран медиафайл, изображение будет размещено в PDF билета."
 
-#: sasoEventtickets_Options.php:547
+#: sasoEventtickets_Options.php:580
 msgid "Choose background image for the ticket PDF"
 msgstr "Выберите фоновое изображение для PDF билета"
 
-#: sasoEventtickets_Options.php:551
+#: sasoEventtickets_Options.php:584
 msgid "Attach additional PDF to the PDF ticket"
 msgstr "Прикрепить дополнительный PDF к PDF-билету"
 
-#: sasoEventtickets_Options.php:551
+#: sasoEventtickets_Options.php:584
 msgid "If a PDF file is chosen, the PDF will be attached to the PDF ticket."
 msgstr "Если выбран PDF-файл, он будет прикреплён к PDF-билету."
 
-#: sasoEventtickets_Options.php:554
+#: sasoEventtickets_Options.php:587
 msgid "Choose PDF to be added to the ticket PDF"
 msgstr "Выберите PDF для добавления в PDF билета"
 
-#: sasoEventtickets_Options.php:561
+#: sasoEventtickets_Options.php:594
 msgid "Seating Plan settings"
 msgstr "Настройки схемы рассадки"
 
-#: sasoEventtickets_Options.php:572
+#: sasoEventtickets_Options.php:605
 msgid "Show seating plan link in shop overview"
 msgstr ""
 
-#: sasoEventtickets_Options.php:573
+#: sasoEventtickets_Options.php:606
 msgid ""
 "If active, simple products with a seating plan show the seat selector (and "
 "'open seating plan' link) directly in the shop overview. Deactivate to hide "
@@ -4222,11 +4404,11 @@ msgid ""
 "first, then choose a seat."
 msgstr ""
 
-#: sasoEventtickets_Options.php:580
+#: sasoEventtickets_Options.php:613
 msgid "Seat reservation timeout (minutes)"
 msgstr "Время резервирования места (минуты)"
 
-#: sasoEventtickets_Options.php:581
+#: sasoEventtickets_Options.php:614
 msgid ""
 "How long a seat is reserved for a customer before it becomes available "
 "again. Default is 15 minutes."
@@ -4234,22 +4416,22 @@ msgstr ""
 "Как долго место бронируется за клиентом, прежде чем снова станет доступным. "
 "По умолчанию 15 минут."
 
-#: sasoEventtickets_Options.php:586 sasoEventtickets_Options.php:587
-#: sasoEventtickets_Options.php:588 sasoEventtickets_Options.php:589
-#: sasoEventtickets_Options.php:590 sasoEventtickets_Options.php:591
-#: sasoEventtickets_Options.php:592
+#: sasoEventtickets_Options.php:619 sasoEventtickets_Options.php:620
+#: sasoEventtickets_Options.php:621 sasoEventtickets_Options.php:622
+#: sasoEventtickets_Options.php:623 sasoEventtickets_Options.php:624
+#: sasoEventtickets_Options.php:625
 msgid "minutes"
 msgstr "минуты"
 
-#: sasoEventtickets_Options.php:588
+#: sasoEventtickets_Options.php:621
 msgid "default"
 msgstr "по умолчанию"
 
-#: sasoEventtickets_Options.php:598
+#: sasoEventtickets_Options.php:631
 msgid "Mark seats as sold from this order status"
 msgstr "Считать места проданными начиная с этого статуса заказа"
 
-#: sasoEventtickets_Options.php:599
+#: sasoEventtickets_Options.php:632
 msgid ""
 "A seat becomes red on the seat map as soon as the ticket number is created - "
 "with payment methods that take days (cash voucher, bank transfer) the seat "
@@ -4264,31 +4446,31 @@ msgstr ""
 "независимо от того, когда создаётся билет. Оставьте значение по умолчанию, "
 "чтобы сохранить прежнее поведение."
 
-#: sasoEventtickets_Options.php:604
+#: sasoEventtickets_Options.php:637
 msgid "When the ticket number is created (default)"
 msgstr "Когда создаётся номер билета (по умолчанию)"
 
-#: sasoEventtickets_Options.php:605
+#: sasoEventtickets_Options.php:638
 msgid "Pending payment"
 msgstr "Ожидает оплаты"
 
-#: sasoEventtickets_Options.php:606
+#: sasoEventtickets_Options.php:639
 msgid "On hold"
 msgstr "На удержании"
 
-#: sasoEventtickets_Options.php:607
+#: sasoEventtickets_Options.php:640
 msgid "Processing"
 msgstr "Обрабатывается"
 
-#: sasoEventtickets_Options.php:608
+#: sasoEventtickets_Options.php:641
 msgid "Completed"
 msgstr "Выполнен"
 
-#: sasoEventtickets_Options.php:614
+#: sasoEventtickets_Options.php:647
 msgid "Hide seat reservation expiration time"
 msgstr "Скрыть время истечения бронирования места"
 
-#: sasoEventtickets_Options.php:615
+#: sasoEventtickets_Options.php:648
 msgid ""
 "If active, the countdown timer showing when the seat reservation expires "
 "will be hidden. This can help prevent automated bots from exploiting the "
@@ -4298,11 +4480,11 @@ msgstr ""
 "резервирование места, будет скрыт. Это может помочь предотвратить "
 "использование системы резервирования автоматизированными ботами."
 
-#: sasoEventtickets_Options.php:621
+#: sasoEventtickets_Options.php:654
 msgid "Lock selected seats (no deselection)"
 msgstr "Заблокировать выбранные места (без возможности снять выбор)"
 
-#: sasoEventtickets_Options.php:622
+#: sasoEventtickets_Options.php:655
 msgid ""
 "If active, once a seat is selected it cannot be deselected by clicking on it "
 "again. Only replacement by selecting another seat is possible. Useful when "
@@ -4312,12 +4494,12 @@ msgstr ""
 "нажатием. Возможно только заменить место на другое. Полезно при интеграции "
 "со сторонними системами, которым требуется время для синхронизации."
 
-#: sasoEventtickets_Options.php:628
+#: sasoEventtickets_Options.php:661
 msgid "Auto-remove cart items with expired seat reservations"
 msgstr ""
 "Автоматически удалять позиции корзины с истёкшими резервированиями мест"
 
-#: sasoEventtickets_Options.php:629
+#: sasoEventtickets_Options.php:662
 msgid ""
 "If active, cart items with expired seat reservations will be automatically "
 "removed from the cart. This prevents accidental purchases without selected "
@@ -4327,11 +4509,11 @@ msgstr ""
 "автоматически удаляться из корзины. Это предотвращает случайные покупки без "
 "выбранных мест."
 
-#: sasoEventtickets_Options.php:635
+#: sasoEventtickets_Options.php:668
 msgid "Create separate cart items for each seat"
 msgstr "Создавать отдельные позиции корзины для каждого места"
 
-#: sasoEventtickets_Options.php:636
+#: sasoEventtickets_Options.php:669
 msgid ""
 "If active, each seat selection creates a separate cart item (quantity 1). If "
 "inactive (default), seats are combined in one cart item like the date picker."
@@ -4340,11 +4522,11 @@ msgstr ""
 "(количество 1). Если опция не активна (по умолчанию), места объединяются в "
 "один товар корзины, как при выборе даты."
 
-#: sasoEventtickets_Options.php:642
+#: sasoEventtickets_Options.php:675
 msgid "Reserve seat only when adding to cart"
 msgstr "Резервировать место только при добавлении в корзину"
 
-#: sasoEventtickets_Options.php:643
+#: sasoEventtickets_Options.php:676
 msgid ""
 "If active, seats are only reserved when adding to cart (not when selecting "
 "in the seat map). This reduces unnecessary reservations but increases the "
@@ -4354,11 +4536,11 @@ msgstr ""
 "не при выборе на схеме рассадки). Это уменьшает количество ненужных "
 "резервирований, но повышает риск того, что место может стать недоступным."
 
-#: sasoEventtickets_Options.php:649
+#: sasoEventtickets_Options.php:682
 msgid "Heartbeat stale timeout (seconds)"
 msgstr "Таймаут устаревшего heartbeat (в секундах)"
 
-#: sasoEventtickets_Options.php:650
+#: sasoEventtickets_Options.php:683
 msgid ""
 "If a user's browser stops sending heartbeats (e.g., closed tab), consider "
 "their seat reservation as stale/free after this many seconds. Set to 0 to "
@@ -4369,31 +4551,31 @@ msgstr ""
 "указанное количество секунд. Установите 0, чтобы отключить (использовать "
 "только обычное истечение). По умолчанию: 60 секунд."
 
-#: sasoEventtickets_Options.php:654
+#: sasoEventtickets_Options.php:687
 msgid "Disabled (use regular expiration)"
 msgstr "Отключено (используется обычный срок действия)"
 
-#: sasoEventtickets_Options.php:655
+#: sasoEventtickets_Options.php:688
 msgid "30 seconds"
 msgstr "30 секунд"
 
-#: sasoEventtickets_Options.php:656
+#: sasoEventtickets_Options.php:689
 msgid "60 seconds (default)"
 msgstr "60 секунд (по умолчанию)"
 
-#: sasoEventtickets_Options.php:657
+#: sasoEventtickets_Options.php:690
 msgid "90 seconds"
 msgstr "90 секунд"
 
-#: sasoEventtickets_Options.php:658
+#: sasoEventtickets_Options.php:691
 msgid "120 seconds"
 msgstr "120 секунд"
 
-#: sasoEventtickets_Options.php:663
+#: sasoEventtickets_Options.php:696
 msgid "Hide seating plan name in ticket scanner"
 msgstr "Скрыть название схемы рассадки в сканере билетов"
 
-#: sasoEventtickets_Options.php:664
+#: sasoEventtickets_Options.php:697
 msgid ""
 "If active, the seating plan name will not be displayed in the ticket "
 "scanner. Only the seat label and category will be shown."
@@ -4401,11 +4583,11 @@ msgstr ""
 "Если опция активна, название схемы рассадки не будет отображаться в сканере "
 "билетов. Будут показаны только метка места и категория."
 
-#: sasoEventtickets_Options.php:670
+#: sasoEventtickets_Options.php:703
 msgid "Show seat description in ticket scanner"
 msgstr "Показывать описание места в сканере билетов"
 
-#: sasoEventtickets_Options.php:671
+#: sasoEventtickets_Options.php:704
 msgid ""
 "If active, the seat description will be displayed in the ticket scanner when "
 "scanning a ticket."
@@ -4413,11 +4595,11 @@ msgstr ""
 "Если опция активна, описание места будет отображаться в сканере билетов при "
 "сканировании билета."
 
-#: sasoEventtickets_Options.php:677
+#: sasoEventtickets_Options.php:710
 msgid "Show seat description on ticket (PDF/Designer)"
 msgstr "Показывать описание места на билете (PDF/дизайнер)"
 
-#: sasoEventtickets_Options.php:678
+#: sasoEventtickets_Options.php:711
 msgid ""
 "If active, the seat description will be displayed on the ticket PDF and "
 "ticket detail page."
@@ -4425,22 +4607,22 @@ msgstr ""
 "Если опция активна, описание места будет отображаться в PDF билета и на "
 "странице с деталями билета."
 
-#: sasoEventtickets_Options.php:684
+#: sasoEventtickets_Options.php:717
 msgid "Show seat description in cart"
 msgstr "Показывать описание места в корзине"
 
-#: sasoEventtickets_Options.php:685
+#: sasoEventtickets_Options.php:718
 msgid ""
 "If active, the seat description will be displayed in the cart and checkout."
 msgstr ""
 "Если опция активна, описание места будет отображаться в корзине и при "
 "оформлении заказа."
 
-#: sasoEventtickets_Options.php:691
+#: sasoEventtickets_Options.php:724
 msgid "Confirm seat selection automatically once complete"
 msgstr ""
 
-#: sasoEventtickets_Options.php:692
+#: sasoEventtickets_Options.php:725
 msgid ""
 "If active, the seat map confirms the selection as soon as the customer has "
 "picked the number of seats matching the product quantity - no need to tap "
@@ -4448,11 +4630,11 @@ msgid ""
 "are confirmed."
 msgstr ""
 
-#: sasoEventtickets_Options.php:698
+#: sasoEventtickets_Options.php:731
 msgid "Show seat description in seating plan chooser"
 msgstr "Показывать описание места в выборе схемы рассадки"
 
-#: sasoEventtickets_Options.php:699
+#: sasoEventtickets_Options.php:732
 msgid ""
 "If active, the seat description will be displayed when hovering or selecting "
 "a seat in the seating plan on the product page."
@@ -4460,11 +4642,11 @@ msgstr ""
 "Если опция активна, описание места будет отображаться при наведении или "
 "выборе места на схеме рассадки на странице товара."
 
-#: sasoEventtickets_Options.php:703
+#: sasoEventtickets_Options.php:736
 msgid "Ticket Designer"
 msgstr "Конструктор билетов"
 
-#: sasoEventtickets_Options.php:703
+#: sasoEventtickets_Options.php:736
 msgid ""
 "You can design your ticket look & feel. You are able to preview your ticket "
 "design within the second ticket design textarea. This template will be used "
@@ -4474,11 +4656,11 @@ msgstr ""
 "доступен во втором текстовом поле дизайна билета. Этот шаблон будет "
 "использован на странице деталей билета и в PDF-билете"
 
-#: sasoEventtickets_Options.php:704
+#: sasoEventtickets_Options.php:737
 msgid "Use the default template for the ticket"
 msgstr "Использовать шаблон билета по умолчанию"
 
-#: sasoEventtickets_Options.php:704
+#: sasoEventtickets_Options.php:737
 msgid ""
 "If active, then the ticket template code will not be used. Best for "
 "beginners, who do not want to adjust the ticket template code. If the ticket "
@@ -4488,7 +4670,7 @@ msgstr ""
 "новичков, которые не хотят редактировать код шаблона билета. Если код "
 "шаблона билета пуст, также будет использован стандартный код шаблона."
 
-#: sasoEventtickets_Options.php:705
+#: sasoEventtickets_Options.php:738
 msgid ""
 "The plugin is using the Twig template engine (3.22.0). This is a well "
 "documented tempklate engine that gives you a great freedom.<br><a "
@@ -4499,11 +4681,11 @@ msgstr ""
 "шаблонизатор, дающий вам большую свободу.<br><a target=\"_blank\" "
 "href=\"https://twig.symfony.com/doc/3.x/\">Открыть документацию Twig</a>"
 
-#: sasoEventtickets_Options.php:706
+#: sasoEventtickets_Options.php:739
 msgid "Do not use padding within the PDF ticket"
 msgstr "Не использовать отступы внутри PDF-билета"
 
-#: sasoEventtickets_Options.php:706 sasoEventtickets_Options.php:716
+#: sasoEventtickets_Options.php:739 sasoEventtickets_Options.php:749
 msgid ""
 "If active, then the PDF content will start directly from the beginning of "
 "the paper. You need to add your own padding and margin within the template."
@@ -4511,11 +4693,11 @@ msgstr ""
 "Если активно, содержимое PDF будет начинаться сразу с начала страницы. Вам "
 "нужно добавить собственные отступы и поля в шаблоне."
 
-#: sasoEventtickets_Options.php:707
+#: sasoEventtickets_Options.php:740
 msgid "Full bleed mode (no margins at all)"
 msgstr "Режим полного заполнения (без полей вообще)"
 
-#: sasoEventtickets_Options.php:707
+#: sasoEventtickets_Options.php:740
 msgid ""
 "If active, removes ALL margins, paddings and cell spacings from the PDF. Use "
 "this for edge-to-edge background images. Requires 'Do not use padding' to be "
@@ -4526,11 +4708,11 @@ msgstr ""
 "активная опция «Не использовать отступы». Предупреждение: это может повлиять "
 "на существующие макеты билетов!"
 
-#: sasoEventtickets_Options.php:708
+#: sasoEventtickets_Options.php:741
 msgid "Ticket background color"
 msgstr "Цвет фона билета"
 
-#: sasoEventtickets_Options.php:708
+#: sasoEventtickets_Options.php:741
 msgid ""
 "This color will be used as the background color for the ticket PDF. Useful "
 "when you don't have a background image or as a fallback. Leave empty or "
@@ -4540,12 +4722,12 @@ msgstr ""
 "нет фонового изображения или в качестве запасного варианта. Оставьте пустым "
 "или белым (#FFFFFF), чтобы отключить цвет фона."
 
-#: sasoEventtickets_Options.php:709 sasoEventtickets_Options.php:772
+#: sasoEventtickets_Options.php:742 sasoEventtickets_Options.php:805
 msgid "BETA Use RTL for PDF"
 msgstr "БЕТА Использовать RTL для PDF"
 
-#: sasoEventtickets_Options.php:709 sasoEventtickets_Options.php:719
-#: sasoEventtickets_Options.php:772
+#: sasoEventtickets_Options.php:742 sasoEventtickets_Options.php:752
+#: sasoEventtickets_Options.php:805
 msgid ""
 "This feature is in Beta. This means, good results are not guaranteed, still "
 "optimizing this. If active, the PDF will be generated with RTL option active."
@@ -4554,11 +4736,11 @@ msgstr ""
 "гарантированы, мы продолжаем оптимизацию. Если активно, PDF будет "
 "сгенерирован с включённой опцией RTL."
 
-#: sasoEventtickets_Options.php:710 sasoEventtickets_Options.php:773
+#: sasoEventtickets_Options.php:743 sasoEventtickets_Options.php:806
 msgid "Size in mm for the width"
 msgstr "Размер в мм для ширины"
 
-#: sasoEventtickets_Options.php:710
+#: sasoEventtickets_Options.php:743
 msgid ""
 "Will be used to set the width of the PDF. If empty or zero or lower than 20, "
 "the default of 210 will be used."
@@ -4566,11 +4748,11 @@ msgstr ""
 "Используется для задания ширины PDF. Если пусто, 0 или меньше 20, "
 "применяется значение по умолчанию — 210."
 
-#: sasoEventtickets_Options.php:711 sasoEventtickets_Options.php:774
+#: sasoEventtickets_Options.php:744 sasoEventtickets_Options.php:807
 msgid "Size in mm for the height"
 msgstr "Размер в мм для высоты"
 
-#: sasoEventtickets_Options.php:711
+#: sasoEventtickets_Options.php:744
 msgid ""
 "Will be used to set the height of the PDF. If empty or zero or lower than "
 "20, the default of 297 will be used."
@@ -4578,12 +4760,12 @@ msgstr ""
 "Используется для задания высоты PDF. Если пусто, 0 или меньше 20, "
 "применяется значение по умолчанию — 297."
 
-#: sasoEventtickets_Options.php:712 sasoEventtickets_Options.php:775
+#: sasoEventtickets_Options.php:745 sasoEventtickets_Options.php:808
 msgid "Size for the QR code image on the PDF"
 msgstr "Размер изображения QR-кода на PDF"
 
-#: sasoEventtickets_Options.php:712 sasoEventtickets_Options.php:722
-#: sasoEventtickets_Options.php:775
+#: sasoEventtickets_Options.php:745 sasoEventtickets_Options.php:755
+#: sasoEventtickets_Options.php:808
 msgid ""
 "Will be used to set the width and height of the QR code image on the PDF "
 "ticket. If empty or zero, the default of 50 will be used."
@@ -4591,7 +4773,7 @@ msgstr ""
 "Используется для задания ширины и высоты изображения QR-кода на PDF-билете. "
 "Если пусто или 0, применяется значение по умолчанию — 50."
 
-#: sasoEventtickets_Options.php:713
+#: sasoEventtickets_Options.php:746
 msgid ""
 "The TWIG HTML value for the ticket. Use <b>{QRCODE_INLINE}</b> to place the "
 "QR-Code anywhere"
@@ -4599,7 +4781,7 @@ msgstr ""
 "TWIG HTML-значение для билета. Используйте <b>{QRCODE_INLINE}</b>, чтобы "
 "разместить QR-код в любом месте"
 
-#: sasoEventtickets_Options.php:713
+#: sasoEventtickets_Options.php:746
 msgid ""
 "If left empty, default will be used. Check out this additional information "
 "about how you could use it: <a href=\"https://vollstart.com/posts/events/"
@@ -4611,7 +4793,7 @@ msgstr ""
 "com/posts/events/documentation/option-wcticketdesignertemplate/\" "
 "target=\"_blank\">Документация по опции</a>"
 
-#: sasoEventtickets_Options.php:713 backend.js:2811
+#: sasoEventtickets_Options.php:746 backend.js:2811
 msgid ""
 "Fields that another plugin collects at checkout can be printed on the "
 "ticket. Use them in the ticket template like this:"
@@ -4619,24 +4801,24 @@ msgstr ""
 "Поля, которые собирает другой плагин при оформлении заказа, можно напечатать "
 "на билете. В шаблоне билета так:"
 
-#: sasoEventtickets_Options.php:713 backend.js:2810
+#: sasoEventtickets_Options.php:746 backend.js:2810
 msgctxt "title"
 msgid "Checkout fields of other plugins"
 msgstr "Поля оформления заказа из других плагинов"
 
-#: sasoEventtickets_Options.php:715
+#: sasoEventtickets_Options.php:748
 msgid "Ticket Designer Test"
 msgstr "Тест конструктора билетов"
 
-#: sasoEventtickets_Options.php:716
+#: sasoEventtickets_Options.php:749
 msgid "Do not use padding within the <b>test</b> PDF ticket"
 msgstr "Не использовать отступы внутри <b>тестового</b> PDF-билета"
 
-#: sasoEventtickets_Options.php:717
+#: sasoEventtickets_Options.php:750
 msgid "Full bleed mode for <b>test</b> (no margins at all)"
 msgstr "Режим полного заполнения для <b>теста</b> (без полей вообще)"
 
-#: sasoEventtickets_Options.php:717
+#: sasoEventtickets_Options.php:750
 msgid ""
 "If active, removes ALL margins, paddings and cell spacings from the test "
 "PDF. Use this for edge-to-edge background images."
@@ -4645,11 +4827,11 @@ msgstr ""
 "расстояния между ячейками. Используйте это для фоновых изображений от края "
 "до края."
 
-#: sasoEventtickets_Options.php:718
+#: sasoEventtickets_Options.php:751
 msgid "Ticket background color for <b>test</b>"
 msgstr "Цвет фона билета для <b>тестирования</b>"
 
-#: sasoEventtickets_Options.php:718
+#: sasoEventtickets_Options.php:751
 msgid ""
 "This color will be used as the background color for the test ticket PDF. "
 "Useful when you don't have a background image."
@@ -4657,15 +4839,15 @@ msgstr ""
 "Этот цвет будет использован как цвет фона PDF тестового билета. Полезно, "
 "если у вас нет фонового изображения."
 
-#: sasoEventtickets_Options.php:719
+#: sasoEventtickets_Options.php:752
 msgid "BETA Use RTL for PDF <b>test</b>"
 msgstr "БЕТА Использовать RTL для PDF <b>тест</b>"
 
-#: sasoEventtickets_Options.php:720
+#: sasoEventtickets_Options.php:753
 msgid "Size in mm for the width of the <b>test</b>"
 msgstr "Размер в мм для ширины <b>тестового</b>"
 
-#: sasoEventtickets_Options.php:720
+#: sasoEventtickets_Options.php:753
 msgid ""
 "Will be used to set the width of the PDF. If empty or zero, the default of "
 "80 will be used."
@@ -4673,11 +4855,11 @@ msgstr ""
 "Используется для задания ширины PDF. Если пусто или 0, применяется значение "
 "по умолчанию — 80."
 
-#: sasoEventtickets_Options.php:721
+#: sasoEventtickets_Options.php:754
 msgid "Size in mm for the height of the <b>test</b>"
 msgstr "Размер в мм для высоты <b>тестового</b>"
 
-#: sasoEventtickets_Options.php:721
+#: sasoEventtickets_Options.php:754
 msgid ""
 "Will be used to set the height of the PDF. If empty or zero, the default of "
 "120 will be used."
@@ -4685,11 +4867,11 @@ msgstr ""
 "Используется для задания высоты PDF. Если пусто или 0, применяется значение "
 "по умолчанию — 120."
 
-#: sasoEventtickets_Options.php:722
+#: sasoEventtickets_Options.php:755
 msgid "Size for the QR code image on the <b>test PDF</b>"
 msgstr "Размер изображения QR-кода на <b>тестовом PDF</b>"
 
-#: sasoEventtickets_Options.php:723
+#: sasoEventtickets_Options.php:756
 msgid ""
 "The template screen <b>test code</b> - TWIG HTML value for the testing the "
 "ticket. Use <b>{QRCODE_INLINE}</b> to place the QR-Code anywhere"
@@ -4698,7 +4880,7 @@ msgstr ""
 "билета. Используйте <b>{QRCODE_INLINE}</b>, чтобы разместить QR-код в любом "
 "месте"
 
-#: sasoEventtickets_Options.php:723
+#: sasoEventtickets_Options.php:756
 msgid ""
 "Only for administrator role. Within the admin ticket detail view, you can "
 "start the ticket detail page to view this template code. The easiest way is "
@@ -4714,152 +4896,152 @@ msgstr ""
 "предпросмотра билета, чтобы увидеть изменения. Если оставить поле пустым, "
 "будет использоваться шаблон по умолчанию."
 
-#: sasoEventtickets_Options.php:728
+#: sasoEventtickets_Options.php:761
 msgid "Ticket Translations"
 msgstr "Переводы билета"
 
-#: sasoEventtickets_Options.php:733
+#: sasoEventtickets_Options.php:766
 msgid "Ticket title"
 msgstr "Название билета"
 
-#: sasoEventtickets_Options.php:733
+#: sasoEventtickets_Options.php:766
 msgid "This is the title of the ticket"
 msgstr "Это заголовок билета"
 
-#: sasoEventtickets_Options.php:734
+#: sasoEventtickets_Options.php:767
 msgid "Label 'EXPIRED' on the event date"
 msgstr "Метка «ПРОШЛО» рядом с датой события"
 
-#: sasoEventtickets_Options.php:734
+#: sasoEventtickets_Options.php:767
 msgid "EXPIRED"
 msgstr "ИСТЁК СРОК"
 
-#: sasoEventtickets_Options.php:735
+#: sasoEventtickets_Options.php:768
 msgid "Label 'Location' heading on for the event location"
 msgstr "Заголовок «Место проведения» для локации события"
 
-#: sasoEventtickets_Options.php:736
+#: sasoEventtickets_Options.php:769
 msgid "Label 'Seat' heading for the seat information"
 msgstr "Заголовок «Место» для информации о месте"
 
-#: sasoEventtickets_Options.php:737
+#: sasoEventtickets_Options.php:770
 msgid "Label 'Customer' heading on the customer details"
 msgstr "Заголовок «Клиент» в сведениях о клиенте"
 
-#: sasoEventtickets_Options.php:738
+#: sasoEventtickets_Options.php:771
 msgid "Label 'Payment details' heading on the payment details"
 msgstr "Заголовок «Детали оплаты» в сведениях об оплате"
 
-#: sasoEventtickets_Options.php:738
+#: sasoEventtickets_Options.php:771
 msgid "Payment details"
 msgstr "Платёжные данные"
 
-#: sasoEventtickets_Options.php:739
+#: sasoEventtickets_Options.php:772
 msgid "Label 'Order paid at' on the payment details"
 msgstr "Метка «Заказ оплачен» в сведениях об оплате"
 
-#: sasoEventtickets_Options.php:739
+#: sasoEventtickets_Options.php:772
 msgid "Order paid at:"
 msgstr "Заказ оплачен:"
 
-#: sasoEventtickets_Options.php:740
+#: sasoEventtickets_Options.php:773
 msgid "Label 'Order completed at' on the payment details"
 msgstr "Метка «Заказ завершён» в сведениях об оплате"
 
-#: sasoEventtickets_Options.php:740
+#: sasoEventtickets_Options.php:773
 msgid "Order completed at:"
 msgstr "Заказ завершён:"
 
-#: sasoEventtickets_Options.php:741
+#: sasoEventtickets_Options.php:774
 msgid "Label 'Paid via' on the payment details"
 msgstr "Метка «Способ оплаты» в сведениях об оплате"
 
-#: sasoEventtickets_Options.php:741
+#: sasoEventtickets_Options.php:774
 msgid "Paid via:"
 msgstr "Оплачено через:"
 
-#: sasoEventtickets_Options.php:742
+#: sasoEventtickets_Options.php:775
 msgid "Label 'Free ticket' on the payment details"
 msgstr "Метка «Бесплатный билет» в сведениях об оплате"
 
-#: sasoEventtickets_Options.php:742
+#: sasoEventtickets_Options.php:775
 msgid "Free ticket"
 msgstr "Бесплатный билет"
 
-#: sasoEventtickets_Options.php:743
+#: sasoEventtickets_Options.php:776
 msgid "Label 'Coupon used' on the payment details"
 msgstr "Метка «Использован купон» в деталях оплаты"
 
-#: sasoEventtickets_Options.php:743
+#: sasoEventtickets_Options.php:776
 msgid "It will display which coupon was used."
 msgstr "Будет показано, какой купон был использован."
 
-#: sasoEventtickets_Options.php:743
+#: sasoEventtickets_Options.php:776
 msgid "Coupon used:"
 msgstr "Использован купон:"
 
-#: sasoEventtickets_Options.php:744
+#: sasoEventtickets_Options.php:777
 msgid "Label 'Ticket' for the ticket number"
 msgstr "Метка «Билет» для номера билета"
 
-#: sasoEventtickets_Options.php:744 ticket_scanner.js:1480
+#: sasoEventtickets_Options.php:777 ticket_scanner.js:1638
 msgid "Ticket:"
 msgstr "Билет:"
 
-#: sasoEventtickets_Options.php:745
+#: sasoEventtickets_Options.php:778
 msgid "Label 'Price' for the paid price"
 msgstr "Метка «Цена» для оплаченной суммы"
 
-#: sasoEventtickets_Options.php:745
+#: sasoEventtickets_Options.php:778
 msgid "Price:"
 msgstr "Цена:"
 
-#: sasoEventtickets_Options.php:746
+#: sasoEventtickets_Options.php:779
 msgid "Label 'Original price' for the ticket number"
 msgstr "Метка «Исходная цена» для номера билета"
 
-#: sasoEventtickets_Options.php:746
+#: sasoEventtickets_Options.php:779
 msgid "Original price:"
 msgstr "Первоначальная цена:"
 
-#: sasoEventtickets_Options.php:747
+#: sasoEventtickets_Options.php:780
 msgid "Label 'Ticket redeemed' for the customer notice"
 msgstr "Метка «Билет активирован» для уведомления клиента"
 
-#: sasoEventtickets_Options.php:747
+#: sasoEventtickets_Options.php:780
 msgid "Ticket redeemed"
 msgstr "Билет погашен"
 
-#: sasoEventtickets_Options.php:748
+#: sasoEventtickets_Options.php:781
 msgid "Label 'Redeemed at' for the customer notice"
 msgstr "Метка «Активирован» для уведомления клиента"
 
-#: sasoEventtickets_Options.php:748
+#: sasoEventtickets_Options.php:781
 msgid "Last Redeemed:"
 msgstr "Последняя активация:"
 
-#: sasoEventtickets_Options.php:749
+#: sasoEventtickets_Options.php:782
 msgid "Label 'Ticket valid' for the customer notice"
 msgstr "Метка «Билет действителен» для уведомления клиента"
 
-#: sasoEventtickets_Options.php:749
+#: sasoEventtickets_Options.php:782
 msgid "Ticket valid"
 msgstr "Билет действителен"
 
-#: sasoEventtickets_Options.php:750
+#: sasoEventtickets_Options.php:783
 msgid "Label 'Refresh page' for the button"
 msgstr "Метка «Обновить страницу» для кнопки"
 
-#: sasoEventtickets_Options.php:750
+#: sasoEventtickets_Options.php:783
 msgid "Refresh page"
 msgstr "Обновить страницу"
 
-#: sasoEventtickets_Options.php:751
+#: sasoEventtickets_Options.php:784
 msgid ""
 "Label 'Do you want to redeem the ticket?' for the question to your client"
 msgstr "Заголовок «Активировать билет?» — вопрос к вашему клиенту"
 
-#: sasoEventtickets_Options.php:751
+#: sasoEventtickets_Options.php:784
 msgid ""
 "Do you want to redeem the ticket? Typically this is done at the entrance. "
 "This will mark this ticket as redeemed."
@@ -4868,62 +5050,62 @@ msgstr ""
 "погашенный."
 
 #. translators: %s: default value
-#: sasoEventtickets_Options.php:752
+#: sasoEventtickets_Options.php:785
 #, php-format
 msgid "Label '%s' for the button to your client"
 msgstr "Метка '%s' для кнопки для вашего клиента"
 
 #. translators: %s: default value
-#: sasoEventtickets_Options.php:752 sasoEventtickets_Ticket.php:2860
-#: sasoEventtickets_Ticket.php:3005
+#: sasoEventtickets_Options.php:785 sasoEventtickets_Ticket.php:2865
+#: sasoEventtickets_Ticket.php:3010
 msgid "Redeem Ticket"
 msgstr "Погасить билет"
 
 #. translators: %s: default value
-#: sasoEventtickets_Options.php:753
+#: sasoEventtickets_Options.php:786
 #, php-format
 msgid "Label Error '%s' for the customer notice"
 msgstr "Метка ошибки «%s» для уведомления клиента"
 
 #. translators: %s: default value
-#: sasoEventtickets_Options.php:753 sasoEventtickets_Options.php:881
+#: sasoEventtickets_Options.php:786 sasoEventtickets_Options.php:914
 msgid "Ticket expired"
 msgstr "Срок действия билета истёк"
 
 #. translators: %s: default value
-#: sasoEventtickets_Options.php:754
+#: sasoEventtickets_Options.php:787
 msgid "Label Error 'Ticket is STOLEN' for the customer notice"
 msgstr "Метка ошибки «Билет УКРАДЕН» для уведомления клиента"
 
 #. translators: %s: default value
-#: sasoEventtickets_Options.php:754
+#: sasoEventtickets_Options.php:787
 msgid "Ticket is STOLEN"
 msgstr "Билет УКРАДЕН"
 
-#: sasoEventtickets_Options.php:755
+#: sasoEventtickets_Options.php:788
 msgid "Label Error 'Ticket is not valid' for the customer notice"
 msgstr "Метка ошибки «Билет недействителен» для уведомления клиента"
 
-#: sasoEventtickets_Options.php:755
+#: sasoEventtickets_Options.php:788
 msgid "Ticket is not valid"
 msgstr "Билет недействителен"
 
-#: sasoEventtickets_Options.php:756
+#: sasoEventtickets_Options.php:789
 msgid "Label Error 'Ticket number is wrong' for the customer notice"
 msgstr "Метка ошибки «Неверный номер билета» для уведомления клиента"
 
-#: sasoEventtickets_Options.php:756
+#: sasoEventtickets_Options.php:789
 msgid "Ticket number is wrong"
 msgstr "Неверный номер билета"
 
-#: sasoEventtickets_Options.php:757
+#: sasoEventtickets_Options.php:790
 msgid "Text for max redeem amount for the customer notice on the PDF ticket"
 msgstr ""
 "Текст максимального количества погашений для уведомления покупателя на PDF-"
 "билете"
 
 #. translators: %s: max amount ticket redeem
-#: sasoEventtickets_Options.php:757
+#: sasoEventtickets_Options.php:790
 #, php-format
 msgid ""
 "This text will be added to the PDF ticket only if the ticket can be redeemed "
@@ -4934,19 +5116,19 @@ msgstr ""
 "количества."
 
 #. translators: %s: max amount ticket redeem
-#: sasoEventtickets_Options.php:757
+#: sasoEventtickets_Options.php:790
 #, php-format
 msgid "You can redeem this ticket <b>%s times</b> within the valid period."
 msgstr ""
 "Вы можете использовать этот билет <b>%s раз(а)</b> в течение срока действия."
 
 #. translators: %s: max amount ticket redeem
-#: sasoEventtickets_Options.php:758
+#: sasoEventtickets_Options.php:791
 msgid "Text for redeemed amount for the customer notice on the ticket"
 msgstr "Текст количества погашений для уведомления покупателя на билете"
 
 #. translators: 1: amount redeemed ticket 2: max amount ticket redeem
-#: sasoEventtickets_Options.php:758
+#: sasoEventtickets_Options.php:791
 #, php-format
 msgid ""
 "This text will be added to the ticket scanner and ticket detail page view. "
@@ -4958,52 +5140,52 @@ msgstr ""
 "%1$s и %2$s для отображения количества."
 
 #. translators: 1: amount redeemed ticket 2: max amount ticket redeem
-#: sasoEventtickets_Options.php:758
+#: sasoEventtickets_Options.php:791
 #, php-format
 msgid "You have used this ticket %1$s of %2$s."
 msgstr "Вы использовали этот билет %1$s из %2$s."
 
 #. translators: 1: amount redeemed ticket 2: max amount ticket redeem
-#: sasoEventtickets_Options.php:759
+#: sasoEventtickets_Options.php:792
 msgid "Label Error 'Event did not started yet' for the customer notice"
 msgstr "Метка ошибки «Событие ещё не началось» для уведомления клиента"
 
 #. translators: 1: amount redeemed ticket 2: max amount ticket redeem
-#: sasoEventtickets_Options.php:759
+#: sasoEventtickets_Options.php:792
 msgid "Event did not started yet"
 msgstr "Событие ещё не началось"
 
-#: sasoEventtickets_Options.php:760
+#: sasoEventtickets_Options.php:793
 msgid "Label Error 'Too late. Event started already' for the ticket scanner"
 msgstr ""
 "Метка ошибки «Слишком поздно. Событие уже началось» для сканера билетов"
 
-#: sasoEventtickets_Options.php:760
+#: sasoEventtickets_Options.php:793
 msgid "Too late. Event started already"
 msgstr "Слишком поздно. Мероприятие уже началось"
 
-#: sasoEventtickets_Options.php:761
+#: sasoEventtickets_Options.php:794
 msgid "Label Error 'Too late. Event ended already' for the ticket scanner"
 msgstr ""
 "Метка ошибки «Слишком поздно. Событие уже завершилось» для сканера билетов"
 
-#: sasoEventtickets_Options.php:761
+#: sasoEventtickets_Options.php:794
 msgid "Too late. Event ended already"
 msgstr "Слишком поздно. Мероприятие уже завершилось"
 
-#: sasoEventtickets_Options.php:762
+#: sasoEventtickets_Options.php:795
 msgid "Label User registered value on the ticket"
 msgstr "Метка значения «Пользователь зарегистрирован» на билете"
 
-#: sasoEventtickets_Options.php:762
+#: sasoEventtickets_Options.php:795
 msgid "User value:"
 msgstr "Значение пользователя:"
 
-#: sasoEventtickets_Options.php:766
+#: sasoEventtickets_Options.php:799
 msgid "Ticket Badge"
 msgstr "Бейдж билета"
 
-#: sasoEventtickets_Options.php:766
+#: sasoEventtickets_Options.php:799
 msgid ""
 "You can download a badge for each ticket. This badge can be give to your "
 "customer so they can wear it as a name badge. You can download the badge PDF "
@@ -5013,11 +5195,11 @@ msgstr ""
 "клиенту в качестве именного значка. PDF-бейдж можно скачать на странице "
 "деталей билета."
 
-#: sasoEventtickets_Options.php:767
+#: sasoEventtickets_Options.php:800
 msgid "Show ticket badge download button on ticket detail page"
 msgstr "Показывать на странице билета кнопку скачивания бейджа"
 
-#: sasoEventtickets_Options.php:767
+#: sasoEventtickets_Options.php:800
 msgid ""
 "If active, it will display the ticket badge file download button on the "
 "ticket detail view."
@@ -5025,50 +5207,50 @@ msgstr ""
 "Если опция активна, на странице с деталями билета будет отображаться кнопка "
 "скачивания файла значка билета."
 
-#: sasoEventtickets_Options.php:768
+#: sasoEventtickets_Options.php:801
 msgid "Text that will be added as the ticket badge file download label"
 msgstr "Текст, который будет добавлен как метка загрузки файла бейджа билета"
 
 #. translators: %s: default value
-#: sasoEventtickets_Options.php:768 sasoEventtickets_Options.php:787
+#: sasoEventtickets_Options.php:801 sasoEventtickets_Options.php:820
 #, php-format
 msgid "If left empty, default will be \"%s\""
 msgstr "Если поле пустое, по умолчанию будет «%s»"
 
 #. translators: %s: default value
-#: sasoEventtickets_Options.php:768
+#: sasoEventtickets_Options.php:801
 msgid "Download ticket badge"
 msgstr "Скачать бейдж билета"
 
 #. translators: %s: default value
-#: sasoEventtickets_Options.php:769
+#: sasoEventtickets_Options.php:802
 msgid "Attach the ticket badge download link to the WooCommerce mails"
 msgstr "Прикрепить ссылку на скачивание бейджа билета к письмам WooCommerce"
 
 #. translators: %s: default value
-#: sasoEventtickets_Options.php:769
+#: sasoEventtickets_Options.php:802
 msgid "If active, the ticket badge download link will be added to the mails."
 msgstr ""
 "Если опция активна, в письма будет добавлена ссылка на скачивание значка "
 "билета."
 
-#: sasoEventtickets_Options.php:770
+#: sasoEventtickets_Options.php:803
 msgid "Attach the ticket badge file to the WooCommerce mails"
 msgstr "Прикрепить файл бейджа билета к письмам WooCommerce"
 
-#: sasoEventtickets_Options.php:770
+#: sasoEventtickets_Options.php:803
 msgid ""
 "If active, the ticket badge file will be added as an attachment to the mails."
 msgstr ""
 "Если опция активна, файл значка билета будет добавлен в качестве вложения к "
 "письмам."
 
-#: sasoEventtickets_Options.php:771
+#: sasoEventtickets_Options.php:804
 msgid ""
 "Attach all ticket badges of an order to the WooCommerce mails as one PDF"
 msgstr "Прикрепить все бейджи билетов заказа к письмам WooCommerce одним PDF"
 
-#: sasoEventtickets_Options.php:771
+#: sasoEventtickets_Options.php:804
 msgid ""
 "If active, the ticket badge files are merged into one PDF and will be added "
 "as an attachment to the mails."
@@ -5076,7 +5258,7 @@ msgstr ""
 "Если опция активна, файлы значков билетов объединяются в один PDF и "
 "добавляются в качестве вложения к письмам."
 
-#: sasoEventtickets_Options.php:773
+#: sasoEventtickets_Options.php:806
 msgid ""
 "Will be used to set the width of the PDF for the badge. If empty or zero, "
 "the default of 80 will be used."
@@ -5084,7 +5266,7 @@ msgstr ""
 "Используется для задания ширины PDF бейджа. Если пусто или 0, применяется "
 "значение по умолчанию — 80."
 
-#: sasoEventtickets_Options.php:774
+#: sasoEventtickets_Options.php:807
 msgid ""
 "Will be used to set the height of the PDF for the badge. If empty or zero, "
 "the default of 120 will be used."
@@ -5092,36 +5274,36 @@ msgstr ""
 "Используется для задания высоты PDF бейджа. Если пусто или 0, применяется "
 "значение по умолчанию — 120."
 
-#: sasoEventtickets_Options.php:776
+#: sasoEventtickets_Options.php:809
 msgid "Display a background image image at the center of the PDF."
 msgstr "Показывать фоновое изображение по центру PDF."
 
-#: sasoEventtickets_Options.php:776 sasoEventtickets_Options.php:832
+#: sasoEventtickets_Options.php:809 sasoEventtickets_Options.php:865
 msgid ""
 "If a media file is choosen, the image will be placed on the ticket flyer."
 msgstr "Если выбран медиафайл, изображение будет размещено на флаере билета."
 
-#: sasoEventtickets_Options.php:778
+#: sasoEventtickets_Options.php:811
 msgid "Choose background image for the ticket badge"
 msgstr "Выберите фоновое изображение для бейджа билета"
 
-#: sasoEventtickets_Options.php:782
+#: sasoEventtickets_Options.php:815
 msgid "The HTML value for the PDF"
 msgstr "HTML-значение для PDF"
 
-#: sasoEventtickets_Options.php:782
+#: sasoEventtickets_Options.php:815
 msgid "If left empty, default will be used."
 msgstr "Если поле пустое, будет использоваться значение по умолчанию."
 
-#: sasoEventtickets_Options.php:783
+#: sasoEventtickets_Options.php:816
 msgid "Possible Tags"
 msgstr "Возможные теги"
 
-#: sasoEventtickets_Options.php:785
+#: sasoEventtickets_Options.php:818
 msgid "Calendar file (ICS)"
 msgstr "Файл календаря (ICS)"
 
-#: sasoEventtickets_Options.php:785
+#: sasoEventtickets_Options.php:818
 msgid ""
 "The ICS calendar file will cointain the event info and date (if added). This "
 "allows your customer to add the event easily from within the email to their "
@@ -5131,11 +5313,11 @@ msgstr ""
 "добавлено). Это позволит вашим клиентам легко добавить событие в календарь "
 "прямо из письма. Работает в большинстве почтовых клиентов."
 
-#: sasoEventtickets_Options.php:786
+#: sasoEventtickets_Options.php:819
 msgid "Hide the ICS calendar file download button on ticket detail page"
 msgstr "Скрыть кнопку загрузки ICS-файла календаря на странице билета"
 
-#: sasoEventtickets_Options.php:786
+#: sasoEventtickets_Options.php:819
 msgid ""
 "If active, it will not display the calendar file download button on the "
 "ticket detail view. It will be only shown if the ticket product has a "
@@ -5145,22 +5327,22 @@ msgstr ""
 "на странице с деталями билета. Она будет показана только если у товара-"
 "билета указана дата начала."
 
-#: sasoEventtickets_Options.php:787
+#: sasoEventtickets_Options.php:820
 msgid "Text that will be added as the ICS calendar file download label"
 msgstr "Текст, который будет добавлен как метка загрузки ICS-файла календаря"
 
 #. translators: %s: default value
-#: sasoEventtickets_Options.php:787
+#: sasoEventtickets_Options.php:820
 msgid "Download calendar file"
 msgstr "Скачать файл календаря"
 
 #. translators: %s: default value
-#: sasoEventtickets_Options.php:788
+#: sasoEventtickets_Options.php:821
 msgid "Attach the ICS calendar file to the WooCommerce mails"
 msgstr "Прикрепить файл календаря ICS к письмам WooCommerce"
 
 #. translators: %s: default value
-#: sasoEventtickets_Options.php:788
+#: sasoEventtickets_Options.php:821
 msgid ""
 "If active, the ICS calendar file will be added as an attachment to the mails "
 "(order complete, customer note, customer invoice and processing order)"
@@ -5169,11 +5351,11 @@ msgstr ""
 "письмам (заказ завершён, примечание клиента, счёт клиента и заказ в "
 "обработке)."
 
-#: sasoEventtickets_Options.php:789
+#: sasoEventtickets_Options.php:822
 msgid "Show the event date on purchase order email"
 msgstr "Показывать дату события в письме о заказе"
 
-#: sasoEventtickets_Options.php:789
+#: sasoEventtickets_Options.php:822
 msgid ""
 "If active and a date is set on the product, then it will display the date of "
 "the event on the purchase email to the client."
@@ -5181,11 +5363,11 @@ msgstr ""
 "Если опция активна и у товара указана дата, то дата мероприятия будет "
 "отображаться в письме клиенту о покупке."
 
-#: sasoEventtickets_Options.php:790
+#: sasoEventtickets_Options.php:823
 msgid "Show the event date on the product detail page for your customer"
 msgstr "Показывать дату события на странице товара для покупателя"
 
-#: sasoEventtickets_Options.php:790
+#: sasoEventtickets_Options.php:823
 msgid ""
 "If active and a date is set on the product, then it will display the date of "
 "the event on the product detail page to the client."
@@ -5193,27 +5375,27 @@ msgstr ""
 "Если опция активна и у товара указана дата, то на странице товара клиенту "
 "будет отображаться дата мероприятия."
 
-#: sasoEventtickets_Options.php:791
+#: sasoEventtickets_Options.php:824
 msgid "Hide the event date on the ticket"
 msgstr "Скрыть дату мероприятия на билете"
 
-#: sasoEventtickets_Options.php:791
+#: sasoEventtickets_Options.php:824
 msgid "If active the event date is not shown on the ticket."
 msgstr "Если опция активна, дата мероприятия не отображается на билете."
 
-#: sasoEventtickets_Options.php:792
+#: sasoEventtickets_Options.php:825
 msgid "Hide the seat information on the ticket"
 msgstr "Скрыть информацию о месте на билете"
 
-#: sasoEventtickets_Options.php:792
+#: sasoEventtickets_Options.php:825
 msgid "If active the seat information is not shown on the ticket."
 msgstr "Если опция активна, информация о месте не отображается на билете."
 
-#: sasoEventtickets_Options.php:793
+#: sasoEventtickets_Options.php:826
 msgid "Email address for organizer entry"
 msgstr "Email-адрес для записи организатора"
 
-#: sasoEventtickets_Options.php:793
+#: sasoEventtickets_Options.php:826
 msgid ""
 "If set then the organizer tag will be added to the ICS file. The organizer "
 "name will be your website name"
@@ -5221,11 +5403,11 @@ msgstr ""
 "Если задано, тег организатора будет добавлен в ICS-файл. Имя организатора "
 "будет именем вашего сайта"
 
-#: sasoEventtickets_Options.php:797
+#: sasoEventtickets_Options.php:830
 msgid "Ticket Redirect"
 msgstr "Перенаправление билета"
 
-#: sasoEventtickets_Options.php:798
+#: sasoEventtickets_Options.php:831
 msgid ""
 "If you customer redeem their own ticket, you can redirect them to another "
 "page. For this, the feature 'Do not show the redeem button on the ticket "
@@ -5237,20 +5419,20 @@ msgstr ""
 "деталей билета для клиента» должна быть НЕ отмечена.<br>Если вы также "
 "используете перенаправление пользователя, эта опция будет обработана первой!"
 
-#: sasoEventtickets_Options.php:801
+#: sasoEventtickets_Options.php:834
 msgid "Activate redirect the user after redeeming their own ticket."
 msgstr "Активировать перенаправление пользователя после погашения его билета."
 
-#: sasoEventtickets_Options.php:801 sasoEventtickets_Options.php:906
+#: sasoEventtickets_Options.php:834 sasoEventtickets_Options.php:939
 msgid "If active, the user will be redirected to the URL your provide below."
 msgstr "Если активно, пользователь будет перенаправлен по указанному ниже URL."
 
-#: sasoEventtickets_Options.php:802
+#: sasoEventtickets_Options.php:835
 msgid "URL to redirect the user, if the ticket was redeemed."
 msgstr "URL для перенаправления пользователя, если билет был погашен."
 
-#: sasoEventtickets_Options.php:802 sasoEventtickets_Options.php:908
-#: sasoEventtickets_Options.php:912
+#: sasoEventtickets_Options.php:835 sasoEventtickets_Options.php:941
+#: sasoEventtickets_Options.php:945
 msgid ""
 "The URL can be relative like '/page/' or absolute 'https//domain/url/'."
 "<br>You can use these placeholder for your URL:<ul><li><b>{USERID}</b>: Will "
@@ -5272,11 +5454,11 @@ msgstr ""
 "описание назначенного списка</li><li><a href='#replacementtags'>Другие теги "
 "здесь</a></li></ul>"
 
-#: sasoEventtickets_Options.php:806
+#: sasoEventtickets_Options.php:839
 msgid "Event Flyer"
 msgstr "Афиша события"
 
-#: sasoEventtickets_Options.php:807
+#: sasoEventtickets_Options.php:840
 msgid ""
 "You can download a PDF flyer for your event within the product detail view. "
 "Control the components to be displayed."
@@ -5284,35 +5466,35 @@ msgstr ""
 "В карточке товара можно скачать PDF-флаер для вашего мероприятия. Управляйте "
 "отображаемыми элементами."
 
-#: sasoEventtickets_Options.php:810
+#: sasoEventtickets_Options.php:843
 msgid "Hide your wordpress name."
 msgstr "Скрыть название вашего WordPress."
 
-#: sasoEventtickets_Options.php:811
+#: sasoEventtickets_Options.php:844
 msgid "Hide your wordpress description."
 msgstr "Скрыть описание вашего WordPress."
 
-#: sasoEventtickets_Options.php:812
+#: sasoEventtickets_Options.php:845
 msgid "Hide your wordpress URL."
 msgstr "Скрыть URL вашего WordPress."
 
-#: sasoEventtickets_Options.php:813
+#: sasoEventtickets_Options.php:846
 msgid "If active, the ticket price will not be displayed."
 msgstr "Если опция активна, цена билета не будет отображаться."
 
-#: sasoEventtickets_Options.php:814
+#: sasoEventtickets_Options.php:847
 msgid "Display a small logo (max. 300x300px) at the bottom in the center."
 msgstr "Показывать небольшой логотип (макс. 300x300px) внизу по центру."
 
-#: sasoEventtickets_Options.php:814
+#: sasoEventtickets_Options.php:847
 msgid "If a media file is choosen, the logo will be placed on the flyer."
 msgstr "Если выбран медиафайл, логотип будет размещён на флаере."
 
-#: sasoEventtickets_Options.php:817
+#: sasoEventtickets_Options.php:850
 msgid "Choose logo for the ticket flyer"
 msgstr "Выберите логотип для флаера билета"
 
-#: sasoEventtickets_Options.php:819
+#: sasoEventtickets_Options.php:852
 msgid ""
 "Too big! Choose an image with smaller size. Max 300px width, otherwise it "
 "will look not good on your flyer."
@@ -5320,19 +5502,19 @@ msgstr ""
 "Слишком большое! Выберите изображение меньшего размера. Максимум 300px по "
 "ширине, иначе оно будет плохо смотреться на вашем флаере."
 
-#: sasoEventtickets_Options.php:823
+#: sasoEventtickets_Options.php:856
 msgid "Display a banner image at the top of the PDF."
 msgstr "Показывать изображение баннера вверху PDF."
 
-#: sasoEventtickets_Options.php:823
+#: sasoEventtickets_Options.php:856
 msgid "If a media file is choosen, the banner will be placed on the flyer."
 msgstr "Если выбран медиафайл, баннер будет размещён на флаере."
 
-#: sasoEventtickets_Options.php:826
+#: sasoEventtickets_Options.php:859
 msgid "Choose banner image for the ticket flyer"
 msgstr "Выберите изображение баннера для флаера билета"
 
-#: sasoEventtickets_Options.php:828
+#: sasoEventtickets_Options.php:861
 msgid ""
 "Too small! Choose an image with bigger size. Min 600px width, otherwise it "
 "will look not good on your flyer."
@@ -5340,109 +5522,109 @@ msgstr ""
 "Слишком маленькое! Выберите изображение большего размера. Минимум 600px по "
 "ширине, иначе оно будет плохо смотреться на вашем флаере."
 
-#: sasoEventtickets_Options.php:832
+#: sasoEventtickets_Options.php:865
 msgid "Display a background image at the center of the PDF."
 msgstr "Показывать фоновое изображение по центру PDF."
 
-#: sasoEventtickets_Options.php:834
+#: sasoEventtickets_Options.php:867
 msgid "Choose background image for the ticket flyer"
 msgstr "Выберите фоновое изображение для флаера билета"
 
-#: sasoEventtickets_Options.php:838
+#: sasoEventtickets_Options.php:871
 msgid "User profile"
 msgstr "Профиль пользователя"
 
-#: sasoEventtickets_Options.php:839
+#: sasoEventtickets_Options.php:872
 msgid "Display registered ticket numbers within the user profile"
 msgstr "Показывать номера зарегистрированных билетов в профиле пользователя"
 
-#: sasoEventtickets_Options.php:840
+#: sasoEventtickets_Options.php:873
 msgid "Display bought ticket numbers within the user profile"
 msgstr "Показывать номера купленных билетов в профиле пользователя"
 
-#: sasoEventtickets_Options.php:841
+#: sasoEventtickets_Options.php:874
 msgid "Display the ticket detail page URL"
 msgstr "Показывать URL страницы деталей билета"
 
-#: sasoEventtickets_Options.php:842
+#: sasoEventtickets_Options.php:875
 msgid "Display the redeem information for the ticket"
 msgstr "Показывать информацию о погашении билета"
 
-#: sasoEventtickets_Options.php:847
+#: sasoEventtickets_Options.php:880
 msgid "Registration (RSVP)"
 msgstr "Регистрация (RSVP)"
 
-#: sasoEventtickets_Options.php:847
+#: sasoEventtickets_Options.php:880
 msgid ""
 "Events can run in registration mode instead of selling tickets (set per "
 "event in the list dialog). These options govern the public registration form."
 msgstr ""
 
-#: sasoEventtickets_Options.php:848
+#: sasoEventtickets_Options.php:881
 msgid "RSVP: require terms & privacy consent before registering"
 msgstr ""
 "RSVP: требовать согласие с условиями и политикой конфиденциальности перед "
 "регистрацией"
 
-#: sasoEventtickets_Options.php:848
+#: sasoEventtickets_Options.php:881
 msgid ""
 "If active, the registration form shows a consent checkbox (linked to the "
 "site's privacy policy page) and rejects registrations without it. Active by "
 "default; switch off only if you collect the consent elsewhere."
 msgstr ""
 
-#: sasoEventtickets_Options.php:868
+#: sasoEventtickets_Options.php:901
 msgid "Validator Form for ticket number check"
 msgstr "Форма проверки номера билета"
 
-#: sasoEventtickets_Options.php:869
+#: sasoEventtickets_Options.php:902
 msgid "Your own check button label"
 msgstr "Собственная надпись кнопки проверки"
 
-#: sasoEventtickets_Options.php:869
+#: sasoEventtickets_Options.php:902
 msgid "If left empty, default will be 'Check'"
 msgstr "Если пусто, будет использовано значение по умолчанию «Проверить»"
 
-#: sasoEventtickets_Options.php:870
+#: sasoEventtickets_Options.php:903
 msgid "Your own input field placeholder text"
 msgstr "Собственный текст-заполнитель поля ввода"
 
-#: sasoEventtickets_Options.php:870
+#: sasoEventtickets_Options.php:903
 msgid "If left empty, default will be 'XXYYYZZ'"
 msgstr "Если пусто, будет использовано значение по умолчанию «XXYYYZZ»"
 
-#: sasoEventtickets_Options.php:870
+#: sasoEventtickets_Options.php:903
 msgid "XXYYYZZ"
 msgstr "XXYYYZZ"
 
-#: sasoEventtickets_Options.php:871
+#: sasoEventtickets_Options.php:904
 msgid "Your own background color of the button"
 msgstr "Собственный цвет фона кнопки"
 
-#: sasoEventtickets_Options.php:871 sasoEventtickets_Options.php:872
+#: sasoEventtickets_Options.php:904 sasoEventtickets_Options.php:905
 msgid ""
 "If left empty, default will be <span style='color:#007bff;'>'#007bff'</span>"
 msgstr ""
 "Если пусто, будет использовано значение по умолчанию <span style='color:"
 "#007bff;'>'#007bff'</span>"
 
-#: sasoEventtickets_Options.php:872
+#: sasoEventtickets_Options.php:905
 msgid "Your own border color of the button"
 msgstr "Собственный цвет рамки кнопки"
 
-#: sasoEventtickets_Options.php:873
+#: sasoEventtickets_Options.php:906
 msgid "Your own text color of the button"
 msgstr "Собственный цвет текста кнопки"
 
-#: sasoEventtickets_Options.php:873
+#: sasoEventtickets_Options.php:906
 msgid "If left empty, default will be 'white'"
 msgstr "Если пусто, будет использовано значение по умолчанию «white»"
 
-#: sasoEventtickets_Options.php:874
+#: sasoEventtickets_Options.php:907
 msgid "Enable QR code scanner on the validation form"
 msgstr "Включить сканер QR-кодов в форме валидации"
 
-#: sasoEventtickets_Options.php:874
+#: sasoEventtickets_Options.php:907
 msgid ""
 "If active, a camera icon will be displayed next to the input field, allowing "
 "users to scan QR codes with their device camera. Requires HTTPS."
@@ -5451,35 +5633,35 @@ msgstr ""
 "позволяющий пользователям сканировать QR-коды камерой устройства. Требуется "
 "HTTPS."
 
-#: sasoEventtickets_Options.php:877
+#: sasoEventtickets_Options.php:910
 msgid "Your own 'Ticket confirmed' message"
 msgstr "Собственное сообщение «Билет подтверждён»"
 
-#: sasoEventtickets_Options.php:877
+#: sasoEventtickets_Options.php:910
 msgid "If left empty, default will be 'Ticket confirmed'"
 msgstr "Если поле пустое, по умолчанию будет «Билет подтверждён»"
 
-#: sasoEventtickets_Options.php:877
+#: sasoEventtickets_Options.php:910
 msgid "Ticket confirmed"
 msgstr "Билет подтверждён"
 
-#: sasoEventtickets_Options.php:878
+#: sasoEventtickets_Options.php:911
 msgid "Your own 'Ticket not found' message"
 msgstr "Собственное сообщение «Билет не найден»"
 
-#: sasoEventtickets_Options.php:878
+#: sasoEventtickets_Options.php:911
 msgid "If left empty, default will be 'Ticket not found'"
 msgstr "Если поле пустое, по умолчанию будет «Билет не найден»"
 
-#: sasoEventtickets_Options.php:878
+#: sasoEventtickets_Options.php:911
 msgid "Ticket not found"
 msgstr "Билет не найден"
 
-#: sasoEventtickets_Options.php:879
+#: sasoEventtickets_Options.php:912
 msgid "Your own 'Ticket inactive' message"
 msgstr "Собственное сообщение «Билет неактивен»"
 
-#: sasoEventtickets_Options.php:879
+#: sasoEventtickets_Options.php:912
 msgid ""
 "If left empty, default will be 'Please contact support for further "
 "investigation'"
@@ -5487,49 +5669,49 @@ msgstr ""
 "Если пусто, будет использовано значение по умолчанию «Пожалуйста, свяжитесь "
 "со службой поддержки для дальнейшего выяснения»"
 
-#: sasoEventtickets_Options.php:879
+#: sasoEventtickets_Options.php:912
 msgid "Please contact support for further investigation"
 msgstr "Пожалуйста, свяжитесь со службой поддержки для дальнейшего выяснения"
 
-#: sasoEventtickets_Options.php:880
+#: sasoEventtickets_Options.php:913
 msgid "Your own 'Ticket is already registered to a user' message"
 msgstr "Собственное сообщение «Билет уже зарегистрирован на пользователя»"
 
-#: sasoEventtickets_Options.php:880
+#: sasoEventtickets_Options.php:913
 msgid "If left empty, default will be 'Is registered to a user'"
 msgstr ""
 "Если пусто, будет использовано значение по умолчанию «Зарегистрирован на "
 "пользователя»"
 
-#: sasoEventtickets_Options.php:880
+#: sasoEventtickets_Options.php:913
 msgid "Is registered to a user"
 msgstr "Зарегистрирован на пользователя"
 
-#: sasoEventtickets_Options.php:881
+#: sasoEventtickets_Options.php:914
 msgid "Your own 'Ticket expired' message"
 msgstr "Собственное сообщение «Срок действия билета истёк»"
 
-#: sasoEventtickets_Options.php:881
+#: sasoEventtickets_Options.php:914
 msgid "If left empty, default will be 'Ticket expired'"
 msgstr "Если поле пустое, по умолчанию будет «Срок действия билета истёк»"
 
-#: sasoEventtickets_Options.php:882
+#: sasoEventtickets_Options.php:915
 msgid "Your own 'Ticket and CVV is not valid' message"
 msgstr "Собственное сообщение «Билет и CVV недействительны»"
 
-#: sasoEventtickets_Options.php:882
+#: sasoEventtickets_Options.php:915
 msgid "If left empty, default will be 'Ticket and CVV is not valid'."
 msgstr "Если поле пустое, по умолчанию будет «Билет и CVV недействительны»."
 
-#: sasoEventtickets_Options.php:882
+#: sasoEventtickets_Options.php:915
 msgid "Ticket and CVV is not valid"
 msgstr "Билет и CVV недействительны"
 
-#: sasoEventtickets_Options.php:883
+#: sasoEventtickets_Options.php:916
 msgid "Your own 'Ticket stolen' message"
 msgstr "Собственное сообщение «Билет украден»"
 
-#: sasoEventtickets_Options.php:883
+#: sasoEventtickets_Options.php:916
 msgid ""
 "If left empty, default will be 'Ticket stolen'. You could set it to be more "
 "precise e.g.: 'The Ticket is reported as stolen'"
@@ -5537,34 +5719,34 @@ msgstr ""
 "Если поле пустое, по умолчанию будет «Билет украден». Вы можете задать более "
 "точную формулировку, например: «Билет заявлен как украденный»"
 
-#: sasoEventtickets_Options.php:883
+#: sasoEventtickets_Options.php:916
 msgid "Ticket is stolen"
 msgstr "Билет украден"
 
-#: sasoEventtickets_Options.php:884
+#: sasoEventtickets_Options.php:917
 msgid "Your own 'Ticket is redeemed' message"
 msgstr "Собственное сообщение «Билет активирован»"
 
-#: sasoEventtickets_Options.php:884
+#: sasoEventtickets_Options.php:917
 msgid "If left empty, default will be 'Ticket is redeemed'"
 msgstr "Если поле пустое, по умолчанию будет «Билет погашен»"
 
-#: sasoEventtickets_Options.php:884
+#: sasoEventtickets_Options.php:917
 msgid "Ticket is redeemed"
 msgstr "Билет погашен"
 
-#: sasoEventtickets_Options.php:886
+#: sasoEventtickets_Options.php:919
 msgid "Logged in user only"
 msgstr "Только для авторизованных пользователей"
 
-#: sasoEventtickets_Options.php:887
+#: sasoEventtickets_Options.php:920
 msgid ""
 "Allow only logged in wordpress user to enter a ticket number for validation"
 msgstr ""
 "Разрешить ввод номера билета для проверки только вошедшему пользователю "
 "WordPress"
 
-#: sasoEventtickets_Options.php:887
+#: sasoEventtickets_Options.php:920
 msgid ""
 "If active and the user is not logged in, then the input fields will be "
 "disabled"
@@ -5572,11 +5754,11 @@ msgstr ""
 "Если опция активна и пользователь не выполнил вход, то поля ввода будут "
 "отключены."
 
-#: sasoEventtickets_Options.php:888
+#: sasoEventtickets_Options.php:921
 msgid "Your own 'Only for logged in user' message"
 msgstr "Собственное сообщение «Только для авторизованных пользователей»"
 
-#: sasoEventtickets_Options.php:888
+#: sasoEventtickets_Options.php:921
 msgid ""
 "If left empty, default will be 'You need to log in to use the ticket "
 "validator'"
@@ -5584,25 +5766,25 @@ msgstr ""
 "Если поле пустое, по умолчанию будет «Для использования валидатора билетов "
 "необходимо войти в систему»"
 
-#: sasoEventtickets_Options.php:888
+#: sasoEventtickets_Options.php:921
 msgid "You need to log in to use the ticket validator"
 msgstr "Для использования валидатора билетов необходимо войти в систему"
 
-#: sasoEventtickets_Options.php:905
+#: sasoEventtickets_Options.php:938
 msgid "User redirection"
 msgstr "Перенаправление пользователя"
 
-#: sasoEventtickets_Options.php:906
+#: sasoEventtickets_Options.php:939
 msgid "Activate redirect the user after a valid ticket was found."
 msgstr ""
 "Активировать перенаправление пользователя после нахождения действительного "
 "билета."
 
-#: sasoEventtickets_Options.php:907
+#: sasoEventtickets_Options.php:940
 msgid "Redirect already registered tickets and the user is the same."
 msgstr "Перенаправление уже зарегистрированных билетов, и пользователь тот же."
 
-#: sasoEventtickets_Options.php:907
+#: sasoEventtickets_Options.php:940
 msgid ""
 "If active, the user will be redirected to the URL your provide below, even "
 "if the ticket is registered already and user checking is the same user that "
@@ -5616,15 +5798,15 @@ msgstr ""
 "если активна функция «ограничение однократного использования». Пользователь "
 "должен быть авторизован, чтобы система могла его распознать."
 
-#: sasoEventtickets_Options.php:908
+#: sasoEventtickets_Options.php:941
 msgid "URL to redirect the user, if the ticket is valid."
 msgstr "URL для перенаправления пользователя, если билет действителен."
 
-#: sasoEventtickets_Options.php:909
+#: sasoEventtickets_Options.php:942
 msgid "Button label to click for the user to be redirected"
 msgstr "Текст кнопки, по которой пользователь будет перенаправлен"
 
-#: sasoEventtickets_Options.php:909
+#: sasoEventtickets_Options.php:942
 msgid ""
 "Only if filled out, the button will be displayed. If you left this field "
 "empty, then the user will be redirected immediately if the ticket is valid, "
@@ -5634,15 +5816,15 @@ msgstr ""
 "пустым, пользователь будет перенаправлен сразу после проверки билета, без "
 "нажатия кнопки."
 
-#: sasoEventtickets_Options.php:911
+#: sasoEventtickets_Options.php:944
 msgid "Webhooks"
 msgstr "Вебхуки"
 
-#: sasoEventtickets_Options.php:912
+#: sasoEventtickets_Options.php:945
 msgid "Activate webhooks to call a service with the validation check."
 msgstr "Активировать вебхуки для вызова сервиса при проверке валидации."
 
-#: sasoEventtickets_Options.php:912
+#: sasoEventtickets_Options.php:945
 msgid ""
 "If active, each validation request from a user will trigger an URL from the "
 "server side to another URL. Be carefull. This could slow down the validation "
@@ -5653,34 +5835,34 @@ msgstr ""
 "проверку валидации. Это зависит от того, как быстро отвечают ваши URL-"
 "сервисы."
 
-#: sasoEventtickets_Options.php:913
+#: sasoEventtickets_Options.php:946
 msgid "URL to your service if the checked ticket <b>is inactive</b>."
 msgstr "URL вашего сервиса, если проверенный билет <b>неактивен</b>."
 
-#: sasoEventtickets_Options.php:913 sasoEventtickets_Options.php:914
-#: sasoEventtickets_Options.php:915 sasoEventtickets_Options.php:916
-#: sasoEventtickets_Options.php:917 sasoEventtickets_Options.php:918
-#: sasoEventtickets_Options.php:919 sasoEventtickets_Options.php:920
-#: sasoEventtickets_Options.php:924 sasoEventtickets_Options.php:925
-#: sasoEventtickets_Options.php:926 sasoEventtickets_Options.php:927
+#: sasoEventtickets_Options.php:946 sasoEventtickets_Options.php:947
+#: sasoEventtickets_Options.php:948 sasoEventtickets_Options.php:949
+#: sasoEventtickets_Options.php:950 sasoEventtickets_Options.php:951
+#: sasoEventtickets_Options.php:952 sasoEventtickets_Options.php:953
+#: sasoEventtickets_Options.php:957 sasoEventtickets_Options.php:958
+#: sasoEventtickets_Options.php:959 sasoEventtickets_Options.php:960
 msgid "Only triggered, if not empty."
 msgstr "Срабатывает только если не пусто."
 
-#: sasoEventtickets_Options.php:914
+#: sasoEventtickets_Options.php:947
 msgid "URL to your service if the checked ticket <b>is valid</b>."
 msgstr "URL вашего сервиса, если проверенный билет <b>действителен</b>."
 
-#: sasoEventtickets_Options.php:915
+#: sasoEventtickets_Options.php:948
 msgid ""
 "URL to your service if the checked ticket <b>is invalid</b> (not found)."
 msgstr ""
 "URL вашего сервиса, если проверенный билет <b>недействителен</b> (не найден)."
 
-#: sasoEventtickets_Options.php:916
+#: sasoEventtickets_Options.php:949
 msgid "URL to your service if <b>someone register to this ticket</b>."
 msgstr "URL вашего сервиса, если <b>кто-то регистрируется на этот билет</b>."
 
-#: sasoEventtickets_Options.php:917
+#: sasoEventtickets_Options.php:950
 msgid ""
 "URL to your service if the checked ticket is already <b>registered to "
 "someone</b>."
@@ -5688,7 +5870,7 @@ msgstr ""
 "URL вашего сервиса, если проверенный билет уже <b>зарегистрирован на кого-"
 "то</b>."
 
-#: sasoEventtickets_Options.php:918
+#: sasoEventtickets_Options.php:951
 msgid ""
 "URL to your service if the checked ticket is valid and is <b>marked to be "
 "used the first time</b>."
@@ -5696,7 +5878,7 @@ msgstr ""
 "URL вашего сервиса, если проверенный билет действителен и <b>отмечен для "
 "первого использования</b>."
 
-#: sasoEventtickets_Options.php:919
+#: sasoEventtickets_Options.php:952
 msgid ""
 "URL to your service if the checked ticket is already <b>marked as used and "
 "checked again</b>."
@@ -5704,18 +5886,18 @@ msgstr ""
 "URL вашего сервиса, если проверенный билет уже <b>отмечен как использованный "
 "и проверен повторно</b>."
 
-#: sasoEventtickets_Options.php:920
+#: sasoEventtickets_Options.php:953
 msgid ""
 "URL to your service if an order item is bought using a restriction code."
 msgstr ""
 "URL вашего сервиса, если позиция заказа куплена с использованием кода "
 "ограничения."
 
-#: sasoEventtickets_Options.php:923
+#: sasoEventtickets_Options.php:956
 msgid "URL to your service if the WooCommerce ticket is sold."
 msgstr "URL вашего сервиса, если билет WooCommerce продан."
 
-#: sasoEventtickets_Options.php:923
+#: sasoEventtickets_Options.php:956
 msgid ""
 "Only triggered, if not empty. This webhook is called for each ticket number "
 "within a purchase, if the ticket has an order assigned to it."
@@ -5723,7 +5905,7 @@ msgstr ""
 "Срабатывает только если поле не пустое. Этот webhook вызывается для каждого "
 "номера билета в заказе, если к билету привязан заказ."
 
-#: sasoEventtickets_Options.php:924
+#: sasoEventtickets_Options.php:957
 msgid ""
 "URL to your service if the WooCommerce ticket data is set for this ticket "
 "number."
@@ -5731,26 +5913,26 @@ msgstr ""
 "URL вашего сервиса, если данные WooCommerce билета установлены для этого "
 "номера билета."
 
-#: sasoEventtickets_Options.php:925
+#: sasoEventtickets_Options.php:958
 msgid "URL to your service if the WooCommerce ticket is redeemed."
 msgstr "URL вашего сервиса, если билет WooCommerce погашен."
 
-#: sasoEventtickets_Options.php:926
+#: sasoEventtickets_Options.php:959
 msgid "URL to your service if the WooCommerce ticket is un-redeemed."
 msgstr "URL вашего сервиса, если погашение билета WooCommerce отменено."
 
-#: sasoEventtickets_Options.php:927
+#: sasoEventtickets_Options.php:960
 msgid ""
 "URL to your service if the WooCommerce ticket data is removed from the "
 "ticket number."
 msgstr ""
 "URL вашего сервиса, если данные WooCommerce билета удалены из номера билета."
 
-#: sasoEventtickets_Options.php:929
+#: sasoEventtickets_Options.php:962
 msgid "Woocommerce product ticket assignment"
 msgstr "Назначение билета товару WooCommerce"
 
-#: sasoEventtickets_Options.php:931
+#: sasoEventtickets_Options.php:964
 msgid ""
 "Text that will be used, if you do not have <b>premium</b> and run out of "
 "free ticket amount. This text will be added to the WooCoomerce purchase "
@@ -5760,22 +5942,22 @@ msgstr ""
 "закончилось бесплатное количество билетов. Этот текст будет добавлен к "
 "информации о покупке WooCommerce вместо номера билета."
 
-#: sasoEventtickets_Options.php:931
+#: sasoEventtickets_Options.php:964
 msgid ""
 "If left empty, default will be 'Please contact our support for the ticket'"
 msgstr ""
 "Если поле пустое, по умолчанию будет «Пожалуйста, обратитесь в нашу "
 "поддержку по билету»"
 
-#: sasoEventtickets_Options.php:931
+#: sasoEventtickets_Options.php:964
 msgid "Please contact our support for the ticket"
 msgstr "Пожалуйста, свяжитесь с нашей поддержкой по вопросу билета"
 
-#: sasoEventtickets_Options.php:933
+#: sasoEventtickets_Options.php:966
 msgid "Allow requiring a ticket or access code to purchase"
 msgstr ""
 
-#: sasoEventtickets_Options.php:933
+#: sasoEventtickets_Options.php:966
 msgid ""
 "Nothing changes until you pick a required event/code list on a product "
 "(Event Tickets tab of the product). Only then must buyers enter a valid, "
@@ -5786,61 +5968,61 @@ msgid ""
 "assigned."
 msgstr ""
 
-#: sasoEventtickets_Options.php:934
+#: sasoEventtickets_Options.php:967
 msgid "Cart label above the required code field"
 msgstr ""
 
-#: sasoEventtickets_Options.php:934
+#: sasoEventtickets_Options.php:967
 msgid ""
 "Shown in the cart above the input where the buyer enters the required ticket "
 "or access code."
 msgstr ""
 
-#: sasoEventtickets_Options.php:934
+#: sasoEventtickets_Options.php:967
 msgid "Please enter your ticket or access code for this product"
 msgstr ""
 
-#: sasoEventtickets_Options.php:935
+#: sasoEventtickets_Options.php:968
 msgid "Placeholder inside the required code field"
 msgstr ""
 
-#: sasoEventtickets_Options.php:935
+#: sasoEventtickets_Options.php:968
 msgid "Grey hint text inside the input field in the cart."
 msgstr ""
 
-#: sasoEventtickets_Options.php:935
+#: sasoEventtickets_Options.php:968
 msgid "Your ticket or access code"
 msgstr ""
 
-#: sasoEventtickets_Options.php:936
+#: sasoEventtickets_Options.php:969
 msgid "Label for the used code in orders and emails"
 msgstr ""
 
-#: sasoEventtickets_Options.php:936
+#: sasoEventtickets_Options.php:969
 msgid ""
 "Printed in front of the code the buyer used, in the order view, the emails "
 "and on the PDF."
 msgstr ""
 
-#: sasoEventtickets_Options.php:936
+#: sasoEventtickets_Options.php:969
 msgid "Used ticket / access code:"
 msgstr ""
 
-#: sasoEventtickets_Options.php:937
+#: sasoEventtickets_Options.php:970
 msgid "Do not print the used ticket / access code on the PDF"
 msgstr ""
 
-#: sasoEventtickets_Options.php:937
+#: sasoEventtickets_Options.php:970
 msgid ""
 "If active, the code the buyer used to unlock the purchase is left off the "
 "PDF ticket."
 msgstr ""
 
-#: sasoEventtickets_Options.php:938
+#: sasoEventtickets_Options.php:971
 msgid "Clear the ticket number if the order was deleted, canceled or refunded"
 msgstr "Очистить номер билета, если заказ был удалён, отменён или возмещён"
 
-#: sasoEventtickets_Options.php:938
+#: sasoEventtickets_Options.php:971
 msgid ""
 "If the order is deleted, cancelled or the status is set to 'refunded', then "
 "the WooCommerce order information is removed from the ticket number(s). If "
@@ -5852,11 +6034,11 @@ msgstr ""
 "опция «одноразовое использование» активна, номер билета будет помечен как "
 "неиспользованный."
 
-#: sasoEventtickets_Options.php:939
+#: sasoEventtickets_Options.php:972
 msgid "Clear the ticket number if the order item was partially refunded"
 msgstr "Очистить номер билета, если позиция заказа была частично возмещена"
 
-#: sasoEventtickets_Options.php:939
+#: sasoEventtickets_Options.php:972
 msgid ""
 "If the order item is refunded, then the ticket(s) will be removed. If the "
 "option 'one time usage' is active, then the ticket number will be unmarked "
@@ -5866,11 +6048,11 @@ msgstr ""
 "«одноразовое использование» активна, номер билета будет помечен как "
 "неиспользованный."
 
-#: sasoEventtickets_Options.php:940
+#: sasoEventtickets_Options.php:973
 msgid "Extend the ticket on orders from subscriptions"
 msgstr "Продлевать билет по заказам из подписок"
 
-#: sasoEventtickets_Options.php:940
+#: sasoEventtickets_Options.php:973
 msgid ""
 "If active and the product is a subscription product then no new ticket will "
 "be issued, but the ticket from the first order is extended. This makes only "
@@ -5898,7 +6080,7 @@ msgstr ""
 "в подробностях билета (нажмите на символ «плюс» рядом с билетом в "
 "административной панели)."
 
-#: sasoEventtickets_Options.php:941
+#: sasoEventtickets_Options.php:974
 msgid ""
 "Reuse ticket from the ticket list assigned to the woocommerce product, that "
 "are not already used by a woocommerce purchase."
@@ -5906,7 +6088,7 @@ msgstr ""
 "Использовать билет из списка билетов, привязанного к товару WooCommerce, "
 "который ещё не использован в покупках WooCommerce."
 
-#: sasoEventtickets_Options.php:941
+#: sasoEventtickets_Options.php:974
 msgid ""
 "If active, the system will try to use an existing ticket from the ticket "
 "list that is free. If no free ticket number could be found, a new ticket "
@@ -5918,28 +6100,28 @@ msgid ""
 "additionally accepted plain number is affected."
 msgstr ""
 
-#: sasoEventtickets_Options.php:942
+#: sasoEventtickets_Options.php:975
 msgid "Do not print the ticket number CVV on the confirmation to the customer."
 msgstr "Не печатать CVV номера билета в подтверждении клиенту."
 
-#: sasoEventtickets_Options.php:942
+#: sasoEventtickets_Options.php:975
 msgid "If active, the assigned CVV will not be printed on the email"
 msgstr "Если активно, назначенный CVV не будет напечатан в письме"
 
-#: sasoEventtickets_Options.php:943
+#: sasoEventtickets_Options.php:976
 msgid ""
 "Do not print the ticket number CVV on the PDF invoice woocommerce purchase."
 msgstr "Не печатать CVV номера билета в PDF-инвойсе покупки WooCommerce."
 
-#: sasoEventtickets_Options.php:943
+#: sasoEventtickets_Options.php:976
 msgid "If active, the assigned CVV will not be printed on the PDF"
 msgstr "Если активно, назначенный CVV не будет напечатан на PDF"
 
-#: sasoEventtickets_Options.php:944
+#: sasoEventtickets_Options.php:977
 msgid "Do not put the ticket in the emails to the customer"
 msgstr "Не вкладывать билет в email-сообщения клиенту"
 
-#: sasoEventtickets_Options.php:944
+#: sasoEventtickets_Options.php:977
 msgid ""
 "If active, the assigned ticket number and other ticket related information "
 "will not be put in the email"
@@ -5947,30 +6129,30 @@ msgstr ""
 "Если опция активна, присвоенный номер билета и другая связанная с билетом "
 "информация не будут включены в письмо."
 
-#: sasoEventtickets_Options.php:945
+#: sasoEventtickets_Options.php:978
 msgid "Do not print the ticket on the PDF invoice woocommerce purchase."
 msgstr "Не печатать билет в PDF-инвойсе покупки WooCommerce."
 
-#: sasoEventtickets_Options.php:945
+#: sasoEventtickets_Options.php:978
 msgid "If active, the assigned ticket will not be printed on the PDF"
 msgstr "Если опция активна, присвоенный билет не будет напечатан в PDF."
 
-#: sasoEventtickets_Options.php:946
+#: sasoEventtickets_Options.php:979
 msgid "Set the ticket number formatter pattern for new sales."
 msgstr "Задайте шаблон форматирования номера билета для новых продаж."
 
-#: sasoEventtickets_Options.php:946
+#: sasoEventtickets_Options.php:979
 msgid "If active, the a new ticket will generated using the following settings"
 msgstr ""
 "Если опция активна, новый билет будет сформирован с использованием следующих "
 "настроек."
 
-#: sasoEventtickets_Options.php:949
+#: sasoEventtickets_Options.php:982
 msgid "Display ticket number to your loggedin user"
 msgstr "Показывать номер билета авторизованному пользователю"
 
 #. translators: %s: shortcode
-#: sasoEventtickets_Options.php:949
+#: sasoEventtickets_Options.php:982
 #, php-format
 msgid "You can display the tickets assigned to an user with this shortcode %s."
 msgstr ""
@@ -5978,7 +6160,7 @@ msgstr ""
 "шорткода: %s."
 
 #. translators: %s: shortcode
-#: sasoEventtickets_Options.php:950
+#: sasoEventtickets_Options.php:983
 msgid ""
 "Text that will be added before the ticket number(s) for the user are "
 "displayed."
@@ -5987,15 +6169,15 @@ msgstr ""
 "пользователя."
 
 #. translators: %s: shortcode
-#: sasoEventtickets_Options.php:950
+#: sasoEventtickets_Options.php:983
 msgid "Your ticket number(s):"
 msgstr "Номера ваших билетов:"
 
-#: sasoEventtickets_Options.php:951
+#: sasoEventtickets_Options.php:984
 msgid "Display the prefix text always."
 msgstr "Всегда отображать текст префикса."
 
-#: sasoEventtickets_Options.php:951
+#: sasoEventtickets_Options.php:984
 msgid ""
 "If active, your prefix text will be rendered always. Even if the user is not "
 "logged in or do not have any tickets assigned to her yet."
@@ -6003,14 +6185,14 @@ msgstr ""
 "Если активно, ваш префиксный текст будет отображаться всегда. Даже если "
 "пользователь не авторизован или у него ещё нет назначенных билетов."
 
-#: sasoEventtickets_Options.php:952
+#: sasoEventtickets_Options.php:985
 msgid ""
 "Text or letter to be used as a seperator for ticket numbers of the user."
 msgstr ""
 "Текст или символ, используемый в качестве разделителя номеров билетов "
 "пользователя."
 
-#: sasoEventtickets_Options.php:952
+#: sasoEventtickets_Options.php:985
 msgid ""
 "If the user has more than one ticket number assigned to her, then this text "
 "will be used to seperate them for display the numbers. If left empty, then "
@@ -6020,19 +6202,19 @@ msgstr ""
 "использоваться для их разделения при отображении номеров. Если поле пустое, "
 "по умолчанию будет использоваться ', '."
 
-#: sasoEventtickets_Options.php:954
+#: sasoEventtickets_Options.php:987
 msgid "QR code"
 msgstr "QR-код"
 
-#: sasoEventtickets_Options.php:954
+#: sasoEventtickets_Options.php:987
 msgid "You can generate QR code images for your ticket numbers."
 msgstr "Вы можете генерировать изображения QR-кодов для номеров билетов."
 
-#: sasoEventtickets_Options.php:955
+#: sasoEventtickets_Options.php:988
 msgid "Padding for your QR code on the PDF"
 msgstr "Отступ для вашего QR-кода на PDF"
 
-#: sasoEventtickets_Options.php:955
+#: sasoEventtickets_Options.php:988
 msgid ""
 "For dark backgrounds it could be helpfull to add a white border to the QR "
 "code. The size lets you add a border. If you need one, then 4 is a good "
@@ -6041,11 +6223,11 @@ msgstr ""
 "Для тёмного фона может быть полезно добавить белую рамку к QR-коду. Размер "
 "позволяет добавить рамку. Если нужна рамка, хорошим значением будет 4."
 
-#: sasoEventtickets_Options.php:956
+#: sasoEventtickets_Options.php:989
 msgid "URL for the QR image"
 msgstr "URL для изображения QR"
 
-#: sasoEventtickets_Options.php:956
+#: sasoEventtickets_Options.php:989
 msgid ""
 "The URL should be absolute, if you like to provide the generated QR image to "
 "your customers. The image can be retrieved within the event ticket area. The "
@@ -6069,14 +6251,14 @@ msgstr ""
 "рекомендуется, так как QR-код генерируется в административной части.</li></"
 "ul>"
 
-#: sasoEventtickets_Options.php:957
+#: sasoEventtickets_Options.php:990
 msgid ""
 "Add to the ticket QR code the full URL to the ticket scanner with the public "
 "ticket id"
 msgstr ""
 "Добавить в QR-код билета полный URL на сканер билетов с публичным ID билета"
 
-#: sasoEventtickets_Options.php:957
+#: sasoEventtickets_Options.php:990
 msgid ""
 "If active, then the URL to your ticket scanner with the public ticket id "
 "will be used instead of only the public ticket id."
@@ -6084,12 +6266,12 @@ msgstr ""
 "Если активно, вместо только публичного ID билета будет использоваться URL "
 "вашего сканера билетов с этим ID."
 
-#: sasoEventtickets_Options.php:958
+#: sasoEventtickets_Options.php:991
 msgid "Use my QR content - I will use my own ticket scanner"
 msgstr ""
 "Использовать моё содержимое QR — я буду использовать свой сканер билетов"
 
-#: sasoEventtickets_Options.php:958
+#: sasoEventtickets_Options.php:991
 msgid ""
 "If active, then the QR content will use the following content. You will not "
 "be able to scan the tickets with the ticket scanner, because the format "
@@ -6099,11 +6281,11 @@ msgstr ""
 "сможете сканировать билеты сканером билетов, так как формат не распознаётся "
 "плагином сканера."
 
-#: sasoEventtickets_Options.php:959
+#: sasoEventtickets_Options.php:992
 msgid "My QR content"
 msgstr "Содержимое моего QR-кода"
 
-#: sasoEventtickets_Options.php:959
+#: sasoEventtickets_Options.php:992
 msgid ""
 "Please make sure that you do not enter too many information, the more you "
 "add the finer the QR reader need to be able to scan.<br>You can use these "
@@ -6125,11 +6307,11 @@ msgstr ""
 "рекомендуется, так как QR-код генерируется в области администратора.</li></"
 "ul>"
 
-#: sasoEventtickets_Options.php:960
+#: sasoEventtickets_Options.php:993
 msgid "Attach QR image to purchase email"
 msgstr "Прикрепить QR-изображение к письму о покупке"
 
-#: sasoEventtickets_Options.php:960
+#: sasoEventtickets_Options.php:993
 msgid ""
 "If active, then the QR as an image will be attached to the purchase email. "
 "The settings are taken from the ticket settings for purchase email."
@@ -6137,11 +6319,11 @@ msgstr ""
 "Если активно, QR-код в виде изображения будет прикреплён к письму о покупке. "
 "Настройки берутся из настроек билета для письма о покупке."
 
-#: sasoEventtickets_Options.php:961
+#: sasoEventtickets_Options.php:994
 msgid "Attach QR pdf to purchase email"
 msgstr "Прикрепить QR-PDF к письму о покупке"
 
-#: sasoEventtickets_Options.php:961
+#: sasoEventtickets_Options.php:994
 msgid ""
 "If active, then the QR as an pdf will be attached to the purchase email. The "
 "settings are taken from the ticket settings for purchase email."
@@ -6149,11 +6331,11 @@ msgstr ""
 "Если активно, QR-код в виде PDF будет прикреплён к письму о покупке. "
 "Настройки берутся из настроек билета для письма о покупке."
 
-#: sasoEventtickets_Options.php:962
+#: sasoEventtickets_Options.php:995
 msgid "Attach QR PDF to purchase email as one PDF instead of single PDFs"
 msgstr "Прикрепить QR-PDF к письму о покупке одним PDF вместо отдельных"
 
-#: sasoEventtickets_Options.php:962
+#: sasoEventtickets_Options.php:995
 msgid ""
 "If active, the ticket QR code files are merged into one PDF and will be "
 "added as an attachment to the mails."
@@ -6161,15 +6343,15 @@ msgstr ""
 "Если опция активна, файлы QR-кодов билетов объединяются в один PDF и "
 "добавляются в качестве вложения к письмам."
 
-#: sasoEventtickets_Options.php:964
+#: sasoEventtickets_Options.php:997
 msgid "Event Guide"
 msgstr ""
 
-#: sasoEventtickets_Options.php:967
+#: sasoEventtickets_Options.php:1000
 msgid "Default portal label"
 msgstr "Метка портала по умолчанию"
 
-#: sasoEventtickets_Options.php:968
+#: sasoEventtickets_Options.php:1001
 msgid ""
 "The generic name for the info portal when a portal has no own label set (e."
 "g. \"Infos\", \"Congress\", \"Opera\", \"Zoo\"). Shown in the wallet action "
@@ -6179,15 +6361,15 @@ msgstr ""
 "метки (например, «Инфо», «Конгресс», «Опера», «Зоопарк»). Отображается в "
 "действии кошелька и в письме о заказе."
 
-#: sasoEventtickets_Options.php:970
+#: sasoEventtickets_Options.php:1003
 msgid "Infos"
 msgstr "Инфо"
 
-#: sasoEventtickets_Options.php:974
+#: sasoEventtickets_Options.php:1007
 msgid "Event Guide aktiv"
 msgstr ""
 
-#: sasoEventtickets_Options.php:975
+#: sasoEventtickets_Options.php:1008
 msgid ""
 "Shows the congress information page publicly to ticket holders. The page is "
 "only displayed when the ticket's product has a congress assigned to it. The "
@@ -6199,11 +6381,11 @@ msgstr ""
 "конгресс. Область администратора конгресса (меню «Конгрессы») всегда "
 "доступна вне зависимости от этой настройки."
 
-#: sasoEventtickets_Options.php:981
+#: sasoEventtickets_Options.php:1014
 msgid "Congress access — hours before event start"
 msgstr "Доступ к конгрессу — часов до начала события"
 
-#: sasoEventtickets_Options.php:982
+#: sasoEventtickets_Options.php:1015
 msgid ""
 "How many hours before a congress' event start the page becomes accessible. "
 "Only applies when the congress has an event start time set. 0 = no early "
@@ -6213,11 +6395,11 @@ msgstr ""
 "Действует только при заданном времени начала события. 0 = без ограничения "
 "(доступна сразу)."
 
-#: sasoEventtickets_Options.php:989
+#: sasoEventtickets_Options.php:1022
 msgid "Congress access — days available after event end"
 msgstr "Доступ к конгрессу — дней после окончания события"
 
-#: sasoEventtickets_Options.php:990
+#: sasoEventtickets_Options.php:1023
 msgid ""
 "How many days after a congress' event end the page stays available. Only "
 "applies when the congress has an event end time set. 0 = available forever "
@@ -6227,11 +6409,11 @@ msgstr ""
 "Действует только при заданном времени окончания события. 0 = доступна "
 "бессрочно (автоматического истечения нет)."
 
-#: sasoEventtickets_Options.php:997
+#: sasoEventtickets_Options.php:1030
 msgid "Add congress link to the order email"
 msgstr "Добавлять ссылку на конгресс в письмо о заказе"
 
-#: sasoEventtickets_Options.php:998
+#: sasoEventtickets_Options.php:1031
 msgid ""
 "If active, a link to the congress page is added to the WooCommerce order "
 "email for every ticket whose product has a congress assigned."
@@ -6239,11 +6421,11 @@ msgstr ""
 "Если активно, в письмо WooCommerce о заказе добавляется ссылка на страницу "
 "конгресса для каждого билета, чей продукт привязан к конгрессу."
 
-#: sasoEventtickets_Options.php:1004
+#: sasoEventtickets_Options.php:1037
 msgid "Label for the congress link in the email"
 msgstr "Подпись ссылки на конгресс в письме"
 
-#: sasoEventtickets_Options.php:1005
+#: sasoEventtickets_Options.php:1038
 msgid ""
 "The clickable text for the congress link in the order email. If left empty, "
 "a default is used."
@@ -6251,11 +6433,11 @@ msgstr ""
 "Текст ссылки для конгресса в письме о заказе. Если оставить пустым, "
 "используется значение по умолчанию."
 
-#: sasoEventtickets_Options.php:1011
+#: sasoEventtickets_Options.php:1044
 msgid "Show 'Add to Wallet' link on the congress page"
 msgstr "Показывать ссылку «Добавить в кошелёк» на странице конгресса"
 
-#: sasoEventtickets_Options.php:1012
+#: sasoEventtickets_Options.php:1045
 msgid ""
 "If active, the congress page offers the ticket holder a link to add/open the "
 "ticket in the Vollstart Wallet app."
@@ -6263,11 +6445,11 @@ msgstr ""
 "Если активно, на странице конгресса владельцу билета показывается ссылка для "
 "добавления/открытия билета в приложении Vollstart Wallet."
 
-#: sasoEventtickets_Options.php:1020
+#: sasoEventtickets_Options.php:1053
 msgid "Contact sharing (Premium only)"
 msgstr "Обмен контактами (только Premium)"
 
-#: sasoEventtickets_Options.php:1021
+#: sasoEventtickets_Options.php:1054
 msgid ""
 "Let congress attendees enter and exchange contact details (badge scan). "
 "Available in the premium version."
@@ -6275,7 +6457,7 @@ msgstr ""
 "Разрешить участникам конгресса вводить и обмениваться контактными данными "
 "(сканирование бейджей). Доступно в премиум-версии."
 
-#: sasoEventtickets_Options.php:1039
+#: sasoEventtickets_Options.php:1072
 msgid ""
 "Your subscription has expired. Please renew your license to continue using "
 "Premium features."
@@ -6283,7 +6465,7 @@ msgstr ""
 "Срок подписки истёк. Продлите лицензию, чтобы продолжить пользоваться "
 "Премиум-функциями."
 
-#: sasoEventtickets_Options.php:1041
+#: sasoEventtickets_Options.php:1074
 msgid ""
 "Enter your Premium license key, then update to the latest Premium version "
 "within the Plugins page."
@@ -6291,7 +6473,7 @@ msgstr ""
 "Введите ваш лицензионный ключ Premium, затем обновитесь до последней версии "
 "Premium на странице Плагины."
 
-#: sasoEventtickets_Options.php:1044
+#: sasoEventtickets_Options.php:1077
 msgid ""
 "Enter your Premium license key. After updating the Premium plugin to version "
 "1.6.0+, all premium features will be restored."
@@ -6299,7 +6481,7 @@ msgstr ""
 "Введите ваш лицензионный ключ Premium. После обновления плагина Premium до "
 "версии 1.6.0+ все премиум-функции будут восстановлены."
 
-#: sasoEventtickets_Options.php:1049 backend.js:465
+#: sasoEventtickets_Options.php:1082 backend.js:465
 msgid "Premium License Key"
 msgstr "Лицензионный ключ премиум-версии"
 
@@ -6697,123 +6879,123 @@ msgstr ""
 msgid "Too many scanner requests. Please wait a minute and try again."
 msgstr "Слишком много запросов. Повторите попытку позже."
 
-#: sasoEventtickets_Ticket.php:598 sasoEventtickets_Ticket.php:716
+#: sasoEventtickets_Ticket.php:603 sasoEventtickets_Ticket.php:721
 msgid "offline scanning is not enabled"
 msgstr ""
 
-#: sasoEventtickets_Ticket.php:720
+#: sasoEventtickets_Ticket.php:725
 msgid "offline scanning is not enabled for this token"
 msgstr ""
 
-#: sasoEventtickets_Ticket.php:725
+#: sasoEventtickets_Ticket.php:730
 msgid "no events"
 msgstr ""
 
-#: sasoEventtickets_Ticket.php:897 sasoEventtickets_Ticket.php:1598
+#: sasoEventtickets_Ticket.php:902 sasoEventtickets_Ticket.php:1603
 msgid "code missing"
 msgstr "код отсутствует"
 
-#: sasoEventtickets_Ticket.php:1260 sasoEventtickets_Ticket.php:1933
+#: sasoEventtickets_Ticket.php:1265 sasoEventtickets_Ticket.php:1938
 msgid "Order item not found"
 msgstr "Позиция заказа не найдена"
 
-#: sasoEventtickets_Ticket.php:1262 sasoEventtickets_Ticket.php:1935
+#: sasoEventtickets_Ticket.php:1267 sasoEventtickets_Ticket.php:1940
 msgid "product of the order and ticket not found!"
 msgstr "товар заказа и билет не найдены!"
 
-#: sasoEventtickets_Ticket.php:1279
+#: sasoEventtickets_Ticket.php:1284
 msgid "original product of the order and ticket not found!"
 msgstr "оригинальный товар заказа и билет не найдены!"
 
-#: sasoEventtickets_Ticket.php:1545 sasoEventtickets_Ticket.php:4172
-#: sasoEventtickets_Ticket.php:4366
+#: sasoEventtickets_Ticket.php:1550 sasoEventtickets_Ticket.php:4177
+#: sasoEventtickets_Ticket.php:4371
 msgid "Ticket not valid on this date (excluded day)."
 msgstr "Билет недействителен на эту дату (исключённый день)."
 
-#: sasoEventtickets_Ticket.php:1651
+#: sasoEventtickets_Ticket.php:1656
 msgid "Plan ID missing"
 msgstr "ID схемы отсутствует"
 
-#: sasoEventtickets_Ticket.php:1656
+#: sasoEventtickets_Ticket.php:1661
 msgid "Seating plan not found"
 msgstr "Схема рассадки не найдена"
 
 #. translators: %s: internal order status
-#: sasoEventtickets_Ticket.php:1952 sasoEventtickets_Ticket.php:2571
+#: sasoEventtickets_Ticket.php:1957 sasoEventtickets_Ticket.php:2576
 #, php-format
 msgid ""
 "The ticket was sold directly but its sale has not been confirmed as paid yet "
 "(sale status: %s)."
 msgstr ""
 
-#: sasoEventtickets_Ticket.php:1972
+#: sasoEventtickets_Ticket.php:1977
 msgid "#232 original product of the order and ticket not found!"
 msgstr "#232 исходный товар заказа и билет не найдены!"
 
-#: sasoEventtickets_Ticket.php:2255 sasoEventtickets_Ticket.php:2277
-#: sasoEventtickets_Ticket.php:4424 ticket_scanner.js:2220
+#: sasoEventtickets_Ticket.php:2260 sasoEventtickets_Ticket.php:2282
+#: sasoEventtickets_Ticket.php:4429 ticket_scanner.js:2385
 msgid "Ticket Info"
 msgstr "Информация о билете"
 
-#: sasoEventtickets_Ticket.php:2444
+#: sasoEventtickets_Ticket.php:2449
 msgid "No date available"
 msgstr "Нет доступных дат"
 
-#: sasoEventtickets_Ticket.php:2797
+#: sasoEventtickets_Ticket.php:2802
 msgid "TICKET NOT REDEEMED - see reason below"
 msgstr "БИЛЕТ НЕ ПОГАШЕН — см. причину ниже"
 
-#: sasoEventtickets_Ticket.php:2799
+#: sasoEventtickets_Ticket.php:2804
 msgid "TICKET OK - Redeemed"
 msgstr "БИЛЕТ OK — Погашен"
 
-#: sasoEventtickets_Ticket.php:2825 sasoEventtickets_Ticket.php:2983
+#: sasoEventtickets_Ticket.php:2830 sasoEventtickets_Ticket.php:2988
 msgid "Successfully redeemed"
 msgstr "Успешно погашено"
 
-#: sasoEventtickets_Ticket.php:2827 sasoEventtickets_Ticket.php:2985
+#: sasoEventtickets_Ticket.php:2832 sasoEventtickets_Ticket.php:2990
 msgid "Failed to redeem"
 msgstr "Не удалось активировать"
 
-#: sasoEventtickets_Ticket.php:2858 sasoEventtickets_Ticket.php:3003
+#: sasoEventtickets_Ticket.php:2863 sasoEventtickets_Ticket.php:3008
 msgid "Reload Ticket"
 msgstr "Перезагрузить билет"
 
-#: sasoEventtickets_Ticket.php:2892
+#: sasoEventtickets_Ticket.php:2897
 msgid "loading"
 msgstr "загрузка"
 
-#: sasoEventtickets_Ticket.php:2922 sasoEventtickets_Ticket.php:3025
-#: ticket_scanner.js:626
+#: sasoEventtickets_Ticket.php:2927 sasoEventtickets_Ticket.php:3030
+#: ticket_scanner.js:722
 msgid "Scan and Redeem immediately"
 msgstr "Сканировать и погасить немедленно"
 
-#: sasoEventtickets_Ticket.php:2923 sasoEventtickets_Ticket.php:3029
-#: ticket_scanner.js:559
+#: sasoEventtickets_Ticket.php:2928 sasoEventtickets_Ticket.php:3034
+#: ticket_scanner.js:655
 msgid "Scan next Ticket"
 msgstr "Сканировать следующий билет"
 
-#: sasoEventtickets_Ticket.php:2931 sasoEventtickets_Ticket.php:3036
+#: sasoEventtickets_Ticket.php:2936 sasoEventtickets_Ticket.php:3041
 msgid "ticket redeemed already"
 msgstr "билет уже активирован"
 
-#: sasoEventtickets_Ticket.php:2951
+#: sasoEventtickets_Ticket.php:2956
 msgid "Ticket Scanner"
 msgstr ""
 
-#: sasoEventtickets_Ticket.php:2956 ticket_scanner.js:1675
+#: sasoEventtickets_Ticket.php:2961 ticket_scanner.js:1840
 msgid "Ticket not redeemed"
 msgstr "Билет не погашен"
 
-#: sasoEventtickets_Ticket.php:2956
+#: sasoEventtickets_Ticket.php:2961
 msgid "See reason below."
 msgstr ""
 
-#: sasoEventtickets_Ticket.php:2958
+#: sasoEventtickets_Ticket.php:2963
 msgid "TICKET OK — Redeemed"
 msgstr ""
 
-#: sasoEventtickets_Ticket.php:3079
+#: sasoEventtickets_Ticket.php:3084
 msgid ""
 "You are not allowed to download the ticket PDF. Please log in to your "
 "account."
@@ -6821,40 +7003,40 @@ msgstr ""
 "У вас нет прав на скачивание PDF-билета. Пожалуйста, войдите в свою учётную "
 "запись."
 
-#: sasoEventtickets_Ticket.php:3223
+#: sasoEventtickets_Ticket.php:3228
 msgid "Order item not found for the PDF ticket"
 msgstr "Позиция заказа не найдена для PDF-билета"
 
-#: sasoEventtickets_Ticket.php:3262
+#: sasoEventtickets_Ticket.php:3267
 msgid "Product not found for the PDF ticket"
 msgstr "Товар не найден для PDF-билета"
 
-#: sasoEventtickets_Ticket.php:3523
+#: sasoEventtickets_Ticket.php:3528
 msgid "The ticket PDF could not be written to the temporary directory."
 msgstr ""
 
-#: sasoEventtickets_Ticket.php:3571
+#: sasoEventtickets_Ticket.php:3576
 msgid "Product ID not valid for ticket date string"
 msgstr "ID товара не подходит для строки даты билета"
 
-#: sasoEventtickets_Ticket.php:4092 sasoEventtickets_Ticket.php:4107
-#: sasoEventtickets_Ticket.php:4122
+#: sasoEventtickets_Ticket.php:4097 sasoEventtickets_Ticket.php:4112
+#: sasoEventtickets_Ticket.php:4127
 msgid "Can not find the product for this ticket."
 msgstr "Не удаётся найти товар для этого билета."
 
-#: sasoEventtickets_Ticket.php:4218 sasoEventtickets_Ticket.php:4224
+#: sasoEventtickets_Ticket.php:4223 sasoEventtickets_Ticket.php:4229
 msgid "Too early. Ticket cannot be redeemed yet."
 msgstr "Слишком рано. Билет ещё нельзя погасить."
 
-#: sasoEventtickets_Ticket.php:4233 sasoEventtickets_Ticket.php:4243
+#: sasoEventtickets_Ticket.php:4238 sasoEventtickets_Ticket.php:4248
 msgid "Too late, event finished. Ticket cannot be redeemed anymore."
 msgstr "Слишком поздно, мероприятие завершено. Билет больше нельзя погасить."
 
-#: sasoEventtickets_Ticket.php:4237 sasoEventtickets_Ticket.php:4248
+#: sasoEventtickets_Ticket.php:4242 sasoEventtickets_Ticket.php:4253
 msgid "Too late, event started. Ticket cannot be redeemed anymore."
 msgstr "Слишком поздно, мероприятие началось. Билет больше нельзя погасить."
 
-#: sasoEventtickets_Ticket.php:4293
+#: sasoEventtickets_Ticket.php:4298
 msgid ""
 "Order is not paid. And the option is active to allow only paid ticket to be "
 "redeemed is active."
@@ -6862,38 +7044,38 @@ msgstr ""
 "Заказ не оплачен. При этом активна опция, разрешающая погашение только "
 "оплаченных билетов."
 
-#: sasoEventtickets_Ticket.php:4323
+#: sasoEventtickets_Ticket.php:4328
 msgid "Ticket number to redeem is missing"
 msgstr "Номер билета для погашения отсутствует"
 
-#: sasoEventtickets_Ticket.php:4354
+#: sasoEventtickets_Ticket.php:4359
 msgid "Redeem operation not yet possible."
 msgstr "Операция погашения пока невозможна."
 
-#: sasoEventtickets_Ticket.php:4360
+#: sasoEventtickets_Ticket.php:4365
 msgid "Redeem operation not possible. Too late."
 msgstr "Операция погашения невозможна. Слишком поздно."
 
-#: sasoEventtickets_Ticket.php:4395
+#: sasoEventtickets_Ticket.php:4400
 msgid "Order not marked as paid. Ticket not redeemed."
 msgstr "Заказ не отмечен как оплаченный. Билет не погашен."
 
-#: sasoEventtickets_Ticket.php:4456
+#: sasoEventtickets_Ticket.php:4461
 msgid "This view has been deactivated."
 msgstr ""
 
-#: sasoEventtickets_Ticket.php:4592 sasoEventtickets_Ticket.php:4765
+#: sasoEventtickets_Ticket.php:4597 sasoEventtickets_Ticket.php:4770
 msgid "No WooCommerce Support Found"
 msgstr "Поддержка WooCommerce не найдена"
 
-#: sasoEventtickets_Ticket.php:4627 sasoEventtickets_Ticket.php:4629
-#: sasoEventtickets_Ticket.php:4692 sasoEventtickets_Ticket.php:4694
-#: sasoEventtickets_Ticket.php:4749 js/congress-admin.js:33
-#: js/congress-admin.js:34 ticket_scanner.js:1443
+#: sasoEventtickets_Ticket.php:4632 sasoEventtickets_Ticket.php:4634
+#: sasoEventtickets_Ticket.php:4697 sasoEventtickets_Ticket.php:4699
+#: sasoEventtickets_Ticket.php:4754 js/congress-admin.js:33
+#: js/congress-admin.js:34 ticket_scanner.js:1601
 msgid "Error"
 msgstr "Ошибка"
 
-#: sasoEventtickets_Ticket.php:4766
+#: sasoEventtickets_Ticket.php:4771
 msgid "Please contact us for a solution."
 msgstr "Пожалуйста, свяжитесь с нами для решения."
 
@@ -6987,97 +7169,97 @@ msgstr "Ошибка:"
 msgid "Later"
 msgstr "Позже"
 
-#: backend.js:722 ticket_events.js:220 ticket_scanner.js:1068
+#: backend.js:722 ticket_events.js:220 ticket_scanner.js:1226
 msgctxt "cal"
 msgid "Sun"
 msgstr "Вс"
 
-#: backend.js:723 ticket_events.js:221 ticket_scanner.js:1069
+#: backend.js:723 ticket_events.js:221 ticket_scanner.js:1227
 msgctxt "cal"
 msgid "Mon"
 msgstr "Пн"
 
-#: backend.js:724 ticket_events.js:222 ticket_scanner.js:1070
+#: backend.js:724 ticket_events.js:222 ticket_scanner.js:1228
 msgctxt "cal"
 msgid "Tue"
 msgstr "Вт"
 
-#: backend.js:725 ticket_events.js:223 ticket_scanner.js:1071
+#: backend.js:725 ticket_events.js:223 ticket_scanner.js:1229
 msgctxt "cal"
 msgid "Wed"
 msgstr "Ср"
 
-#: backend.js:726 ticket_events.js:224 ticket_scanner.js:1072
+#: backend.js:726 ticket_events.js:224 ticket_scanner.js:1230
 msgctxt "cal"
 msgid "Thu"
 msgstr "Чт"
 
-#: backend.js:727 ticket_events.js:225 ticket_scanner.js:1073
+#: backend.js:727 ticket_events.js:225 ticket_scanner.js:1231
 msgctxt "cal"
 msgid "Fri"
 msgstr "Пт"
 
-#: backend.js:728 ticket_events.js:226 ticket_scanner.js:1074
+#: backend.js:728 ticket_events.js:226 ticket_scanner.js:1232
 msgctxt "cal"
 msgid "Sat"
 msgstr "Сб"
 
-#: backend.js:731 ticket_events.js:229 ticket_scanner.js:1077
+#: backend.js:731 ticket_events.js:229 ticket_scanner.js:1235
 msgctxt "cal"
 msgid "Jan"
 msgstr "Янв"
 
-#: backend.js:732 ticket_events.js:230 ticket_scanner.js:1078
+#: backend.js:732 ticket_events.js:230 ticket_scanner.js:1236
 msgctxt "cal"
 msgid "Feb"
 msgstr "Фев"
 
-#: backend.js:733 ticket_events.js:231 ticket_scanner.js:1079
+#: backend.js:733 ticket_events.js:231 ticket_scanner.js:1237
 msgctxt "cal"
 msgid "Mar"
 msgstr "Мар"
 
-#: backend.js:734 ticket_events.js:232 ticket_scanner.js:1080
+#: backend.js:734 ticket_events.js:232 ticket_scanner.js:1238
 msgctxt "cal"
 msgid "Apr"
 msgstr "Апр"
 
-#: backend.js:735 ticket_events.js:233 ticket_scanner.js:1081
+#: backend.js:735 ticket_events.js:233 ticket_scanner.js:1239
 msgctxt "cal"
 msgid "May"
 msgstr "Мая"
 
-#: backend.js:736 ticket_events.js:234 ticket_scanner.js:1082
+#: backend.js:736 ticket_events.js:234 ticket_scanner.js:1240
 msgctxt "cal"
 msgid "Jun"
 msgstr "Июн"
 
-#: backend.js:737 ticket_events.js:235 ticket_scanner.js:1083
+#: backend.js:737 ticket_events.js:235 ticket_scanner.js:1241
 msgctxt "cal"
 msgid "Jul"
 msgstr "Июл"
 
-#: backend.js:738 ticket_events.js:236 ticket_scanner.js:1084
+#: backend.js:738 ticket_events.js:236 ticket_scanner.js:1242
 msgctxt "cal"
 msgid "Aug"
 msgstr "Авг"
 
-#: backend.js:739 ticket_events.js:237 ticket_scanner.js:1085
+#: backend.js:739 ticket_events.js:237 ticket_scanner.js:1243
 msgctxt "cal"
 msgid "Sep"
 msgstr "Сен"
 
-#: backend.js:740 ticket_events.js:238 ticket_scanner.js:1086
+#: backend.js:740 ticket_events.js:238 ticket_scanner.js:1244
 msgctxt "cal"
 msgid "Oct"
 msgstr "Окт"
 
-#: backend.js:741 ticket_events.js:239 ticket_scanner.js:1087
+#: backend.js:741 ticket_events.js:239 ticket_scanner.js:1245
 msgctxt "cal"
 msgid "Nov"
 msgstr "Ноя"
 
-#: backend.js:742 ticket_events.js:240 ticket_scanner.js:1088
+#: backend.js:742 ticket_events.js:240 ticket_scanner.js:1246
 msgctxt "cal"
 msgid "Dec"
 msgstr "Дек"
@@ -7124,7 +7306,7 @@ msgstr "Добавить токен авторизации"
 
 #: backend.js:971 backend.js:2523 backend.js:6413 backend.js:6434
 #: backend.js:6437 backend.js:6463 backend.js:6553 backend.js:6824
-#: backend.js:7664 ticket_events.js:265 ticket_scanner.js:1109
+#: backend.js:7664 ticket_events.js:265 ticket_scanner.js:1267
 msgctxt "label"
 msgid "Ok"
 msgstr "ОК"
@@ -7220,7 +7402,7 @@ msgid "is active"
 msgstr "активен"
 
 #: backend.js:1075 backend.js:2542 backend.js:6902 backend.js:7115
-#: backend.js:7538 ticket_scanner.js:1943
+#: backend.js:7538 ticket_scanner.js:2108
 msgctxt "label"
 msgid "Created"
 msgstr "Создано"
@@ -7352,8 +7534,8 @@ msgid "Cancel tickets"
 msgstr ""
 
 #: backend.js:1532 backend.js:1560 backend.js:1786 backend.js:2013
-#: backend.js:2525 backend.js:7212 backend.js:7217 ticket_scanner.js:2557
-#: ticket_scanner.js:2651
+#: backend.js:2525 backend.js:7212 backend.js:7217 ticket_scanner.js:2722
+#: ticket_scanner.js:2816
 msgctxt "label"
 msgid "Close"
 msgstr "Закрыть"
@@ -8169,7 +8351,7 @@ msgstr "Билеты для %s"
 msgid "No details available."
 msgstr "Подробности недоступны."
 
-#: backend.js:4236 ticket_scanner.js:293 ticket_scanner.js:1804
+#: backend.js:4236 ticket_scanner.js:371 ticket_scanner.js:1969
 #: wc_backend.js:395 wc_backend.js:608
 msgid "Redeemed"
 msgstr "Погашено"
@@ -9825,7 +10007,7 @@ msgctxt "label"
 msgid "Order line details"
 msgstr ""
 
-#: backend.js:7113 ticket_scanner.js:1982
+#: backend.js:7113 ticket_scanner.js:2147
 msgctxt "label"
 msgid "Ticket"
 msgstr "Билет"
@@ -10382,7 +10564,7 @@ msgstr "Создать"
 #: js/congress-admin.js:169 js/congress-admin.js:316 js/congress-admin.js:463
 #: js/congress-admin.js:538 js/congress-admin.js:1281 js/seating_admin.js:983
 #: js/seating_admin.js:1464 js/seating_admin.js:1570 js/seating_admin.js:1609
-#: js/seating_frontend.js:398 ticket_scanner.js:978
+#: js/seating_frontend.js:398 ticket_scanner.js:1136
 msgid "Cancel"
 msgstr "Отмена"
 
@@ -11362,41 +11544,41 @@ msgstr "Билеты"
 msgid "Order Ticket"
 msgstr "Билет заказа"
 
-#: ticket_events.js:114 ticket_events.js:139 ticket_scanner.js:908
-#: ticket_scanner.js:940
+#: ticket_events.js:114 ticket_events.js:139 ticket_scanner.js:1066
+#: ticket_scanner.js:1098
 msgid "Access rights missing. Please login first."
 msgstr "Отсутствуют права доступа. Сначала войдите в систему."
 
-#: ticket_scanner.js:230
+#: ticket_scanner.js:264
 msgid "Next ticket queued — finishing current scan…"
 msgstr ""
 
-#: ticket_scanner.js:257
+#: ticket_scanner.js:300
 msgid "Code read"
 msgstr ""
 
-#: ticket_scanner.js:257
+#: ticket_scanner.js:300
 msgid "sending to server, please wait…"
 msgstr ""
 
-#: ticket_scanner.js:293
+#: ticket_scanner.js:371
 msgid "This ticket was already redeemed by this scanner a moment ago"
 msgstr "Этот билет уже был погашен этим сканером только что"
 
 #. translators: %s: ticket number
-#: ticket_scanner.js:318
+#: ticket_scanner.js:414
 msgid "found %s"
 msgstr "найдено %s"
 
-#: ticket_scanner.js:333
+#: ticket_scanner.js:429
 msgid "Auth Token Set"
 msgstr "Набор токенов авторизации"
 
-#: ticket_scanner.js:338 ticket_scanner.js:376
+#: ticket_scanner.js:434 ticket_scanner.js:472
 msgid "Scan error"
 msgstr "Ошибка сканирования"
 
-#: ticket_scanner.js:338
+#: ticket_scanner.js:434
 msgid ""
 "QR code content unknown. Can not extract data correctly. Please try a QR "
 "code of a ticket."
@@ -11404,7 +11586,7 @@ msgstr ""
 "Содержимое QR-кода неизвестно. Не удалось корректно извлечь данные. "
 "Пожалуйста, используйте QR-код билета."
 
-#: ticket_scanner.js:376
+#: ticket_scanner.js:472
 msgid ""
 "Cannot find the public ticket number in the QR code. Please try a QR code of "
 "a ticket."
@@ -11412,124 +11594,128 @@ msgstr ""
 "Не удаётся найти публичный номер билета в QR-коде. Пожалуйста, используйте "
 "QR-код билета."
 
-#: ticket_scanner.js:488
+#: ticket_scanner.js:563
+msgid "Stop Camera"
+msgstr "Остановить камеру"
+
+#: ticket_scanner.js:584
 msgid "Start Camera"
 msgstr "Запустить камеру"
 
-#: ticket_scanner.js:571 ticket_scanner.js:2302
+#: ticket_scanner.js:667 ticket_scanner.js:2467
 msgctxt "label"
 msgid "Ticket Info"
 msgstr ""
 
-#: ticket_scanner.js:585
+#: ticket_scanner.js:681
 msgid "Stop camera"
 msgstr "Остановить камеру"
 
-#: ticket_scanner.js:601
+#: ticket_scanner.js:697
 msgid "Speak out loud redeem operation (BETA)"
 msgstr "Озвучивать операцию погашения (БЕТА)"
 
-#: ticket_scanner.js:608
+#: ticket_scanner.js:704
 msgid "Vibrate on scan result"
 msgstr "Вибрация при сканировании"
 
-#: ticket_scanner.js:619
+#: ticket_scanner.js:715
 msgid "Redeem button at the top"
 msgstr ""
 
-#: ticket_scanner.js:638
+#: ticket_scanner.js:734
 msgid "Hide ticket information"
 msgstr "Скрыть информацию о билете"
 
-#: ticket_scanner.js:650
+#: ticket_scanner.js:746
 msgid "Display short description if ticket information is hidden"
 msgstr "Показывать краткое описание, если информация о билете скрыта"
 
-#: ticket_scanner.js:657
+#: ticket_scanner.js:753
 msgid "Start cam to scan next ticket immediately"
 msgstr "Запускать камеру для сканирования следующего билета немедленно"
 
-#: ticket_scanner.js:665
+#: ticket_scanner.js:761
 msgid "Use old ticket scanner library - compatibility mode"
 msgstr "Использовать старую библиотеку сканера билетов — режим совместимости"
 
-#: ticket_scanner.js:674
+#: ticket_scanner.js:770
 msgid "Use classic layout"
 msgstr ""
 
-#: ticket_scanner.js:689 ticket_scanner.js:701
+#: ticket_scanner.js:785 ticket_scanner.js:797
 msgid "Fullscreen"
 msgstr "На весь экран"
 
-#: ticket_scanner.js:701
+#: ticket_scanner.js:797
 msgid "Exit Fullscreen"
 msgstr "Выйти из полноэкранного режима"
 
-#: ticket_scanner.js:959
+#: ticket_scanner.js:1117
 msgid ""
 "This scanner requires an access key. Enter the key the event organizer gave "
 "you."
 msgstr ""
 
-#: ticket_scanner.js:967
+#: ticket_scanner.js:1125
 msgid "Save and scan again"
 msgstr ""
 
-#: ticket_scanner.js:976
+#: ticket_scanner.js:1134
 msgid "Access key saved. Please scan the ticket again."
 msgstr ""
 
 #. translators: %s: confirmed check counter
-#: ticket_scanner.js:993
+#: ticket_scanner.js:1151
 msgid "Confirmed: <b>%s</b>"
 msgstr "Подтверждено: <b>%s</b>"
 
 #. translators: %s: max redeem amount
-#: ticket_scanner.js:995
+#: ticket_scanner.js:1153
 msgid "Max Redeem Amount for this ticket: <b>%s</b>"
 msgstr "Максимум активаций для этого билета: <b>%s</b>"
 
 #. translators: 1: redeemd tickets 2: max redeem
-#: ticket_scanner.js:1001
+#: ticket_scanner.js:1159
 msgid "Redeem usage: <b>%1$d</b> of <b>%2$d</b>"
 msgstr "Использовано: <b>%1$d</b> из <b>%2$d</b>"
 
 #. translators: 1: redeems used today 2: max per day
-#: ticket_scanner.js:1003
+#: ticket_scanner.js:1161
 msgid "Redeems today: <b>%1$d</b> of <b>%2$d</b>"
 msgstr "Погашений сегодня: <b>%1$d</b> из <b>%2$d</b>"
 
-#: ticket_scanner.js:1192
+#: ticket_scanner.js:1350
 msgid "no code found"
 msgstr "код не найден"
 
-#: ticket_scanner.js:1306
+#: ticket_scanner.js:1464
 msgid "Proof of eligibility required"
 msgstr ""
 
-#: ticket_scanner.js:1307
+#: ticket_scanner.js:1465
 msgid ""
 "This ticket is discounted. Please check the eligibility (e.g. ID, student or "
 "retiree pass) before redeeming."
 msgstr ""
 
-#: ticket_scanner.js:1313
+#: ticket_scanner.js:1471
 msgid "Proof checked — redeem"
 msgstr ""
 
-#: ticket_scanner.js:1315
+#: ticket_scanner.js:1473
 msgid "Not eligible — do not redeem"
 msgstr ""
 
-#: ticket_scanner.js:1357
+#: ticket_scanner.js:1515
 msgid "Ticket not redeemed. Please ask for a regular ticket."
 msgstr ""
 
-#: ticket_scanner.js:1375 ticket_scanner.js:1987
+#: ticket_scanner.js:1533 ticket_scanner.js:2152
 msgid "Security code required"
 msgstr "Требуется код безопасности"
 
-#: ticket_scanner.js:1376
+#: ticket_scanner.js:1534
 msgid ""
 "Please hand this device to the customer to enter the security code from "
 "their e-mail or profile."
@@ -11537,35 +11723,35 @@ msgstr ""
 "Пожалуйста, передайте это устройство клиенту, чтобы он ввёл код безопасности "
 "из письма или профиля."
 
-#: ticket_scanner.js:1389 ticket_scanner.js:1393
+#: ticket_scanner.js:1547 ticket_scanner.js:1551
 msgid "Show"
 msgstr "Показать"
 
-#: ticket_scanner.js:1393
+#: ticket_scanner.js:1551
 msgid "Hide"
 msgstr "Скрыть"
 
-#: ticket_scanner.js:1399
+#: ticket_scanner.js:1557
 msgid "Confirm code"
 msgstr "Подтвердить код"
 
-#: ticket_scanner.js:1401 ticket_scanner.js:1999
+#: ticket_scanner.js:1559 ticket_scanner.js:2164
 msgid "Attempts remaining:"
 msgstr "Осталось попыток:"
 
-#: ticket_scanner.js:1456
+#: ticket_scanner.js:1614
 msgid "Code valid — please take back the device"
 msgstr "Код верный — пожалуйста, заберите устройство"
 
-#: ticket_scanner.js:1458
+#: ticket_scanner.js:1616
 msgid "Continue →"
 msgstr "Продолжить →"
 
-#: ticket_scanner.js:1477 ticket_scanner.js:1984
+#: ticket_scanner.js:1635 ticket_scanner.js:2149
 msgid "Ticket locked"
 msgstr "Билет заблокирован"
 
-#: ticket_scanner.js:1478
+#: ticket_scanner.js:1636
 msgid ""
 "Too many wrong security code attempts. Please ask the event admin to reset "
 "this ticket."
@@ -11573,212 +11759,216 @@ msgstr ""
 "Слишком много неверных попыток ввода кода безопасности. Попросите "
 "администратора мероприятия сбросить этот билет."
 
-#: ticket_scanner.js:1582
+#: ticket_scanner.js:1740
 msgid "Ticket without a shop order - handed out directly."
 msgstr ""
 
-#: ticket_scanner.js:1663
+#: ticket_scanner.js:1826
 msgid "Ticket paid"
 msgstr "Билет оплачен"
 
-#: ticket_scanner.js:1665
+#: ticket_scanner.js:1830
 msgid "Ticket NOT paid"
 msgstr "Билет НЕ оплачен"
 
-#: ticket_scanner.js:1673
+#: ticket_scanner.js:1838
 msgid "Ticket is already redeemed"
 msgstr "Билет уже погашен"
 
 #. translators: %s: date
-#: ticket_scanner.js:1682
+#: ticket_scanner.js:1847
 msgid "Redeemable from %s"
 msgstr "Доступно для погашения с %s"
 
 #. translators: %s: date
-#: ticket_scanner.js:1686
+#: ticket_scanner.js:1851
 msgid "Redeemable until %s"
 msgstr "Доступно для погашения до %s"
 
 #. translators: %s: date
-#: ticket_scanner.js:1690
+#: ticket_scanner.js:1855
 msgid "Bought at %s"
 msgstr "Куплено %s"
 
 #. translators: %s: date
-#: ticket_scanner.js:1696
+#: ticket_scanner.js:1861
 msgid "Expiration at %s"
 msgstr "Истекает %s"
 
 #. translators: 1: days 2: date
-#: ticket_scanner.js:1700
+#: ticket_scanner.js:1865
 msgid "Expires after %1$d days (%2$s)"
 msgstr "Истекает через %1$d дн. (%2$s)"
 
-#: ticket_scanner.js:1710
+#: ticket_scanner.js:1875
 msgid "<b>Product information</b>"
 msgstr "<b>Информация о товаре</b>"
 
-#: ticket_scanner.js:1711
+#: ticket_scanner.js:1876
 msgid "#%s - %s"
 msgstr "#%s - %s"
 
-#: ticket_scanner.js:1713
+#: ticket_scanner.js:1878
 msgid "SKU: %s"
 msgstr "Артикул: %s"
 
-#: ticket_scanner.js:1808 ticket_scanner.js:1856
+#: ticket_scanner.js:1973 ticket_scanner.js:2021
 msgid "NOT REDEEMED - see reason below"
 msgstr "НЕ ПОГАШЕН — см. причину ниже"
 
-#: ticket_scanner.js:1854
+#: ticket_scanner.js:2019
 msgid "ERRORS - see reason below"
 msgstr "ОШИБКИ — см. причину ниже"
 
-#: ticket_scanner.js:1858
+#: ticket_scanner.js:2023
 msgid "Order Redeemed"
 msgstr "Заказ погашен"
 
-#: ticket_scanner.js:1939
+#: ticket_scanner.js:2104
 msgctxt "label"
 msgid "Order Ticket"
 msgstr "Билет заказа"
 
-#: ticket_scanner.js:1941
+#: ticket_scanner.js:2106
 msgctxt "label"
 msgid "Includes"
 msgstr "Включено"
 
-#: ticket_scanner.js:1941
+#: ticket_scanner.js:2106
 msgid "%s Products, %s Tickets"
 msgstr "%s товаров, %s билетов"
 
-#: ticket_scanner.js:1942
+#: ticket_scanner.js:2107
 msgctxt "label"
 msgid "Order ID"
 msgstr "ID заказа"
 
-#: ticket_scanner.js:1944
+#: ticket_scanner.js:2109
 msgctxt "label"
 msgid "Completed"
 msgstr "Выполнен"
 
-#: ticket_scanner.js:1945
+#: ticket_scanner.js:2110
 msgctxt "label"
 msgid "Paid"
 msgstr "Оплачено"
 
-#: ticket_scanner.js:1946
+#: ticket_scanner.js:2111
 msgctxt "label"
 msgid "Redeem Complete Order"
 msgstr "Погасить весь заказ"
 
-#: ticket_scanner.js:2038
+#: ticket_scanner.js:2203
 msgctxt "label"
 msgid "Confirm codes"
 msgstr "Подтвердить коды"
 
 #. translators: %s: order status
-#: ticket_scanner.js:2295
+#: ticket_scanner.js:2460
 msgid "Ticket is NOT paid (%s)."
 msgstr "Билет НЕ оплачен (%s)."
 
-#: ticket_scanner.js:2297
+#: ticket_scanner.js:2462
 msgctxt "label"
 msgid "Reload"
 msgstr "Перезагрузить"
 
-#: ticket_scanner.js:2308 ticket_scanner.js:2311
+#: ticket_scanner.js:2473 ticket_scanner.js:2476
 msgctxt "label"
 msgid "PDF"
 msgstr "PDF"
 
-#: ticket_scanner.js:2319 ticket_scanner.js:2322
+#: ticket_scanner.js:2484 ticket_scanner.js:2487
 msgctxt "label"
 msgid "Badge"
 msgstr "Бейдж"
 
-#: ticket_scanner.js:2337
+#: ticket_scanner.js:2502
 msgctxt "label"
 msgid "Venue Image"
 msgstr "Изображение места проведения"
 
-#: ticket_scanner.js:2344 ticket_scanner.js:2605
+#: ticket_scanner.js:2509 ticket_scanner.js:2770
 msgctxt "label"
 msgid "Seating Plan"
 msgstr "Схема рассадки"
 
-#: ticket_scanner.js:2365
+#: ticket_scanner.js:2530
 msgctxt "label"
 msgid "Redeem again"
 msgstr ""
 
-#: ticket_scanner.js:2366
+#: ticket_scanner.js:2531
 msgctxt "label"
 msgid "Redeem Ticket"
 msgstr "Погасить билет"
 
-#: ticket_scanner.js:2524
+#: ticket_scanner.js:2689
 msgctxt "label"
 msgid "Venue"
 msgstr "Место проведения"
 
-#: ticket_scanner.js:2537 ticket_scanner.js:2618
+#: ticket_scanner.js:2702 ticket_scanner.js:2783
 msgctxt "label"
 msgid "Seat"
 msgstr "Место"
 
-#: ticket_scanner.js:2571
+#: ticket_scanner.js:2736
 msgid "Loading seating plan..."
 msgstr "Загрузка схемы рассадки..."
 
-#: ticket_scanner.js:2581
+#: ticket_scanner.js:2746
 msgctxt "label"
 msgid "Failed to load seating plan"
 msgstr "Не удалось загрузить схему рассадки"
 
-#: ticket_scanner.js:2585
+#: ticket_scanner.js:2750
 msgctxt "label"
 msgid "Error loading seating plan"
 msgstr "Ошибка загрузки схемы рассадки"
 
-#: ticket_scanner.js:2591
+#: ticket_scanner.js:2756
 msgctxt "label"
 msgid "Seating plan data not available"
 msgstr "Данные схемы рассадки недоступны"
 
-#: ticket_scanner.js:2643
+#: ticket_scanner.js:2808
 msgctxt "label"
 msgid "No seating plan visualization available."
 msgstr "Визуализация плана рассадки недоступна."
 
 #. translators: %d: amount redeemed tickets
-#: ticket_scanner.js:2664
+#: ticket_scanner.js:2829
 msgid "%d tickets of this event (product) redeemed already by stats"
 msgstr "%d билетов этого события (товара) уже погашено по статистике"
 
 #. translators: %d: amount redeemed tickets
-#: ticket_scanner.js:2668
+#: ticket_scanner.js:2833
 msgid "%d tickets of this event (product) redeemed already"
 msgstr "%d билетов этого события (товара) уже погашено"
 
 #. translators: %d: amount redeemed tickets
-#: ticket_scanner.js:2672
+#: ticket_scanner.js:2837
 msgid "%d tickets of this event (product) not redeemed yet"
 msgstr "%d билетов этого события (товара) ещё не погашено"
 
 #. translators: %s: time of last scan
-#: ticket_scanner.js:2700 ticket_scanner.js:2703
+#: ticket_scanner.js:2865 ticket_scanner.js:2868
 msgid "Last scan: %s"
 msgstr "Последнее сканирование: %s"
 
-#: ticket_scanner.js:2752
+#: ticket_scanner.js:2917
 msgid "For QR code barcode scanner"
 msgstr "Для сканера QR-кодов"
 
-#: ticket_scanner.js:2754
+#: ticket_scanner.js:2919
 msgctxt "attr"
 msgid "Type in the ticket number and hit ENTER (optional to scanning)"
 msgstr "Введите номер билета и нажмите ENTER (альтернатива сканированию)"
+
+#: ticket_scanner.js:2960
+msgid "Clear the stored cam device"
+msgstr "Очистить сохранённое устройство камеры"
 
 #: validator.js:220
 msgid "Scan QR Code"
@@ -11825,53 +12015,6 @@ msgstr ""
 #: wc_frontend.js:176
 msgid "This code is not valid for this product."
 msgstr ""
-
-#: sasoEventtickets_Options.php:362
-msgid "Green — calm confirmation until the next scan (default)"
-msgstr "Зелёный — спокойное подтверждение до следующего сканирования (по умолчанию)"
-
-#: sasoEventtickets_Options.php:363
-msgid "Red — show the echo like a normal \"already redeemed\" ticket"
-msgstr "Красный — показывать эхо как обычный «уже погашенный» билет"
-
-#: sasoEventtickets_Options.php:364
-msgid "Orange — show the echo as an orange warning"
-msgstr "Оранжевый — показывать эхо как оранжевое предупреждение"
-
-#: sasoEventtickets_Options.php:365
-msgid ""
-"Off — no calm echo, a re-scan shows the normal \"already redeemed\" message"
-msgstr "Выключено — без спокойного эха, повторное сканирование показывает обычное сообщение «уже погашен»"
-
-#: sasoEventtickets_Options.php:367
-msgid ""
-"Scanner: behavior when this scanner re-scans a ticket it redeemed itself "
-"(calm echo)"
-msgstr "Сканер: поведение, когда этот сканер повторно сканирует билет, который он сам погасил (спокойное эхо)"
-
-#: sasoEventtickets_Options.php:367
-msgid ""
-"After a scan & redeem, the scanner shows a calm confirmation instead of the "
-"red \"already redeemed\" error when the same ticket is scanned again on the "
-"same device. Choose how that confirmation looks: Green (default, current "
-"behavior — shown until the next scan), Red or Orange to display it as a "
-"visible warning, or Off — then the re-scan is handled like any other ticket "
-"and shows the normal red \"already redeemed\" message. This is a global "
-"setting for the site owner, not a personal scanner setting."
-msgstr "После сканирования и погашения, когда тот же билет повторно сканируется на том же устройстве, сканер показывает спокойное подтверждение вместо красной ошибки «уже погашен». Выберите, как выглядит это подтверждение: Зелёный (по умолчанию, текущее поведение — отображается до следующего сканирования), Красный или Оранжевый, чтобы показать его как видимое предупреждение, или Выключено — тогда повторное сканирование обрабатывается как любой другой билет и показывает обычное красное сообщение «уже погашен». Это глобальная настройка для владельца сайта, а не личная настройка сканера."
-
-#: sasoEventtickets_Options.php:368
-msgid "Scanner: show the calm echo only for this many seconds"
-msgstr "Сканер: показывать спокойное эхо только это количество секунд"
-
-#: sasoEventtickets_Options.php:368
-msgid ""
-"Time window for the calm echo (see the option above). Enter 0 to keep the "
-"current behavior: the echo stays until the next scan. Enter a number of "
-"seconds (for example 5) to make the echo disappear automatically after this "
-"time and to treat a later re-scan of the same ticket like any foreign "
-"\"already redeemed\" ticket (red). Default is 0."
-msgstr "Временное окно для спокойного эха (см. параметр выше). Введите 0, чтобы сохранить текущее поведение: эхо остаётся до следующего сканирования. Введите количество секунд (например, 5), чтобы эхо автоматически исчезало по истечении этого времени, а последующее повторное сканирование того же билета обрабатывалось как чужой «уже погашенный» билет (красный). По умолчанию — 0."
 
 #~ msgid "soon"
 #~ msgstr "скоро"

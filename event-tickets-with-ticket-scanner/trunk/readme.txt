@@ -3,7 +3,7 @@ Contributors: sasonikolov
 Tags: event tickets, ticket scanner, box office, pos, seating plan
 Requires at least: 6.0
 Requires PHP: 8.1
-Stable tag: 3.5.4
+Stable tag: 3.5.5
 Tested up to: 7.2
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -272,6 +272,19 @@ Major release: Old premium version will no longer work with this version. Intera
 Old premium version will no longer work with this version. You need to downgrade the basic plugin or get a new license for premium to update your premium plugin too.
 
 == Changelog ==
+
+= 3.5.5 — 2026-12-21 =
+* New: the colours of the ticket scanner are now configurable. Choose the colour for a successfully redeemed ticket (green by default), the colour for a ticket that is not redeemed (red by default), the colour for a ticket that was only checked but not redeemed (white by default - the normal screen without a colour) and the colour of the text on the coloured screen (white by default). The colour that was unreadable - red text on a red background - is solved by the new text colour setting. The check and cross icons stay as they are. You can also choose the colour for a valid code without a shop order.
+* New: option to switch the camera off when the scanner shows the ticket information instead of the camera preview (off by default). The camera light goes out and the device saves battery - the staff is not standing at the entrance with the camera light burning. The "Scan next Ticket" button switches the camera back on. This applies when the preset "Start cam to scan next ticket immediately" is off, because that preset shows the preview right away anyway.
+* New: the camera preview is now twice as high on a phone. The scan window was much too small on a mobile device - the code often did not fit into it. The preview now takes half of the screen height on a phone, and everything below it moves down accordingly. On a desktop computer the scanner looks exactly as before.
+* New: the buttons of the scanner and the wording of the scan result are now part of the plugin translations, so they can be translated in the admin area.
+* Fix: the full-screen colour of the scanner now ends as soon as a button is pressed. Before, the whole screen stayed green or red until the next scan - the ticket information was read on a coloured background.
+* Fix: the ticket scanner no longer shows a red error in the browser console when it starts. The browser warning about the vibration feedback is gone, and the scanner no longer asks for the camera when the page has not been touched yet.
+* Fix: the offline scanning no longer fails with an error in the browser console. The scanner asked for the offline configuration before the access key had been entered, so the request was always rejected. The offline mode now starts as soon as the access key is available.
+* Fix: a patch to the scanner now also reaches the device. The scanner files were only reloaded when the plugin version changed, so the browser kept the old file after an update. The files now carry their own modification time, so the browser always loads the current version.
+* Fix: the QR code library of the scanner no longer triggers a browser warning about slow canvas readouts.
+* Security: the note in the 3.3.3 changelog about the stored XSS (CVE-2026-111825) is corrected. It said the per-ticket name and value are rendered as text "everywhere" - that was too broad. Up to 3.4.2 the public ticket page still printed them unescaped, and the cart update request still stored them unfiltered; only the checkout path was cleaned up back in 3.3.2. The public ticket page was escaped and the cart update cleaned up in 3.5.0. Shops should run the current version.
+* New: a role can now manage ticket lists without the administrator rights. In the access settings you name the role (for example your own shop manager), and the people with that role can create, rename and delete ticket lists in the event ticket admin area - as before, they see the menu but could not change anything there. A ticket list is a name and its own message texts: it contains no buyer data, no ticket code and no scanner token, so the role stays away from the ticket data. Off by default: only the administrator manages ticket lists, exactly as before. The ticket codes, the scanner tokens and the settings stay with the administrator.
 
 = 3.5.4 — 2026-12-20 =
 * New: the behaviour of the scanner when it re-scans a ticket it redeemed itself is now configurable. Choose the calm confirmation in green (the previous behaviour), red or orange as a visible warning, or switch it off entirely — then the re-scan is handled like any other already redeemed ticket. You can also set a time window in seconds, so the confirmation disappears on its own and a later re-scan shows the normal red message again. The setting is made once for the whole site in the scanner settings.

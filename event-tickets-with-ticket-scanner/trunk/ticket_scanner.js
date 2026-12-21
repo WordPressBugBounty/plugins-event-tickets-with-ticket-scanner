@@ -6,7 +6,10 @@ jQuery(document).ready(()=>{
                 last_scanned_ticket:{code:'', timestamp:0, auto_redeem:false, data:null},
                 last_nonce_check:0,
                 status:'ready', /* ready, retrieved, redeemed, awaiting_cvv, locked */
-                currentCVV:'' /* verified CVV for downstream redeem call */
+                currentCVV:'' /* verified CVV for downstream redeem call */,
+                userInteracted:false /* set on the first tap — Chrome blocks
+                                       navigator.vibrate before that and logs
+                                       an [Intervention] warning */
             };
 	let myAjax;
     if (typeof IS_PRETTY_PERMALINK_ACTIVATED === "undefined") {
@@ -59,6 +62,18 @@ jQuery(document).ready(()=>{
         return v == true;
     }
 
+    var SCANNER_VERDICT_COLORS = { green:'#16a34a', red:'#dc2626', orange:'#f59e0b', white:'' };
+    var SCANNER_TEXT_COLORS = { white:'#ffffff', black:'#111111' };
+    var SCANNER_COLOR_DEFAULTS = { scannerRedeemedColor:'green', scannerNotRedeemedColor:'red', scannerScannedColor:'white', scannerFeedbackTextColor:'white' };
+    function scannerColorInList(value, fallback) {
+        if (typeof value !== 'string' || !Object.prototype.hasOwnProperty.call(SCANNER_VERDICT_COLORS, value)) return fallback;
+        return value;
+    }
+    function scannerTextColorInList(value, fallback) {
+        if (typeof value !== 'string' || ['white','black','auto'].indexOf(value) === -1) return fallback;
+        return value;
+    }
+
     var ticket_scanner_operating_option = {
         redeem_auto: false,
         distract_free: false,
@@ -70,6 +85,7 @@ jQuery(document).ready(()=>{
         auth:"",
         ticketScannerDontRememberCamChoice:toBool(myAjax.ticketScannerDontRememberCamChoice),
         ticketScannerStartCamWithoutButtonClicked:false,
+        ticketScannerStopCameraWhenPreviewHidden: (typeof myAjax !== "undefined" && typeof myAjax.ticketScannerStopCameraWhenPreviewHidden !== "undefined") ? toBool(myAjax.ticketScannerStopCameraWhenPreviewHidden) : false,
         ticketScannerDontShowOptionControls:toBool(myAjax.ticketScannerDontShowOptionControls),
         ticketScannerDontShowBtnPDF:toBool(myAjax.ticketScannerDontShowBtnPDF),
         ticketScannerDontShowBtnBadge:toBool(myAjax.ticketScannerDontShowBtnBadge),
@@ -84,7 +100,11 @@ jQuery(document).ready(()=>{
         // echo only lives for this many seconds after the redeem: the overlay
         // dismisses itself and a re-scan AFTER the window takes the normal
         // (red "already redeemed") path.
-        scannerCalmEchoSeconds:(typeof myAjax !== "undefined" && typeof myAjax.scannerCalmEchoSeconds !== "undefined") ? Math.max(0, parseInt(myAjax.scannerCalmEchoSeconds, 10) || 0) : 0
+        scannerCalmEchoSeconds:(typeof myAjax !== "undefined" && typeof myAjax.scannerCalmEchoSeconds !== "undefined") ? Math.max(0, parseInt(myAjax.scannerCalmEchoSeconds, 10) || 0) : 0,
+        scannerRedeemedColor:scannerColorInList(myAjax.scannerRedeemedColor, 'green'),
+        scannerNotRedeemedColor:scannerColorInList(myAjax.scannerNotRedeemedColor, 'red'),
+        scannerScannedColor:scannerColorInList(myAjax.scannerScannedColor, 'white'),
+        scannerFeedbackTextColor:scannerTextColorInList(myAjax.scannerFeedbackTextColor, 'white')
     };
 
     /**
@@ -464,6 +484,29 @@ jQuery(document).ready(()=>{
         }
       }
 
+    function isMobileScannerView() {
+        return (window.matchMedia && window.matchMedia('(max-width: 719px)').matches)
+            || window.innerWidth <= 719;
+    }
+    function applyMobilePreviewHeight(videoEl) {
+        if (!isMobileScannerView()) return;
+        var v = videoEl || document.querySelector('#reader video');
+        if (!v) return;
+        v.style.height = '50vh';
+        v.style.objectFit = 'cover';
+    }
+    function stopCameraCompletely() {
+        if (qrScanner != null) {
+            try { qrScanner.stop(); } catch (e) { /* already stopped */ }
+            try { qrScanner.destroy(); } catch (e) { /* already destroyed */ }
+            qrScanner = null;
+        }
+        if (html5QrcodeScanner != null) {
+            try { html5QrcodeScanner.stop(); } catch (e) { /* legacy path */ }
+            try { html5QrcodeScanner.clear(); } catch (e) { /* legacy path */ }
+            html5QrcodeScanner = null;
+        }
+    }
     function startScanner() {
         if (!ticket_scanner_operating_option.redeem_auto) updateTicketScannerInfoArea("");
         $("#reader_output").html("");
@@ -533,11 +576,12 @@ jQuery(document).ready(()=>{
             $("#reader").html("");
             start_cam = true;
             $('#reader').append('<video id="'+v_id+'" style="width:100%" disablepictureinpicture playsinline></video>');
+            applyMobilePreviewHeight(document.getElementById(v_id));
             $('<select id="'+camlist_id+'" style="width: 100%;"></select>').appendTo($('#reader')).on("change", event=>{
                 _storeValue("ticketScannerCameraId", event.target.value, 365);
                 qrScanner.setCamera(event.target.value);//.then(updateFlashAvailability);
             });
-            let btn = $('<button class="button-ticket-options">').text("Stop Camera").appendTo($('#reader')).on("click", event=>{
+            let btn = $('<button class="button-ticket-options">').text(__('Stop Camera', 'event-tickets-with-ticket-scanner')).appendTo($('#reader')).on("click", event=>{
                 qrScanner.stop();
                 qrScanner.destroy();
                 qrScanner = null;
@@ -586,6 +630,7 @@ qrScanner.toggleFlash(); // toggle the flash if supported; async.
 
         if (start_cam) {
             qrScanner.start().then(() => {
+                applyMobilePreviewHeight();
                 //updateFlashAvailability();
                 // List cameras after the scanner started to avoid listCamera's stream and the scanner's stream being requested
                 // at the same time which can result in listCamera's unconstrained stream also being offered to the scanner.
@@ -618,6 +663,7 @@ qrScanner.toggleFlash(); // toggle the flash if supported; async.
         }
         //html5QrcodeScanner.render(onScanSuccess, onScanFailure);
         html5QrcodeScanner.render(onScanSuccess);
+        applyMobilePreviewHeight();
         window.qrs = html5QrcodeScanner;
     }
 
@@ -628,6 +674,9 @@ qrScanner.toggleFlash(); // toggle the flash if supported; async.
         if (skip) {
             startScanner();
         } else {
+            if (ticket_scanner_operating_option.ticketScannerStopCameraWhenPreviewHidden) {
+                stopCameraCompletely();
+            }
             let btngrp = $('<div>').css("text-align", 'center').appendTo(div);
             $('<button class="button-ticket-options button-primary">').html(__("Scan next Ticket", 'event-tickets-with-ticket-scanner')).on("click", e=>{
                 clearAreas();
@@ -780,32 +829,81 @@ qrScanner.toggleFlash(); // toggle the flash if supported; async.
 
     function vibrateOnResult(success) {
         if (navigator.vibrate && ticket_scanner_operating_option.vibrate) {
-            navigator.vibrate(success ? [200] : [100, 50, 100, 50, 100]);
+            if (!system.userInteracted) {
+                $(document).one('pointerdown touchstart keydown click', function () {
+                    system.userInteracted = true;
+                    try { navigator.vibrate(success ? [200] : [100, 50, 100, 50, 100]); } catch (e) {}
+                });
+                return;
+            }
+            try {
+                navigator.vibrate(success ? [200] : [100, 50, 100, 50, 100]);
+            } catch (e) { /* vibration not supported */ }
         }
+    }
+
+    function getScannerVerdictColor(key) {
+        var v = ticket_scanner_operating_option[key];
+        if (typeof v !== 'string' || !Object.prototype.hasOwnProperty.call(SCANNER_VERDICT_COLORS, v)) v = SCANNER_COLOR_DEFAULTS[key] || 'white';
+        return SCANNER_VERDICT_COLORS[v];
+    }
+    function scannerFeedbackTextColorFor(layerHex) {
+        if (!layerHex) return '';
+        var mode = ticket_scanner_operating_option.scannerFeedbackTextColor;
+        if (typeof mode !== 'string' || ['white','black','auto'].indexOf(mode) === -1) mode = 'white';
+        var light = (layerHex === SCANNER_VERDICT_COLORS.orange);
+        var wantWhite = (mode === 'white') || (mode === 'auto' && !light);
+        return wantWhite ? SCANNER_TEXT_COLORS.white : SCANNER_TEXT_COLORS.black;
+    }
+    function scannerVerdictPaintColor(key) {
+        var hex = getScannerVerdictColor(key);
+        if (!hex) return '';
+        if (!ticket_scanner_operating_option.ticketScannerFullscreenColorFeedback) return hex;
+        return scannerFeedbackTextColorFor(hex) || hex;
+    }
+    function scannerColorStyleAttr(hex, extra) {
+        return ' style="' + (hex ? 'color:' + hex + ' !important;' : '') + (extra || '') + '"';
+    }
+    function resolveScanFeedbackHex(state, verdict) {
+        if (state === 'warning') return SCANNER_VERDICT_COLORS.orange;
+        var key;
+        if (verdict === 'scanned') key = 'scannerScannedColor';
+        else if (verdict === 'notredeemed') key = 'scannerNotRedeemedColor';
+        else key = (state === 'success') ? 'scannerRedeemedColor' : 'scannerNotRedeemedColor';
+        return getScannerVerdictColor(key);
     }
 
     /**
      * Full-viewport color feedback for the door staff (3.4.2): the WHOLE
-     * screen turns green after a successful redeem / a valid ticket and red
-     * on a hard failure (unknown code, already used, expired, unpaid). The
-     * layer sits visually BEHIND the scanner card (z-order), so the ticket
-     * information and the message stay readable on their own surface — the
-     * text contrast is unchanged (WCAG-AA safe). It deliberately STAYS until
-     * the next scan (no flashing): staff may look up only after the scan
-     * already happened; startScanProcessing() resets it.
      */
-    function showScanFeedback(state) {
+    function showScanFeedback(state, verdict) {
         hideScanFeedback();
         if (state !== 'success' && state !== 'error' && state !== 'warning') return;
         if (!ticket_scanner_operating_option.ticketScannerFullscreenColorFeedback) return;
+        var hex = resolveScanFeedbackHex(state, verdict);
+        if (!hex) return; // neutral verdict (white): no colour layer
         var $card = $('#reader').parent();
         if (!$card || $card.length === 0) return;
-        $('body').append($('<div id="saso_scan_feedback_layer" class="saso-scan-feedback saso-scan-feedback--'+state+'"></div>'));
+        $('body').append($('<div id="saso_scan_feedback_layer" class="saso-scan-feedback saso-scan-feedback--'+state+'" style="background-color:'+hex+';"></div>'));
         $card.addClass('saso-scan-feedback-front');
+        var textColor = scannerFeedbackTextColorFor(hex);
+        if (textColor) {
+            $card.addClass('saso-scan-feedback-front--oncolor');
+            $card.addClass(textColor === SCANNER_TEXT_COLORS.white ? 'saso-fb-text-white' : 'saso-fb-text-black');
+        }
     }
     function hideScanFeedback() {
         $('#saso_scan_feedback_layer').remove();
-        $('.saso-scan-feedback-front').removeClass('saso-scan-feedback-front');
+        $('.saso-scan-feedback-front').removeClass('saso-scan-feedback-front saso-scan-feedback-front--oncolor saso-fb-text-white saso-fb-text-black');
+    }
+    function bindFeedbackResetOnButtonClick() {
+        $(document).on(
+            'click.buttonFeedbackReset',
+            '.button-ticket-options, .saso-ticket-overlay__close, .seating-plan-modal-close',
+            function () {
+                hideScanFeedback();
+            }
+        );
     }
     // Classification for the retrieve (validate) flow: hard failures are
     // red, a redeemable ticket is green, warnings (e.g. a ticket handed out
@@ -1427,7 +1525,7 @@ qrScanner.toggleFlash(); // toggle the flash if supported; async.
         });
         $decline.on('click', function() {
             clearAreas();
-            updateTicketScannerInfoArea('<h3 style="color:#b32d2e !important;">' + __('Ticket not redeemed. Please ask for a regular ticket.', 'event-tickets-with-ticket-scanner') + '</h3>');
+            updateTicketScannerInfoArea('<h3'+scannerColorStyleAttr(scannerVerdictPaintColor('scannerNotRedeemedColor'))+'>' + __('Ticket not redeemed. Please ask for a regular ticket.', 'event-tickets-with-ticket-scanner') + '</h3>');
             showScanFeedback('error');
             showScanNextTicketButton();
             drainPendingScan();
@@ -1526,7 +1624,7 @@ qrScanner.toggleFlash(); // toggle the flash if supported; async.
     function showHandBack(resp) {
         clearAreas();
         var $card = $('<div class="saso-cvv-handback">');
-        $card.append('<h3 style="color:green;">✔ ' + __('Code valid — please take back the device', 'event-tickets-with-ticket-scanner') + '</h3>');
+        $card.append('<h3'+scannerColorStyleAttr(scannerVerdictPaintColor('scannerScannedColor'))+'>✔ ' + __('Code valid — please take back the device', 'event-tickets-with-ticket-scanner') + '</h3>');
         var $cont = $('<button>', {'class': 'button button-primary'})
             .text(__('Continue →', 'event-tickets-with-ticket-scanner'));
         $cont.on('click', function() {
@@ -1658,16 +1756,16 @@ qrScanner.toggleFlash(); // toggle the flash if supported; async.
             }
         } else {
             if (is_expired == false && metaObj['wc_ticket']['redeemed_date'] != "") {
-                let color = "red";
+                let color = scannerVerdictPaintColor('scannerNotRedeemedColor');
                 if (data._ret.max_redeem_amount > 1 && data.metaObj.wc_ticket.stats_redeemed.length < data._ret.max_redeem_amount) {
-                    color = "green";
+                    color = scannerVerdictPaintColor('scannerRedeemedColor');
                 }
                 if (data._ret.max_redeem_per_day > 0 && data._ret.redeems_today >= data._ret.max_redeem_per_day) {
-                    color = "red";
+                    color = scannerVerdictPaintColor('scannerNotRedeemedColor');
                 }
                 //if (system.last_scanned_ticket.auto_redeem == false) {
                 if (system.redeemed_successfully) {
-                    $('<h4 style="color:'+color+' !important;">').html(data._ret.msg_redeemed).appendTo(div);
+                    $('<h4'+scannerColorStyleAttr(color)+'>').html(data._ret.msg_redeemed).appendTo(div);
                 }
                 if (metaObj.wc_ticket.redeemed_date != '') {
                     div.append(data._ret.redeemed_date_label+' '+metaObj['wc_ticket']['redeemed_date']);
@@ -1678,7 +1776,7 @@ qrScanner.toggleFlash(); // toggle the flash if supported; async.
                     div.append(data._ret.ticket_date_as_string);
                 } else {
                     if (data._ret.ticket_end_date == "" || data._ret.ticket_end_date_timestamp > time()) {
-                        div.append('<div style="color:green;">'+data._ret.msg_ticket_valid+'</div>');
+                        div.append('<div'+scannerColorStyleAttr(scannerVerdictPaintColor('scannerScannedColor'))+'>'+data._ret.msg_ticket_valid+'</div>');
                     }
                 }
             }
@@ -1728,12 +1826,16 @@ qrScanner.toggleFlash(); // toggle the flash if supported; async.
         // scan carries an auto-redeem, displayTicketRedeemedInfo() runs right
         // after and overwrites this with the redeem result — that order is
         // the intended final state.
-        showScanFeedback(getRetrievedScanFeedbackState(data));
+        var _retrievedState = getRetrievedScanFeedbackState(data);
+        showScanFeedback(_retrievedState, _retrievedState === 'success' ? 'scanned' : 'notredeemed');
     }
     function displayTicketAdditionalInfos(data) {
         let div = $('<div style="width:50%;display:inline-block;">');
         if (data._ret.is_paid) {
-            $('<div>').html('<b>'+__('Ticket paid', 'event-tickets-with-ticket-scanner')+'</b>').css("color", "green").appendTo(div);
+            var _paidColor = scannerVerdictPaintColor('scannerScannedColor');
+            var $paidLabel = $('<div>').html('<b>'+__('Ticket paid', 'event-tickets-with-ticket-scanner')+'</b>');
+            if (_paidColor) $paidLabel.css("color", _paidColor);
+            $paidLabel.appendTo(div);
         } else {
             $('<div>').html(__('Ticket NOT paid', 'event-tickets-with-ticket-scanner')).addClass('saso-scan-msg-error').appendTo(div);
         }
@@ -1874,12 +1976,12 @@ qrScanner.toggleFlash(); // toggle the flash if supported; async.
         // zeige retrieved info an
         let content = $('<div>').html('<div style="display:flex;text-align:center;flex-wrap: nowrap;flex-direction: row;justify-content: center;flex-basis: auto;">'+system.code+'</div>');
         if (system.redeemed_successfully) {
-            content.append('<h3 style="color:green !important;text-align:center;">'+__('Redeemed', 'event-tickets-with-ticket-scanner')+'</h3>');
-            content.append('<p style="text-align:center;color:green"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></p>');
+            content.append('<h3'+scannerColorStyleAttr(scannerVerdictPaintColor('scannerRedeemedColor'), 'text-align:center;')+'>'+__('Redeemed', 'event-tickets-with-ticket-scanner')+'</h3>');
+            content.append('<p style="text-align:center;"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="'+(scannerVerdictPaintColor('scannerRedeemedColor') || 'currentColor')+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></p>');
             t = 'Redeemed';
         } else {
-            content.append('<h3 class="saso-scan-msg-error" style="text-align:center;">'+__('NOT REDEEMED - see reason below', 'event-tickets-with-ticket-scanner')+'</h3>');
-            content.append('<p style="text-align:center;color:red;"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></p>');
+            content.append('<h3 class="saso-scan-msg-error"'+scannerColorStyleAttr(scannerVerdictPaintColor('scannerNotRedeemedColor'), 'text-align:center;')+'>'+__('NOT REDEEMED - see reason below', 'event-tickets-with-ticket-scanner')+'</h3>');
+            content.append('<p style="text-align:center;"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="'+(scannerVerdictPaintColor('scannerNotRedeemedColor') || 'currentColor')+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></p>');
             t = 'Not redeemed';
         }
         // Full-viewport feedback for the redeem verdict (3.4.2): green on a
@@ -2865,7 +2967,7 @@ qrScanner.toggleFlash(); // toggle the flash if supported; async.
         system.AUTHTOKENREMOVEBUTTON = div;
     }
     function addClearCamDeviceButton() {
-        let btn = $('<button class="button-ticket-options">').html("Clear the stored cam device").on("click", event=>{
+        let btn = $('<button class="button-ticket-options">').html(__('Clear the stored cam device', 'event-tickets-with-ticket-scanner')).on("click", event=>{
             _storeValue("ticketScannerCameraId", "", 1);
             window.location.reload(true);
         });
@@ -2927,6 +3029,9 @@ qrScanner.toggleFlash(); // toggle the flash if supported; async.
         content += '.saso-scan-feedback-front {position:relative;z-index:9999;background:rgba(255,255,255,0.92);}';
         content += '.saso-scan-msg-error {color:red !important;}';
         content += '.saso-scan-feedback-front .saso-scan-msg-error {color:#b91c1c !important;}';
+        content += '.saso-scan-feedback-front--oncolor.saso-fb-text-white {background:transparent;}';
+        content += '.saso-scan-feedback-front--oncolor.saso-fb-text-white h1, .saso-scan-feedback-front--oncolor.saso-fb-text-white h3, .saso-scan-feedback-front--oncolor.saso-fb-text-white h4, .saso-scan-feedback-front--oncolor.saso-fb-text-white h5, .saso-scan-feedback-front--oncolor.saso-fb-text-white p, .saso-scan-feedback-front--oncolor.saso-fb-text-white div, .saso-scan-feedback-front--oncolor.saso-fb-text-white span, .saso-scan-feedback-front--oncolor.saso-fb-text-white b, .saso-scan-feedback-front--oncolor.saso-fb-text-white i {color:#ffffff !important;}';
+        content += '.saso-scan-feedback-front--oncolor.saso-fb-text-black h1, .saso-scan-feedback-front--oncolor.saso-fb-text-black h3, .saso-scan-feedback-front--oncolor.saso-fb-text-black h4, .saso-scan-feedback-front--oncolor.saso-fb-text-black h5, .saso-scan-feedback-front--oncolor.saso-fb-text-black p, .saso-scan-feedback-front--oncolor.saso-fb-text-black div, .saso-scan-feedback-front--oncolor.saso-fb-text-black span, .saso-scan-feedback-front--oncolor.saso-fb-text-black b, .saso-scan-feedback-front--oncolor.saso-fb-text-black i {color:#111111 !important;}';
         addStyleCode(content);
     }
     function refreshNoncePeriodically() {
@@ -3108,6 +3213,7 @@ qrScanner.toggleFlash(); // toggle the flash if supported; async.
     function starten() {
         $ = jQuery;
         initStyle();
+        bindFeedbackResetOnButtonClick();
         addMetaTag("viewport", "width=device-width, initial-scale=1");
         // Show spinner in reader area immediately — stays until ping completes
         $('#reader').html(_getSpinnerHTML());
@@ -3121,6 +3227,8 @@ qrScanner.toggleFlash(); // toggle the flash if supported; async.
                 setDistractFree(toBool(myAjax.ticketScannerHideTicketInformation));
                 setStartCamWithoutButtonClicked(toBool(myAjax.ticketScannerStartCamWithoutButtonClicked));
                 setVibrate(toBool(myAjax.ticketScannerVibrate));
+                ticket_scanner_operating_option.ticketScannerStopCameraWhenPreviewHidden =
+                    toBool(myAjax.ticketScannerStopCameraWhenPreviewHidden);
             } else {
                 if (system.PARA.redeemauto || _loadValue("ticket_scanner_operating_option.redeem_auto") == "1" || setRedeemImmediately(toBool(myAjax.ticketScannerScanAndRedeemImmediately))) {
                     setRedeemImmediately(true);

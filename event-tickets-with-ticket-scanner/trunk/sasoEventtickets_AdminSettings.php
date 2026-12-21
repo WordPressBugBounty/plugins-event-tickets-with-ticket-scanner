@@ -96,6 +96,24 @@ class sasoEventtickets_AdminSettings {
 		if (in_array(trim($a), $woo_shop_actions, true)) {
 			$has_permission = current_user_can('manage_woocommerce') || current_user_can('edit_shop_orders');
 		}
+		// Ticket list management (add/edit/remove a list) follows the same
+		// pattern as the Woo ticket actions above: the list admin role
+		// (option ticketListManageRoles) may manage lists without
+		// manage_options. Lists carry no buyer data, no ticket codes and no
+		// scanner tokens — they are names plus their own message texts, so
+		// this does not widen the shop_manager data exposure. Default: the
+		// option is empty, so the behaviour stays exactly as before
+		// (manage_options required).
+		$list_actions = ['addList', 'editList', 'removeList'];
+		if (in_array(trim($a), $list_actions, true) && $this->hasTicketListManagePermission()) {
+			$has_permission = true;
+		}
+		// The permission decision itself is filterable, so a site can grant
+		// a role access to further areas without changing the plugin.
+		$has_permission = apply_filters( $this->MAIN->_add_filter_prefix.'admin_has_permission', $has_permission, trim($a), $data );
+		// The list of protected actions is filterable too, so a site can
+		// take an action out of the protected set (or put one in).
+		$sensitive_actions = apply_filters( $this->MAIN->_add_filter_prefix.'admin_sensitive_actions', $sensitive_actions, trim($a) );
 		if (in_array(trim($a), $sensitive_actions) && !$has_permission) {
 			if ($just_ret) throw new Exception("Permission denied");
 			return wp_send_json_error("Permission denied", 403);
@@ -1966,6 +1984,37 @@ class sasoEventtickets_AdminSettings {
 	public function getList($data) {
 		add_filter( $this->MAIN->_add_filter_prefix.'getList', [$this, '_getList'], 10, 1 );
 		return apply_filters( $this->MAIN->_add_filter_prefix.'getList', $data );
+	}
+	/**
+	 * May the current user manage ticket lists (add/edit/remove) without
+	 * manage_options?
+	 *
+	 * The site owner names the role(s) in the option ticketListManageRoles.
+	 * The option is empty by default, so this returns false and the
+	 * behaviour stays exactly as it was (manage_options required).
+	 *
+	 * A ticket list is a name plus its own message texts — no buyer data, no
+	 * ticket code, no scanner token. That is why this is separate from the
+	 * shop manager data access, which stays on the Woo shop capability.
+	 */
+	private function hasTicketListManagePermission(): bool {
+		if (current_user_can('manage_options')) return true;
+		$roles = $this->MAIN->getOptions()->getOptionValue('ticketListManageRoles');
+		if (empty($roles)) return false;
+		if (!is_array($roles)) $roles = [$roles];
+		// "-" is the placeholder of the "no role except Administrator"
+		// dropdown entry — it names no role.
+		$roles = array_filter($roles, function($r) { return is_string($r) && $r !== '' && $r !== '-'; });
+		if (empty($roles)) return false;
+		// Only roles that really exist count. A stored value that names a
+		// role that no longer exists (or was never a role) grants nothing.
+		$known_roles = array_keys(wp_roles()->roles);
+		$user_roles = (array) wp_get_current_user()->roles;
+		foreach ($roles as $role_name) {
+			if (!in_array($role_name, $known_roles, true)) continue;
+			if (in_array($role_name, $user_roles, true)) return true;
+		}
+		return false;
 	}
 	public function _getLists() {
 		$sql = "select * from ".$this->MAIN->getDB()->getTabelle("lists")." order by name asc";
