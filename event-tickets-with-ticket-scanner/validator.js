@@ -215,25 +215,32 @@ function SasoEventticketsValidator(_myAjaxVar) {
 			let textValidationBtnBgColor = _getOptions_getValByKey('textValidationBtnBgColor').replace(/"/g,'').replace(/;/g,'');
 			let textValidationBtnBrdColor = _getOptions_getValByKey('textValidationBtnBrdColor').replace(/"/g,'').replace(/;/g,'');
 			let textValidationBtnTextColor = _getOptions_getValByKey('textValidationBtnTextColor').replace(/"/g,'').replace(/;/g,'');
+			// Security (CVE-2026-157974): input_id/btn_id are built from the
+			// shortcode "divid" attribute and end up as HTML attribute values in
+			// the markup below, which is assigned via innerHTML. Escape quotes and
+			// angle brackets so a value can never break out of the attribute
+			// context — the PHP side already sanitizes it, this is the second layer.
+			let safeInputId = String(input_id).replace(/"/g,'&quot;').replace(/'/g,'&#39;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+			let safeBtnId = String(btn_id).replace(/"/g,'&quot;').replace(/'/g,'&#39;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 			let qrBtnHtml = '';
 			if (myAjax._enableQRScanner) {
-				qrBtnHtml = '<button type="button" data-qr-btn="'+input_id+'" class="sngmbh_btn sngmbh_btn-qr-scanner sngmbh_mb-2" title="'+__('Scan QR Code', 'event-tickets-with-ticket-scanner')+'">'
+				qrBtnHtml = '<button type="button" data-qr-btn="'+safeInputId+'" class="sngmbh_btn sngmbh_btn-qr-scanner sngmbh_mb-2" title="'+__('Scan QR Code', 'event-tickets-with-ticket-scanner')+'">'
 					+ '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="8" height="8" rx="1"/><rect x="14" y="2" width="8" height="8" rx="1"/><rect x="2" y="14" width="8" height="8" rx="1"/><rect x="14" y="14" width="8" height="8" rx="1"/><line x1="6" y1="6" x2="6" y2="6"/><line x1="18" y1="6" x2="18" y2="6"/><line x1="6" y1="18" x2="6" y2="18"/></svg>'
 					+ '</button>';
 			}
 			let t = '<div class="sngmbh_container">'
 			+ '<div class="sngmbh_input-group sngmbh_mb-3">'
-			+ '<input required type="text" class="sngmbh_form-control sngmbh_mb-2" data-input="'+input_id+'" placeholder="'+inputFieldPlaceholder+'">'
+			+ '<input required type="text" class="sngmbh_form-control sngmbh_mb-2" data-input="'+safeInputId+'" placeholder="'+inputFieldPlaceholder+'">'
 			+ '<div class="sngmbh_input-group-append">'
 			+ qrBtnHtml
-			+ '<button type="submit" data-btn="'+btn_id+'" class="sngmbh_btn sngmbh_btn-primary sngmbh_mb-2" style="'
+			+ '<button type="submit" data-btn="'+safeBtnId+'" class="sngmbh_btn sngmbh_btn-primary sngmbh_mb-2" style="'
 			+ (textValidationBtnBgColor ? 'background-color:'+textValidationBtnBgColor+';' : '')
 			+ (textValidationBtnBrdColor ? 'border-color:'+textValidationBtnBrdColor+';' : '')
 			+ (textValidationBtnTextColor ? 'color:'+textValidationBtnTextColor+';' : '')
 			+ '">'+btnLabel+'</button>'
 			+ '</div>'
 			+ '</div>'
-			+ (myAjax._enableQRScanner ? '<div data-qr-reader="'+input_id+'" style="display:none;"></div>' : '')
+			+ (myAjax._enableQRScanner ? '<div data-qr-reader="'+safeInputId+'" style="display:none;"></div>' : '')
 			+ '</div>';
 			return t;
 		}

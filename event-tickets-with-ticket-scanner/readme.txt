@@ -3,7 +3,7 @@ Contributors: sasonikolov
 Tags: event tickets, ticket scanner, box office, pos, seating plan
 Requires at least: 6.0
 Requires PHP: 8.1
-Stable tag: 3.5.5
+Stable tag: 3.6.0
 Tested up to: 7.2
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -272,6 +272,13 @@ Major release: Old premium version will no longer work with this version. Intera
 Old premium version will no longer work with this version. You need to downgrade the basic plugin or get a new license for premium to update your premium plugin too.
 
 == Changelog ==
+
+= 3.6.0 — 2026-12-23 =
+* New: the settings can now be read by an AI assistant. The plugin publishes its options through the WordPress Abilities API, so an AI agent (WordPress AI plugin or MCP client) can look up what an option is called, what it does and for which kinds of sale it counts before it proposes a change.
+* New: the admin now has a »More Plugins« page listing the other Vollstart tools (Serial Codes, Appointment Desk, Repair Desk, POS Desk, Geo-Tier Pricing). The list is static and loads without any external request.
+* Improvement: the plugin icons and banners now ship with the plugin, so the page shows its images even when the site cannot reach the WordPress.org asset server.
+* Security: fixed a stored cross-site scripting issue in the "divid" attribute of the ticket validator shortcode. The value is now sanitized before it is used, so it can no longer break out of the HTML attribute it is written into.
+* Security: fixed a reflected cross-site scripting issue in the ticket code that is passed to the order ticket page. The value is now encoded before it is written into the page, so it can no longer break out of the script block.
 
 = 3.5.5 — 2026-12-21 =
 * New: the colours of the ticket scanner are now configurable. Choose the colour for a successfully redeemed ticket (green by default), the colour for a ticket that is not redeemed (red by default), the colour for a ticket that was only checked but not redeemed (white by default - the normal screen without a colour) and the colour of the text on the coloured screen (white by default). The colour that was unreadable - red text on a red background - is solved by the new text colour setting. The check and cross icons stay as they are. You can also choose the colour for a valid code without a shop order.

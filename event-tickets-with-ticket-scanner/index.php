@@ -3,7 +3,7 @@
  * Plugin Name: Event Tickets with Ticket Scanner
  * Plugin URI: https://vollstart.com/event-tickets-with-ticket-scanner/docs/
  * Description: You can create and generate tickets and codes. You can redeem the tickets at entrance using the built-in ticket scanner. You customer can download a PDF with the ticket information. The Premium allows you also to activate user registration and more. This allows your user to register them self to a ticket.
- * Version: 3.5.5
+ * Version: 3.6.0
  * Author: Vollstart
  * Author URI: https://vollstart.com
  * Requires at least: 6.0
@@ -26,7 +26,7 @@ if (!defined('ABSPATH')) exit;
 include_once(plugin_dir_path(__FILE__)."init_file.php");
 
 if (!defined('SASO_EVENTTICKETS_PLUGIN_VERSION'))
-	define('SASO_EVENTTICKETS_PLUGIN_VERSION', '3.5.5');
+	define('SASO_EVENTTICKETS_PLUGIN_VERSION', '3.6.0');
 if (!defined('SASO_EVENTTICKETS_PLUGIN_DIR_PATH'))
 	define('SASO_EVENTTICKETS_PLUGIN_DIR_PATH', plugin_dir_path(__FILE__));
 
@@ -76,6 +76,7 @@ class sasoEventtickets {
 	private $ADMIN = null;
 	private $FRONTEND = null;
 	private $OPTIONS = null;
+	private $ABILITIES = null;
 	private $CONGRESS_REPO = null;
 	private $CONGRESS_ADMIN = null;
 	private $CONGRESS_PAGE = null;
@@ -101,6 +102,10 @@ class sasoEventtickets {
 		add_action( 'init', [$this, 'load_plugin_textdomain'] );
 		add_action( 'upgrader_process_complete', [$this, 'listener_upgrader_process_complete'], 10, 2 );
 		//add_action('admin_init', [$this, 'initialize_plugin']);
+		// The Abilities API is used by AI agents that reach the site over REST
+		// or MCP, so the registration must not sit behind the is_admin() branch.
+		add_action('wp_abilities_api_categories_init', [$this->getAbilities(), 'registerCategory']);
+		add_action('wp_abilities_api_init', [$this->getAbilities(), 'registerAbilities']);
 		if (is_admin()) { // called in backend admin, admin-ajax!
 			$this->init_backend();
 		} else { // called in front end
@@ -197,6 +202,15 @@ class sasoEventtickets {
 			$this->OPTIONS->registerMigrationCacheHooks();
 		}
 		return $this->OPTIONS;
+	}
+	public function getAbilities() {
+		if ($this->ABILITIES == null) {
+			if (!class_exists('sasoEventtickets_Abilities')) {
+				include_once plugin_dir_path(__FILE__)."sasoEventtickets_Abilities.php";
+			}
+			$this->ABILITIES = new sasoEventtickets_Abilities($this, $this->_prefix);
+		}
+		return $this->ABILITIES;
 	}
 	public function getNewPDFObject() {
 		if (!class_exists('sasoEventtickets_PDF')) {
@@ -2878,7 +2892,15 @@ class sasoEventtickets {
 		// einbinden das js starter skript
 		$js_url = $this->_js_file."?_v=".$this->_js_version;
 		if (defined( 'WP_DEBUG')) $js_url .= '&debug=1';
-		$userDivId = !isset($attr['divid']) || trim($attr['divid']) == "" ? '' : trim($attr['divid']);
+		// Security (CVE-2026-157974): the "divid" shortcode attribute is echoed into
+		// the localized script data and ends up as an unescaped HTML attribute
+		// value (data-input="…") in validator.js, which is assigned via
+		// innerHTML. A double quote in the attribute value is therefore enough to
+		// inject markup — wp_kses_post does not filter shortcode attributes.
+		// sanitize_key() is the same treatment the three other "divid" reads in
+		// this file already use (index.php:2429, :2688, :2844) — it keeps the
+		// value usable as a DOM id prefix (letters, digits, dash, underscore).
+		$userDivId = !isset($attr['divid']) || trim($attr['divid']) == "" ? '' : sanitize_key(trim($attr['divid']));
 
 		$attr = array_change_key_case( (array) $attr, CASE_LOWER );
 

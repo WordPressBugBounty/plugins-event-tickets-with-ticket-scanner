@@ -3874,9 +3874,16 @@ final class sasoEventtickets_Ticket {
 		echo '<div id="'.esc_attr($this->MAIN->getPrefix()).'_order_detail_area"></div>';
 		echo "\n<script>\n";
 		echo 'let sasoEventtickets_order_detail_data = {"order":{},"tickets":[]};'."\n";
-		echo 'sasoEventtickets_order_detail_data.order = '.json_encode($order_infos).';';
-		echo 'sasoEventtickets_order_detail_data.tickets = '.json_encode($ticket_infos).';';
-		echo 'sasoEventtickets_order_detail_data.system = '.json_encode(["base_url"=>plugin_dir_url(__FILE__), "divPrefix"=>$this->MAIN->getPrefix()]).';';
+		// Security (CVE-2026-157975): the order/ticket blobs carry request-derived
+		// values (e.g. the scanned "code"). Without JSON_HEX_* a payload containing
+		// "<" closes the inline <script> block, which is a stored/reflected XSS
+		// sink. JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT escapes
+		// <, >, &, ' and " inside the JSON string values, so the JSON stays
+		// syntactically valid and can never break out of the script element.
+		$json_flags = JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT;
+		echo 'sasoEventtickets_order_detail_data.order = '.json_encode($order_infos, $json_flags).';';
+		echo 'sasoEventtickets_order_detail_data.tickets = '.json_encode($ticket_infos, $json_flags).';';
+		echo 'sasoEventtickets_order_detail_data.system = '.json_encode(["base_url"=>plugin_dir_url(__FILE__), "divPrefix"=>$this->MAIN->getPrefix()], $json_flags).';';
 		echo '</script>';
 	}
 

@@ -25,7 +25,7 @@ function sasoEventtickets_order_detail() {
         $(div).find('div[data-element="ticket_opener"]').css("display", "block");
         $(div).find('div[data-id="ticket_opener_'+idx+'"]').css("display", "none");
         $(div).find('div[data-id="ticket_content_'+idx+'"]').css("display", "block").parent().css("background-color", "#ffffff");;
-        $(div).find('div[data-id="'+DATA.system.divPrefix+'_qr_'+idx+'"]').html("").qrcode(item.qrcode_content).append($('<div>').html(item.ticket_id));
+        $(div).find('div[data-id="'+DATA.system.divPrefix+'_qr_'+idx+'"]').html("").qrcode(item.qrcode_content).append($('<div>').html(escapeHtml(item.ticket_id)));
         if (extra_content && extra_content != "") {
             $(div).find('div[data-id="'+DATA.system.divPrefix+'_qr_'+idx+'"]').append($('<div>').html(extra_content));
         }
