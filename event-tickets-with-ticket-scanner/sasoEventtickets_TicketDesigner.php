@@ -155,7 +155,7 @@ class sasoEventtickets_TicketDesigner {
 		$list_metaObj = $this->MAIN->getCore()->encodeMetaValuesAndFillObjectList($listObj['meta']);
         $is_variation = false;
         try {
-		    $is_variation = $product->get_type() == "variation" ? true : false;
+		    $is_variation = ($product && $product->get_type() == "variation") ? true : false;
         } catch(Exception $e) {
             $this->MAIN->getAdmin()->logErrorToDB($e);
         }

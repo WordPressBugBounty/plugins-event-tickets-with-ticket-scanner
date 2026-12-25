@@ -91,6 +91,14 @@ function vollstart_cross_promo_get_plugins() {
             'menu_slug' => 'vollstart-geo-pricing-pro',
             'premium' => true,
         ],
+        'vollstart-no-sell' => [
+            'name' => 'Vollstart No Sell',
+            'short' => 'Keep a list of customers you no longer sell to (fraud, refund abuse). One click from the user profile or an order, enforced at WooCommerce checkout.',
+            'icon' => $assets . 'icons/vollstart-no-sell.png',
+            'banner' => $assets . 'banners/vollstart-no-sell.png',
+            'wporg' => 'https://wordpress.org/plugins/vollstart-no-sell/',
+            'menu_slug' => 'vollstart-no-sell',
+        ],
     ];
 }
 

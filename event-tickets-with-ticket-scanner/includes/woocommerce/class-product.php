@@ -96,7 +96,7 @@ if (!class_exists('sasoEventtickets_WC_Product')) {
 		public function woocommerce_product_data_panels(): void {
 			$product = wc_get_product(get_the_ID());
 			//$is_variable = $product->get_type() == "variable" ? true : false;
-			$is_variation = $product->get_type() == "variation" ? true : false;
+			$is_variation = ($product && $product->get_type() == "variation") ? true : false;
 			$prem_JS_file = "";
 			if ($this->MAIN->isPremium() && method_exists($this->MAIN->getPremiumFunctions(), 'getJSBackendFile')) {
 				$prem_JS_file = $this->MAIN->getPremiumFunctions()->getJSBackendFile();

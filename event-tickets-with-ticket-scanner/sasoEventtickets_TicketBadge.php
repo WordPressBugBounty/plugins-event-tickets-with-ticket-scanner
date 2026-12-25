@@ -300,7 +300,7 @@ class sasoEventtickets_TicketBadge {
 
             $product_id = intval($metaObj['woocommerce']['product_id']);
             $product = wc_get_product( $product_id );
-            $is_variation = $product->get_type() == "variation" ? true : false;
+            $is_variation = ($product && $product->get_type() == "variation") ? true : false;
             $product_parent = $product;
             $product_parent_id = $product->get_parent_id();
 

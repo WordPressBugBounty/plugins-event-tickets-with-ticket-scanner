@@ -3,7 +3,7 @@ Contributors: sasonikolov
 Tags: event tickets, ticket scanner, box office, pos, seating plan
 Requires at least: 6.0
 Requires PHP: 8.1
-Stable tag: 3.6.0
+Stable tag: 3.6.1
 Tested up to: 7.2
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -272,6 +272,11 @@ Major release: Old premium version will no longer work with this version. Intera
 Old premium version will no longer work with this version. You need to downgrade the basic plugin or get a new license for premium to update your premium plugin too.
 
 == Changelog ==
+
+= 3.6.1 — 2026-12-25 =
+* Fix: the order ticket page no longer ends in an HTTP 500 error when the link points to an order that cannot be loaded or carries a wrong id code. The lookup returned a short text message in that case and the page used the result as an array, which ended in a fatal PHP error. The page now shows a readable message instead of the fatal error.
+* Improvement: the order ticket page now sends an "X-Robots-Tag: noindex, nofollow" header. The id code in the link is the key to the order receipt, so search engines should not pick it up from a link.
+* Fix: the provider name in the order fields is no longer left empty when the plugin behind a field cannot be resolved.
 
 = 3.6.0 — 2026-12-23 =
 * New: the settings can now be read by an AI assistant. The plugin publishes its options through the WordPress Abilities API, so an AI agent (WordPress AI plugin or MCP client) can look up what an option is called, what it does and for which kinds of sale it counts before it proposes a change.

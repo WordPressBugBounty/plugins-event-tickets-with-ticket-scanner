@@ -14,6 +14,19 @@ class sasoEventtickets_Options {
 	private $_prefix;
 	private ?bool $_migrationComplete = null;
 	private ?array $_dbValuesCache = null;
+	/**
+	 * Bulk cache for the WordPress-options fallback.
+	 *
+	 * When the custom options table has no row for a key, the value is looked
+	 * up in wp_options. All plugin options are fetched with ONE query and
+	 * cached here — a per-option get_option() would add ~300 queries to every
+	 * options load and provokes database deadlocks under load (observed in
+	 * the test database: "Deadlock found when trying to get lock" on the
+	 * WooCommerce transient inserts).
+	 *
+	 * @var array<string,string>|null
+	 */
+	private ?array $_wpOptionsFallbackCache = null;
 
 	public function __construct($MAIN, $_prefix) {
 		$this->MAIN = $MAIN;
@@ -58,6 +71,7 @@ class sasoEventtickets_Options {
 	public function resetMigrationCache(): void {
 		$this->_migrationComplete = null;
 		$this->_dbValuesCache = null;
+		$this->_wpOptionsFallbackCache = null;
 		if (is_array($this->_options)) {
 			foreach ($this->_options as $idx => $option) {
 				$this->_options[$idx]['_isLoaded'] = false;
@@ -124,6 +138,13 @@ class sasoEventtickets_Options {
 				if ($v !== null) {
 					$decoded = json_decode($v, true);
 					$this->_options[$idx]['value'] = is_array($decoded) ? $decoded : stripslashes($v);
+				} else {
+					// The custom options table is the source of truth once the
+					// options migration has finished. If it has no row for
+					// this key, fall back to the WordPress option: the value
+					// may have been written directly afterwards (another
+					// plugin, an import, a test) and must not be lost.
+					$this->_options[$idx]['value'] = $this->_fallbackOptionValue($option);
 				}
 				$this->_options[$idx]['_isLoaded'] = true;
 			}
@@ -151,8 +172,47 @@ class sasoEventtickets_Options {
 				$v = stripslashes($v);
 			}
 			$this->_options[$idx]['value'] = $v;
+		} else {
+			// Not in the custom table — fall back to the WordPress option,
+			// see _loadSingleOption().
+			$this->_options[$idx]['value'] = $this->_fallbackOptionValue($this->_options[$idx]);
 		}
 		$this->_options[$idx]['_isLoaded'] = true;
+	}
+
+	/**
+	 * Fallback lookup in wp_options for a key that is missing in the custom
+	 * options table. All plugin options are loaded with a single query and
+	 * cached — see $_wpOptionsFallbackCache.
+	 *
+	 * @param array<string,mixed> $option
+	 * @return mixed
+	 */
+	private function _fallbackOptionValue(array $option) {
+		$default = array_key_exists('default', $option) ? $option['default'] : '';
+		$id = isset($option['id']) ? trim((string) $option['id']) : '';
+		if ($id === '') {
+			return $default;
+		}
+		if ($this->_wpOptionsFallbackCache === null) {
+			$this->_wpOptionsFallbackCache = [];
+			global $wpdb;
+			$like = $wpdb->esc_like($this->MAIN->getPrefix()) . '%';
+			$rows = $wpdb->get_results(
+				$wpdb->prepare("SELECT option_name, option_value FROM {$wpdb->options} WHERE option_name LIKE %s", $like)
+			);
+			foreach ((array) $rows as $row) {
+				$this->_wpOptionsFallbackCache[(string) $row->option_name] = (string) $row->option_value;
+			}
+		}
+		if (!array_key_exists($id, $this->_wpOptionsFallbackCache)) {
+			return $default;
+		}
+		$v = $this->_wpOptionsFallbackCache[$id];
+		if (is_array($v)) {
+			return $v;
+		}
+		return stripslashes((string) $v);
 	}
 
 	/**
@@ -1335,6 +1395,7 @@ $options[] = ['key'=>'h_view_access', 'label'=>__("View access (security)", 'eve
 		do_action($this->MAIN->_do_action_prefix.'options_deleteAllOptionValues', $this->_options);
 		$this->_options = [];
 		$this->_dbValuesCache = null;
+		$this->_wpOptionsFallbackCache = null;
 		$this->initOptions();
 		return true;
 	}

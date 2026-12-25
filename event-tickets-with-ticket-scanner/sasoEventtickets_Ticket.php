@@ -1293,7 +1293,7 @@ final class sasoEventtickets_Ticket {
 			$product = $order_item->get_product();
 			if ($product == null) return $this->_json_error(esc_html__("product of the order and ticket not found!", 'event-tickets-with-ticket-scanner'));
 
-			$is_variation = $product->get_type() == "variation" ? true : false;
+			$is_variation = ($product && $product->get_type() == "variation") ? true : false;
 			$product_parent = $product;
 			$product_parent_id = $product->get_parent_id();
 
@@ -2005,7 +2005,7 @@ final class sasoEventtickets_Ticket {
 		}
 		$is_variation = false;
 		try {
-			$is_variation = $product->get_type() == "variation";
+			$is_variation = ($product && $product->get_type() == "variation");
 		} catch (Exception $e) {
 			$this->MAIN->getAdmin()->logErrorToDB($e);
 		}
@@ -3297,7 +3297,7 @@ final class sasoEventtickets_Ticket {
 
 		$product_id = $product->get_id();
 		$product_parent_id = $product->get_parent_id();
-		$is_variation = $product->get_type() == "variation" ? true : false;
+		$is_variation = ($product && $product->get_type() == "variation") ? true : false;
 		if ($is_variation && $product_parent_id > 0) {
 			$product_id = $product_parent_id;
 		}
@@ -3311,8 +3311,11 @@ final class sasoEventtickets_Ticket {
 			$html = $e->getMessage();
 		}
 		ob_end_clean();
+		// The output buffer must never stay open: an exception in between
+		// would swallow the output of the whole page.
+		$etObLevel = ob_get_level();
 		ob_start();
-
+		try {
 		$pdf = $this->MAIN->getNewPDFObject();
 
 		// RTL product approach
@@ -3543,6 +3546,11 @@ final class sasoEventtickets_Ticket {
 		$pdf->setQRCodeContent(["text"=>$qrCodeContent, "style"=>["vpadding"=>$qrTicketPDFPadding, "hpadding"=>$qrTicketPDFPadding]]);
 
 		ob_end_clean();
+		} finally {
+			while (ob_get_level() > $etObLevel) {
+				ob_end_clean();
+			}
+		}
 
 		try {
 			$pdf->render();
@@ -3698,7 +3706,7 @@ final class sasoEventtickets_Ticket {
 					$order_item = $this->getOrderItem($order, $metaObj);
 					if ($order_item == null) throw new Exception("#8004 Order not found");
 					$product = $order_item->get_product();
-					$is_variation = $product->get_type() == "variation" ? true : false;
+					$is_variation = ($product && $product->get_type() == "variation") ? true : false;
 					$product_parent = $product;
 					$product_parent_id = $product->get_parent_id();
 
@@ -3844,6 +3852,13 @@ final class sasoEventtickets_Ticket {
 		$parts = $this->getParts();
 		if (count($parts) < 3) return "WRONG CODE";
 
+		// Die Beleg-Seite traegt den Idcode im URL. Sie darf nicht indexiert
+		// werden — ein Crawler, der sie im Index fuehrt, legt den Zugangsschlüssel
+		// des Bestellbelegs offen. Ticket #015967 (Crawler-URL, HTTP 500).
+		if (!headers_sent()) {
+			header('X-Robots-Tag: noindex, nofollow');
+		}
+
 		wp_enqueue_style("wp-jquery-ui-dialog");
 
 		wp_enqueue_script(
@@ -3854,6 +3869,17 @@ final class sasoEventtickets_Ticket {
 		wp_set_script_translations('ajax_script_order_ticket', 'event-tickets-with-ticket-scanner', __DIR__.'/languages');
 
 		$infos = $this->getOrderTicketsInfos($parts['order_id'], $parts['code']);
+		// getOrderTicketsInfos() liefert einen TEXT zurueck, wenn die Bestellung
+		// nicht (mehr) existiert ("Wrong ticket code id") oder der Idcode nicht
+		// passt ("Wrong ticket code"). Der Aufrufer griff ungeprueft auf
+		// $infos["order"] zu -> PHP Fatal (Cannot access offset of type string on
+		// string) -> HTTP 500. Ticket #015967: 12 Fatals am 23./25.12.2026.
+		if (!is_array($infos) || !isset($infos["order"])) {
+			// The exception message is escaped by the handler when it is
+			// written to the output, so it must NOT be escaped here.
+			// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- escaped on output
+			throw new Exception(is_string($infos) ? $infos : __('Wrong ticket code', 'event-tickets-with-ticket-scanner'));
+		}
 		$order = $infos["order"];
 
 		$this->setOrderStatusAfterViewOperation($order);
@@ -4060,7 +4086,13 @@ final class sasoEventtickets_Ticket {
 			$product_id = intval($metaObj['woocommerce']['product_id']);
 			if ($product_id > 0) {
 				$product = $this->get_product( $product_id );
-				$is_variation = $product->get_type() == "variation" ? true : false;
+				// The product may no longer exist (deleted after the sale).
+				// Without this guard the offline scanner pack crashes with a
+				// fatal error on get_parent_id()/get_id() on false (#204).
+				if (!$product) {
+					return $max_redeem_amount;
+				}
+				$is_variation = ($product && $product->get_type() == "variation") ? true : false;
 				$product_parent_id = $product->get_parent_id();
 				if ($is_variation && $product_parent_id > 0) {
 					$product = $this->get_product( $product_parent_id );

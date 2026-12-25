@@ -1006,8 +1006,19 @@ class sasoEventtickets_AdminSettings {
 		// Am Pfadsegment erkannt, nicht am Praefix von WP_PLUGIN_DIR: Plugin-Ordner
 		// duerfen verlinkt sein oder woanders liegen, und in der Testumgebung tun
 		// sie es auch.
-		if (!preg_match('#/plugins/([^/]+)/#', $file, $m)) return '';
-		$slug = $m[1];
+		if (preg_match('#/plugins/([^/]+)/#', $file, $m)) {
+			$slug = $m[1];
+		} else {
+			// Kein /plugins/-Segment (z. B. Testbaum unter /tmp oder ein
+			// verlinkter Plugin-Ordner): der Plugin-Ordner ist das Segment vor
+			// tests/ — ohne diesen Fallback bleibt der Anbieter namenlos.
+			$parts = explode('/', $file);
+			$slug = '';
+			foreach ($parts as $i => $part) {
+				if ($part === 'tests' && $i > 0) { $slug = $parts[$i - 1]; break; }
+			}
+			if ($slug === '') { $slug = basename(dirname($file)); }
+		}
 		if ($slug === '') return '';
 
 		if (!function_exists('get_plugins')) {
@@ -4012,7 +4023,12 @@ class sasoEventtickets_AdminSettings {
 		}
 
 		// v1.11: Migrate options from wp_options to custom table
-		if (version_compare($dbversion, '1.11', '>=') && version_compare($dbversion_pre, '1.11', '<')) {
+		// The migration moves the values OUT of wp_options, so it must not
+		// run twice: db_version is intentionally not stored while the
+		// redeemed migration is pending (#015815), so the upgrade runs again
+		// on the next request. The flag makes the migration idempotent.
+		if (version_compare($dbversion, '1.11', '>=') && version_compare($dbversion_pre, '1.11', '<')
+			&& get_option('saso_eventtickets_options_migrated') !== '1') {
 			$this->migrateOptionsToCustomTable();
 		}
 
