@@ -1,3 +1,7 @@
+= 3.6.2 — 2026-12-29 =
+* Credits: thanks to Lavish Gangwar for the security report that led to this fix.
+* Security: the password attempt limit for congress sections now runs before the password check. Until now the limit only labelled the sixth wrong attempt as an error while every guess was still checked against the section password, so the correct password after five wrong attempts unlocked the section and reset the counter. After five wrong attempts the section now stays locked for 15 minutes without any further password check, and the counter only resets on a successful unlock.
+
 = 3.6.1 — 2026-12-25 =
 * Fix: the order ticket page no longer ends in an HTTP 500 error when the link points to an order that cannot be loaded or carries a wrong id code. The lookup returned a short text message in that case and the page used the result as an array, which ended in a fatal PHP error. The page now shows a readable message instead of the fatal error.
 * Improvement: the order ticket page now sends an "X-Robots-Tag: noindex, nofollow" header. The id code in the link is the key to the order receipt, so search engines should not pick it up from a link.

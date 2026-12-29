@@ -3,7 +3,7 @@ Contributors: sasonikolov
 Tags: event tickets, ticket scanner, box office, pos, seating plan
 Requires at least: 6.0
 Requires PHP: 8.1
-Stable tag: 3.6.1
+Stable tag: 3.6.2
 Tested up to: 7.2
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -272,6 +272,10 @@ Major release: Old premium version will no longer work with this version. Intera
 Old premium version will no longer work with this version. You need to downgrade the basic plugin or get a new license for premium to update your premium plugin too.
 
 == Changelog ==
+
+= 3.6.2 — 2026-12-29 =
+* Credits: thanks to Lavish Gangwar for the security report that led to this fix.
+* Security: the password attempt limit for congress sections now runs before the password check. Until now the limit only labelled the sixth wrong attempt as an error while every guess was still checked against the section password, so the correct password after five wrong attempts unlocked the section and reset the counter. After five wrong attempts the section now stays locked for 15 minutes without any further password check, and the counter only resets on a successful unlock.
 
 = 3.6.1 — 2026-12-25 =
 * Fix: the order ticket page no longer ends in an HTTP 500 error when the link points to an order that cannot be loaded or carries a wrong id code. The lookup returned a short text message in that case and the page used the result as an array, which ended in a fatal PHP error. The page now shows a readable message instead of the fatal error.
