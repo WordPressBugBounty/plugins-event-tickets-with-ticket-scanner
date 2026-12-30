@@ -1,3 +1,6 @@
+= 3.6.3 — 2026-12-30 =
+* Credits: thanks to Soumik Misra for the security report that led to this fix.
+* Security: logged-in users now need the scanner access key in the open scanner mode. Until now every logged-in account passed the scanner REST permission callback without the key, so on sites with open registration any registered user (for example a subscriber) could reach redeem_ticket while anonymous callers were already gated by the key. Administrators stay exempt, and the key prompt guides staff with a WordPress account the same way as account-free staff.
 = 3.6.2 — 2026-12-29 =
 * Credits: thanks to Lavish Gangwar for the security report that led to this fix.
 * Security: the password attempt limit for congress sections now runs before the password check. Until now the limit only labelled the sixth wrong attempt as an error while every guess was still checked against the section password, so the correct password after five wrong attempts unlocked the section and reset the counter. After five wrong attempts the section now stays locked for 15 minutes without any further password check, and the counter only resets on a successful unlock.

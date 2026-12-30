@@ -487,17 +487,20 @@ final class sasoEventtickets_Ticket {
 				}
 			}
 		} else {
-			// Path 2: Scanner open to everyone — logged-in visitors keep open
-			// access (unchanged); anonymous requests require the site's scanner
-			// access key. Without a configured key the anonymous access stays
-			// closed (fixes unauthenticated redeem_ticket, CWE-306, #015888).
+			// Path 2: Scanner open mode — one gate for every caller (fixes
+			// authenticated redeem_ticket, #015993): the scanner access key
+			// now applies to logged-in users as well; only administrators
+			// stay exempt (the organizer themselves). Anonymous without a
+			// key stays closed (CWE-306, #015888); a logged-in non-admin
+			// without the key gets the same 401 key prompt, so the scanner
+			// UI asks for the key once — staff with a WP account simply
+			// enters it like account-free staff does. Role, login-only and
+			// auth-token modes are unchanged (Path 3 / Path 1).
 			$allowed_role = $this->MAIN->getOptions()->getOptionValue('wcTicketScannerAllowedRoles');
 			if ($allowed_role == "-" && !$this->isOnlyLoggedInScannerAllowed()) {
-				if (is_user_logged_in()) {
-					$ret = true;
-				} else {
-					$ret = $this->checkScannerAccessKey($web_request);
-				}
+				$is_admin = is_user_logged_in()
+					&& in_array("administrator", (array) wp_get_current_user()->roles, true);
+				$ret = $is_admin ? true : $this->checkScannerAccessKey($web_request);
 			} else {
 				// Path 3: WordPress user authentication (must be logged in)
 				if (!is_user_logged_in()) return false;

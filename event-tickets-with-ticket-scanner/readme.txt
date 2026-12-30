@@ -3,7 +3,7 @@ Contributors: sasonikolov
 Tags: event tickets, ticket scanner, box office, pos, seating plan
 Requires at least: 6.0
 Requires PHP: 8.1
-Stable tag: 3.6.2
+Stable tag: 3.6.3
 Tested up to: 7.2
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -272,6 +272,10 @@ Major release: Old premium version will no longer work with this version. Intera
 Old premium version will no longer work with this version. You need to downgrade the basic plugin or get a new license for premium to update your premium plugin too.
 
 == Changelog ==
+
+= 3.6.3 — 2026-12-30 =
+* Credits: thanks to Soumik Misra for the security report that led to this fix.
+* Security: logged-in users now need the scanner access key in the open scanner mode. Until now every logged-in account passed the scanner REST permission callback without the key, so on sites with open registration any registered user (for example a subscriber) could reach redeem_ticket while anonymous callers were already gated by the key. Administrators stay exempt, and the key prompt guides staff with a WordPress account the same way as account-free staff.
 
 = 3.6.2 — 2026-12-29 =
 * Credits: thanks to Lavish Gangwar for the security report that led to this fix.
