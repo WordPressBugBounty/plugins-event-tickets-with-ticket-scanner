@@ -1,3 +1,8 @@
+= 3.6.4 - 2027-01-02 =
+* Improvement: offline scans sync immediately (per-scan upload attempt + replay on scanner start with pending backlog)
+* Improvement: leaving the scanner with unsent offline scans triggers a confirmation dialog naming the pending count
+* Change: offline scan confirmations use the warning colour (orange) instead of green
+
 = 3.6.3 — 2026-12-30 =
 * Credits: thanks to Soumik Misra for the security report that led to this fix.
 * Security: logged-in users now need the scanner access key in the open scanner mode. Until now every logged-in account passed the scanner REST permission callback without the key, so on sites with open registration any registered user (for example a subscriber) could reach redeem_ticket while anonymous callers were already gated by the key. Administrators stay exempt, and the key prompt guides staff with a WordPress account the same way as account-free staff.

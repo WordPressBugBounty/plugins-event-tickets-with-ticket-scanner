@@ -3,7 +3,7 @@ Contributors: sasonikolov
 Tags: event tickets, ticket scanner, box office, pos, seating plan
 Requires at least: 6.0
 Requires PHP: 8.1
-Stable tag: 3.6.3
+Stable tag: 3.6.4
 Tested up to: 7.2
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -272,6 +272,11 @@ Major release: Old premium version will no longer work with this version. Intera
 Old premium version will no longer work with this version. You need to downgrade the basic plugin or get a new license for premium to update your premium plugin too.
 
 == Changelog ==
+
+= 3.6.4 - 2027-01-02 =
+* Improvement: offline scans now sync immediately — every queued scan tries to upload right away instead of waiting for the 60-second timer, and opening the scanner with a pending backlog replays it within seconds. Queues no longer sit on devices between busy shifts
+* Improvement: closing or leaving the scanner page with unsent offline scans shows a browser confirmation dialog first — the pending count is named, so staff know the scans have not reached the server yet
+* Change: an offline scan confirmation is shown in the warning colour (orange) instead of green, so staff can tell "booked and delivered" from "booked locally, waiting for upload" at a glance
 
 = 3.6.3 — 2026-12-30 =
 * Credits: thanks to Soumik Misra for the security report that led to this fix.

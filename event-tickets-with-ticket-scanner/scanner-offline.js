@@ -205,7 +205,11 @@ window.SasoScannerOffline = (function () {
         var q = queue();
         q.push({ eid: eid(), code: code, cvv: cvv || '', t: Date.now() });
         saveQueue(q);
-        scanResult(true, code, ts.offlineQueued || 'Valid — saved, queued for sync', '#128a3c');
+        // #016022: sofortiger Sync-Versuch nach jedem Scan — online drueckt das
+        // den Backlog von Minuten auf Sekunden; offline schlaegt er still fehl
+        // und der Timer/online-Event uebernimmt wie bisher.
+        syncNow(false);
+        scanResult(true, code, ts.offlineQueued || 'Valid — saved, queued for sync', '#b35900');
         renderBar();
     }
 
@@ -346,6 +350,19 @@ window.SasoScannerOffline = (function () {
 
     function init() {
         state.pack = lsGet(LS_PACK, null);
+        // #016022: Wer den Scanner mit ungesendeten Scans verlaesst, bekommt
+        // eine Absicherung — geschlossene Tabs syncen nicht mehr.
+        try {
+            window.addEventListener('beforeunload', function (e) {
+                var n = queue().length;
+                if (n > 0) {
+                    var msg = (strings().waiting || 'Waiting for sync') + ': ' + n;
+                    e.preventDefault();
+                    e.returnValue = msg;
+                    return msg;
+                }
+            });
+        } catch (e) {}
         loadConfig(false);
         try {
             window.addEventListener('storage', function (e) {
@@ -413,6 +430,9 @@ window.SasoScannerOffline = (function () {
 
     function startEngines() {
         if (state.timer) return;
+        // #016022: anstehende Queue sofort beim Oeffnen des Scanners abspielen
+        // (gestern gequeuete Scans landen in Sekunden, nicht nach 60 s).
+        if (queue().length > 0 && navigator.onLine) syncNow(false);
         window.addEventListener('online', function () { syncNow(false); });
         document.addEventListener('visibilitychange', function () {
             if (!document.hidden) { fetchPack(); syncNow(false); }
